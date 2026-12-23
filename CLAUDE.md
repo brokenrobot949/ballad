@@ -16,6 +16,8 @@ The design and build order are in `docs/DESIGN.md`; follow it, and update it whe
 - `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
   the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.
 - New layers named in `data/peoples.js` or `data/classes.js` need `tools/bake.py`; new icons need `tools/icons.py`.
+- **Online:** https://brokenrobot949.github.io/ballad/, from the `main` branch of https://github.com/brokenrobot949/ballad. Pushing to `main` updates the
+  live game, so push only when Rob asks, and run the checks first. This project commits with GitHub's no-reply address; keep it that way.
 - To play locally: `node tools/serve.mjs 8123`, or Rob can double-click `play.cmd`.
 
 ## Who you're working with

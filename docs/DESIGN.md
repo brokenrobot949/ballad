@@ -162,7 +162,7 @@ The writing is the biggest job, bigger than the code. That's the other reason fo
 Each step ends with something to play and a reason to stop or go on.
 
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
-2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built December 23, 2026; waiting for Rob to play it. Not on GitHub yet.**
+2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes.
 4. **Act II,** the standing map and all four realms.
 5. **Act III,** the endings, the last four classes and the shelf.
@@ -227,7 +227,7 @@ On Hero, fights last about four rounds, five to six for the boss. By class, the 
 
 - **Look:** built on Once Upon a Die's table, book, paper figures, lettering and sounds. Pictures come from the same free pack, [Dungeon Crawl Stone Soup tiles](https://opengameart.org/content/dungeon-crawl-32x32-tiles) (public domain). All nine peoples can be built from it: its draconians serve as Dragonborn, its demonspawn as Tieflings, and its ogre as the Goliath.
 - **Rules:** from SRD 5.2.1, the free Creative Commons version of the 2024 rules, with its credit line. The game itself never uses the name "Dungeons & Dragons" or anything outside that free set.
-- **Hosting:** a plain website on GitHub Pages like the others. The address would end in `/ballad/`.
+- **Hosting:** a plain website on GitHub Pages like the others. It's at https://brokenrobot949.github.io/ballad/.
 
 ## Decisions for Rob
 
