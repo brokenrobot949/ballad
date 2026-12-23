@@ -1,0 +1,62 @@
+// The nine peoples. base: the two builds to choose from. size: how tall the paper figure stands (1 = human).
+// tones: skin, scale or hide colors. over: extra bits drawn over the hair (ears, horns, tusks) in the skin color, or as drawn if plain.
+// gift: the one thing each people brings to the game. How gifts work is in js/engine/battle.js, under the same ids.
+const SKIN = ['#ffd9bd', '#f2b58f', '#d99a6c', '#b87748', '#8c5631', '#5e3820'];
+export const PEOPLES = {
+  human: { name: 'Human', size: 1, base: ['base/human_female', 'base/human_male'], tones: SKIN, hair: true,
+    gift: ['Resourceful', 'You start each chapter with Inspiration.'],
+    bard: '“Human. There. I do get some of it right.”' },
+  dwarf: { name: 'Dwarf', size: 0.86, base: ['base/dwarf_female', 'base/dwarf_male'], tones: SKIN, hair: true, beard: 'beard/long_white',
+    gift: ['Tough as Stone', '2 more Hit Points at every level.'],
+    bard: '“A dwarf? The song has a whole verse about towering over the enemy. I’ll… look at that verse.”' },
+  elf: { name: 'Elf', size: 1.02, base: ['base/elf_female', 'base/elf_male'], tones: ['#ffe6d2', '#f2c3a0', '#cf9a70', '#a06a45', '#6f4a34', '#a9b3cc'], hair: true, over: ['own/ears'],
+    gift: ['Quick as Light', 'Advantage when you roll to go first.'],
+    bard: '“An elf. That explains the nine verses about trees.”' },
+  halfling: { name: 'Halfling', size: 0.82, base: ['base/halfling_female', 'base/halfling_male'], tones: SKIN, hair: true,
+    gift: ['Lucky', 'When you roll a 1 on the d20, roll it again.'],
+    bard: '“A halfling. So where it says ‘the giant fell’… no. No, that’s better, actually.”' },
+  gnome: { name: 'Gnome', size: 0.8, base: ['base/gnome_female', 'base/gnome_male'], tones: SKIN, hair: true, over: ['own/ears-small'],
+    gift: ['Cunning', 'Advantage on Lore, Insight, Persuasion, Deception and Intimidation.'],
+    bard: '“A gnome! Seven feet tall, I’ve been singing. For thirty years.”' },
+  goliath: { name: 'Goliath', size: 1.2, base: ['base/ogre_female', 'base/ogre_male'], tones: ['#b9b6b0', '#97938f', '#a8886c', '#7d6a5c', '#6f7a86', '#55504c'], hair: true,
+    gift: ['Stone’s Endurance', 'Once a fight, the first hit you take is cut by 1d12.'],
+    bard: '“A goliath. Well, somebody had to fit the statue.”' },
+  dragonborn: { name: 'Dragonborn', size: 1.08, base: ['base/draconian_gray_female', 'base/draconian_gray_male'], tones: ['#d9a92e', '#c23a2a', '#2f8a45', '#3f6fc4', '#8a8f98', '#e4e9ee', '#4a4650', '#b06a34'], hair: false, over: ['draconic_head/draconic_head_white'],
+    gift: ['Dragon’s Breath', 'Once a fight, breathe fire: 2d6 damage, and the foe burns.'],
+    bard: '“A dragonborn. And nobody thought to mention the *scales*?”' },
+  orc: { name: 'Orc', size: 1.06, base: ['base/orc_female', 'base/orc_male'], tones: ['#8fae5a', '#6b8f4a', '#4f7350', '#9a9a62', '#8a8f86', '#b08a62'], hair: true, plain: ['own/tusks'],
+    gift: ['Relentless', 'Once a fight, when you’d drop to 0 Hit Points, you have 1 instead.'],
+    bard: '“An orc. My grandmother always said so. We told her to hush.”' },
+  tiefling: { name: 'Tiefling', size: 1, base: ['base/demonspawn_red_female', 'base/demonspawn_red_male'], tones: ['#c8433c', '#e07a6a', '#8e4f9e', '#5b62b4', '#7f8fa8', '#6b3a4c'], hair: true, plain: ['own/horns'],
+    gift: ['Hellish Rebuke', 'The first time you’re hit in a fight, whoever did it takes 1d10 fire damage.'],
+    bard: '“A tiefling. The temple isn’t going to like that. Keep talking.”' },
+};
+export const HAIR = {      // styles; any of them can be any color
+  none: null, short: 'hair/short_white', cropped: 'hair/boromir', tidy: 'hair/brown_1', loose: 'hair/aragorn', shaggy: 'hair/pj', long: 'hair/long_white', straight: 'hair/arwen', elven: 'hair/elf_white',
+  swept: 'hair/fem_white', ponytail: 'hair/ponytail_yellow', knot: 'hair/knot_red', bunches: 'hair/pigtails_brown', braids: 'hair/pigtail_red', crest: 'hair/tengu_comb',
+};
+export const HAIR_COLORS = ['#2c2622', '#5b3a22', '#8a5427', '#c96a2a', '#c23a28', '#e6bf55', '#f3ead2', '#a7a9ad', '#4d7fb5', '#5a9a5c', '#a45aa8'];
+export const BEARDS = { none: null, short: 'beard/short_white', long: 'beard/long_white', mustache: 'beard/pj' };
+export const CLOAKS = { none: null, red: 'cloak/red', blue: 'cloak/blue', green: 'cloak/green', white: 'cloak/white', gray: 'cloak/gray', black: 'cloak/black', brown: 'cloak/brown', yellow: 'cloak/yellow', purple: 'cloak/magenta', teal: 'cloak/cyan' };
+export const CLOAK_COLORS = { red: '#a3222a', blue: '#23309a', green: '#1f7a2c', white: '#e6e6e2', gray: '#7c7f83', black: '#34343a', brown: '#5a4a1c', yellow: '#b9a532', purple: '#8a1f86', teal: '#1f8f92' };
+
+// What the song says, and what's on the statue. It's wrong about nearly everything.
+export const LEGEND = ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'head/crown_gold_1', 'hand_left/shield_kite_3', 'hand_right/great_sword'];
+// Everybody else, dressed from the same box.
+export const CAST = {
+  marlo: ['base/human_male', 'legs/pants_short_brown', 'boots/middle_brown_3', 'body/merry', 'beard/long_white', 'head/feather_green', 'hand_right/misc/horn'],
+  patron1: ['base/dwarf_male', 'legs/pants_brown', 'body/leather_heavy', 'beard/long_red', 'hair/short_red', 'hand_right/misc/bottle'],
+  patron2: ['cloak/brown', 'base/human_female', 'body/dress_green', 'hair/pigtails_brown'],
+  goblin: ['monster/goblin_new'], pockets: ['monster/goblin_new'],
+  friend: ['cloak/gray', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/chainmail', 'hair/long_white', 'hand_right/staff_mage'],          // only ever seen as a burn in the shape of somebody
+  bram: [['base/human_male', '#d99a6c'], 'legs/pants_brown', 'boots/middle_brown_3', 'body/sam', ['beard/short_white', '#c96a2a'], 'head/cap_black_1', 'hand_right/misc/lantern'],
+  posy: [['base/human_female', '#b87748'], ['body/dress_white', '#e8c65a'], ['hair/pigtails_brown', '#2c2622']],
+  kettle: ['cloak/ratskin', ['base/gnome_male', '#f2b58f'], 'legs/pants_black', 'boots/middle_purple', 'body/robe_misfortune', ['beard/pj', '#5b3a22'], 'head/turban_purple'],
+  mayor: [['base/human_female', '#8c5631'], 'body/robe_purple', ['hair/fem_white', '#e4e0d8'], 'head/feather_white'],
+  folk1: [['base/dwarf_male', '#d99a6c'], 'legs/pants_brown', 'body/leather_heavy', ['beard/long_white', '#8a5427']], folk2: ['cloak/brown', ['base/human_female', '#f2b58f'], 'body/dress_green', ['hair/pigtails_brown', '#c96a2a']], folk3: [['base/orc_male', '#8fae5a'], 'legs/pants_black', 'body/jacket_2', 'head/straw'],
+  folk4: [['base/halfling_female', '#5e3820'], 'body/skirt_onep_grey', ['hair/knot_red', '#2c2622']], folk5: [['base/elf_male', '#cf9a70'], 'legs/pants_blue', 'body/shirt_vest', ['hair/long_white', '#e6bf55']], folk6: [['base/demonspawn_red_female', '#8e4f9e'], ['body/dress_white', '#b8443a'], ['hair/arwen', '#2c2622'], 'own/horns'],
+  rider: ['cloak/red', ['base/human_male', '#8c5631'], 'legs/pants_black', 'boots/middle_brown_3', 'body/jacket_2', ['hair/short_yellow', '#2c2622'], 'head/feather_red', 'hand_right/misc/horn'],
+  moth: [['monster/animals/ghost_moth_new', '#8d86a8']], snuffer: ['monster/demons/shadow_demon', 'own/snuffer'], dark: ['monster/demons/shadow_fiend_new'],
+};
+// What a hero wears until there's a class to dress them.
+export const PLAIN = ['legs/pants_brown', 'body/pj'];

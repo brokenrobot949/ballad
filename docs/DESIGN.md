@@ -1,0 +1,241 @@
+# The Ballad of ____
+
+Design draft 3, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 and 2 of the build order are made: Chapter One is playable from start to finish. The title and all names are still working ones.
+
+![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
+
+## The game in one paragraph
+
+A pop-up storybook about one hero: yours. You make a character, and the book writes your name on its cover. Each page unfolds into a paper scene on a candlelit table, where your figure talks, explores and fights by rolling a big d20. The rules are D&D's, cut down until they can be learned by playing. The story is an epic in ten chapters, and it can't happen without you.
+
+**Three rules for every decision**
+
+1. **It's your story.** If a scene would play the same with any hero in it, it isn't finished.
+2. **D&D you can learn in a minute.** Keep what feels like D&D (the d20, advantage, classes, levels). Cut what feels like bookkeeping.
+3. **It's a pop-up book.** If something can fold, slide, flip or stand up, it should.
+
+## Where it sits among your other games
+
+| Game | What it already does | So this one |
+| --- | --- | --- |
+| Questbound | The full 2024 rules, a battle grid, levels 1 to 20, a shattered crown | Goes the other way: light rules, no grid, ten levels |
+| Once Upon a Die | A team of heroes, dice you build, short repeatable runs | Shares the look, but has one hero and one long story |
+| Whimsywild | Five-minute lives over a sleeping dragon | Has one life that matters, and nothing asleep under the world |
+
+## The story
+
+### Chosen: the hero who already died
+
+> You died a hundred years ago, putting the sun back in the sky.
+> Tonight it's going out again, and you've just woken up in your own tomb.
+
+Everyone knows your ballad. Nearly all of it is wrong. The statue in the square has the wrong face, the inn sells your finger bones (they've sold about forty), and nobody believes you're you. You're level 1 again, in burial clothes, carrying the last warm ember of the sun.
+
+Why this one:
+
+- **The hero is the center before the game even starts.** What you choose at character creation becomes the world's legend about you, and everyone you meet has an opinion on it.
+- **It suits the art.** The pages start dark, and your figure is the lamp. Light spreads as you grow, and color comes back to the places you save.
+- **It explains the levels.** You aren't learning to be a hero. You're remembering.
+- **It's funny and epic at once.** Meeting your own legend is a good joke on page one and a good question by the end.
+
+**The shape of it**
+
+| Part | Chapters | Hero level | What happens |
+| --- | --- | --- | --- |
+| Prologue | – | 10, briefly | The last battle, a hundred years ago. A few minutes at full power, then the tomb |
+| Act I: Nobody Believes You | 1–3 | 1–3 | The town built around your grave, the first night without a dawn, and somebody else using your name |
+| Act II: Four Beacons | 4–7, in any order | 4–7 | Four realms, each shaped by something you did last time: a friend who outlived you, a dragon you spared, an order that worships you, a kingdom that blames you |
+| Act III: The Long Night | 8–10 | 8–10 | Back to the mountain where you died, and what really happened there |
+
+There are at least four endings, decided by what you do with the light. The truth about the mountain is written down in a separate spoilers file, which isn't kept here.
+
+### Two directions not taken
+
+Kept here in case one is wanted for something else.
+
+- **Five Dragons.** Long ago your family signed a treaty with five dragons, and tonight it runs out. You're the last heir, so only you can fight, bargain with or befriend each one. Every dragon is a chapter and a fold-out giant. This is the most classic D&D of the three.
+- **The Gods' Wager.** Two gods have bet the world on one ordinary person, and they picked you. They argue in the margins of the book, cheat, and send gifts with strings attached. This is the funniest of the three, and gives the book two narrators.
+
+## The rules
+
+### What stays, what shrinks, what goes
+
+| D&D (2024) | Here |
+| --- | --- |
+| d20 + bonus against a target number | **Same.** Easy 10, Medium 15, Hard 20, Legendary 25 |
+| Advantage and disadvantage | **Same.** Two d20s land on the table and one is taken |
+| Natural 20 and natural 1 | **Same,** with a flourish from the narrator |
+| Six abilities | **Same six, shown only as bonuses.** You see "Strength +3", never "16 (+3)". A new hero has +3, +2, +1, +1, +0, −1 |
+| 18 skills | **Ten:** Athletics, Acrobatics, Stealth, Lore, Search, Insight, Survival, Persuasion, Deception, Intimidation |
+| Armor Class, Hit Points, damage dice | **Same.** The d20 and the damage dice are thrown together |
+| Action, bonus action, movement | **Same,** but there is no grid. You are near or far, and each page has something to use: a chandelier, a balcony, a bell rope |
+| Spell slots, rages, ki and the rest | **One pool, Embers, for every class.** Small moves are free; big ones cost 1 to 3. A short rest gives back half, a long rest all |
+| Long lists of spells | **Six moves ready at a time,** shown as cards. Swap them at camp |
+| Levels 1 to 20 and experience points | **Levels 1 to 10, one per chapter.** Each is worth two D&D levels, so level 10 is full epic power |
+| Subclasses | **Chosen at level 2,** so you get there in the first hour or two |
+| Conditions | **Six:** Burning, Frightened, Poisoned, Prone, Restrained, Stunned |
+| Heroic Inspiration | **Same.** Earn it by keeping your Vow, spend it to reroll any die |
+| Death saves | **Three good rolls and you're back up. Three bad ones and the light goes out:** you wake later and the story carries on at a price. It never just ends |
+| Weight, ammunition, spell components, grappling rules, attunement | **Gone** |
+
+### You roll every die
+
+When a goblin swings at you, the goblin doesn't roll. You roll to defend. The odds are the same as in D&D (your bonus is your Armor Class minus 10, and you need 12 plus the foe's attack bonus), but the foe's turn is now something you do instead of something you watch. A group of foes makes one attack between them, so it stays quick. This is the rule I'd test first.
+
+### One round, as it would play
+
+> Two goblins on the bridge. The big one has a bell.
+>
+> **Your turn.** You pull the bridge's paper tab (bonus action) and the planks tilt. *Goblins: Prone.* You swing at the nearer one with advantage: **14 and 9, take the 14, +5 is 19.** Hit, 8 damage. It folds flat.
+>
+> **Bram's turn.** Each companion offers one card. "Grab the bell" or "Guard you"? You choose the bell.
+>
+> **Their turn.** The big one lunges from the ground. Roll to defend, with advantage: **17.** It hits the bridge and loses the club.
+
+### Why one hero can win
+
+D&D assumes a party, and a hero alone gets swarmed. Four things fix that: weak foes fall in one hit, groups attack as one, companions add a card each, and big foes telegraph their worst move a round ahead.
+
+## Making a hero
+
+An old bard sings your ballad by a fire and keeps getting it wrong. You correct them, and each correction is a choice. The paper figure is pasted together as you talk.
+
+> "...and up the mountain strode a mighty human knight—"
+> *No.* **She was a** [ dwarf ▾ ] **and she was no knight, she was a** [ cleric ▾ ].
+
+1. **People:** Dragonborn, Dwarf, Elf, Gnome, Goliath, Halfling, Human, Orc or Tiefling. One gift each.
+2. **Class:** all twelve in the end, four at first (Fighter, Rogue, Cleric, Wizard).
+3. **Background:** who you were before. Two skills, a keepsake, and someone in the world who remembers.
+4. **Look:** body, face, hair, colors, clothes. Pronouns are their own choice and don't limit the look.
+5. **Vow:** the promise you died keeping. *Protect the small. Never kneel. Tell no lies. Leave no one behind.* It earns Inspiration, and once an act the story makes it expensive to keep.
+6. **Name.** Then the book closes and your name presses into the cover in gold.
+
+Numbers are assigned sensibly for your class, with a button to change them. "Tell it quickly" gives a finished hero in one tap.
+
+## Keeping the hero at the center
+
+- **The ballad.** Each chapter ends with a verse about what you did in it. By the last page you have a whole song of your own, and can save it as a picture.
+- **The Big Roll.** Once a chapter everything stops for one throw. Before you make it, everyone you helped and everything you did that matters here adds a d4 to the table. You see your whole story land in your hand.
+- **Your light.** Your figure lights the page. At level 1 it's a candle. At level 10 it's daybreak. Things in the dark notice.
+- **A weapon with a name.** You name it early. It changes shape once an act, according to how you've used it.
+- **Gear you can see.** Whatever you find goes on the figure.
+- **Titles.** Deeds earn names like "the Unburnt" or "Who Paid the Troll", and people use them.
+- **The impostor.** Somebody is living well as you. They return through the whole story, and what they become depends on how you treat them.
+- **Companions who follow.** Five in the world, two at a time. They have opinions and can leave, but the deciding roll is always yours.
+
+## What a pop-up book lets us do
+
+- **Pull tabs, flaps and wheels.** Exploring means touching the page: slide a door, lift a rug, turn a dial to line up runes. A good Search roll makes a hidden flap lift at the corner.
+- **Fold-out bosses.** The dragon doesn't fit on the page, so the page unfolds. Twice.
+- **A map that stands up.** Each realm rises off the paper as you reach it.
+- **A camp page between chapters.** Tent, fire, companions to talk to, moves to swap, and the narrator reading your verse.
+- **Real dice.** All seven shapes, thrown onto the table with a tap or a flick.
+- **Pages that remember.** Go back to a town you saved and its page is brighter, with the damage mended in visible tape.
+
+## More ideas, sorted
+
+| In from the start | Later, if the game earns it | Leave out |
+| --- | --- | --- |
+| A narrator who reacts to 20s and 1s | A shelf of finished heroes, each a book you can open | Typing anything you like to an AI narrator (a static site can't keep the key secret) |
+| Fights you can talk or sneak past | Your last hero's ballad sung in the next hero's taverns | Random battles for experience |
+| Story, Hero and Legend difficulty | Short side tales, one evening each | Crafting and shops full of junk |
+| A log of every roll | Tavern dice games and riddle contests | Inventory limits |
+| Saving after every tap | Dice sets to collect | Daily rewards and timers |
+| Works offline, on a phone, on the home screen | A sticker album of creatures met | Multiplayer |
+| | Romance, if companions turn out well | |
+
+**Tone.** Warm, dry and a little silly on the road, and completely sincere when it counts. Fine for a twelve-year-old.
+
+## How big it is
+
+Planning targets, not promises:
+
+- Ten chapters and a prologue, about ten pages each, playable in ten-minute sittings
+- About 35 fights, 40 kinds of foe and 12 bosses
+- 12 classes with around 20 moves each, 9 peoples, 8 vows, 5 companions
+- 8 to 10 hours for one hero, and good reasons to play a second
+
+The writing is the biggest job, bigger than the code. That's the other reason for ten levels rather than twenty.
+
+## Build order
+
+Each step ends with something to play and a reason to stop or go on.
+
+1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
+2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built December 23, 2026; waiting for Rob to play it. Not on GitHub yet.**
+3. **Act I,** and four more classes.
+4. **Act II,** the standing map and all four realms.
+5. **Act III,** the endings, the last four classes and the shelf.
+
+## What step 1 has in it
+
+- **The bard's telling.** Seven steps: he sings, you correct his people, class, background, look, vow and name. All nine peoples, four classes, six backgrounds, six vows. Then the book closes and the name goes on the cover in gold.
+- **Page One: The Tomb.** Four ways to walk up to a goblin who is robbing your grave, then the fight, then four endings (win, win with the statue, talk it down, or lose). Each run writes a two-verse song from what happened.
+- **You roll to defend.** It's in, for Rob to judge.
+- **Your figure is the lamp.** The room dims as you lose Hit Points and goes nearly black when you're down.
+- **A paper tab to pull** brings your own statue down on the goblin.
+
+**Numbers settled by playing it thousands of times by computer** (`node tools/sim.mjs`): the goblin has 36 Hit Points and hits at +5. A sensible player wins about nine times in ten, in about four rounds, and goes down and has to fight back up in roughly one fight in five. All four classes and nine peoples land between 88% and 95%.
+
+**Small rules decided along the way**
+
+- Advantage on an attack gives the rogue an extra 1d6, which is how Sneak Attack works here.
+- Inspiration is offered only when a roll has failed, so it can't be wasted. The wizard's Shield is offered only when it would turn a hit into a miss.
+- The foe's next move is always shown on your turn. Heavy ones are also announced by the narrator.
+- At level 1 a hero has 3 Embers and the Hit Points of a level 2 character, since each level here is worth two.
+
+## What step 2 has in it
+
+Chapter One, in reading order. What happens and why is in the spoilers file; this is only the shape.
+
+| Page | What you do |
+| --- | --- |
+| The Mountain | The last battle, a hundred years ago, at level 10 with every move you'll ever have. It teaches the dice and can't be lost |
+| A cut-out page | Turn it |
+| The Tomb | The goblin from step 1, now called Pockets once you've met properly. Beat it, bargain with it, or lose |
+| Restwell | The town built round your grave. Five people to talk to, and **three lamps still lit: each talk costs one**, so you can't see everybody in one go |
+| The inn | Old Marlo, singing it wrong |
+| The Lamps Go Out | A fight against a swarm, starting **far**, with Bram beside you |
+| Halfway Up | Camp: everything comes back, one old move is remembered, you talk to whoever's with you and name your weapon |
+| Bell Hill | The boss. It can be talked down |
+| The Great Lamp | **The Big Roll,** with three results, none of them a dead end |
+| The song | About eight stanzas made from what you did, then level 2 |
+
+**New rules**
+
+- **Near and far.** One step a turn, free. Stepping away from a foe gives it a swing at you. Swords need near; spells, bows and thrown things don't.
+- **Companions.** Two at a time. Each offers two cards and plays one a round. Foes only ever aim at you, unless Bram steps in front.
+- **Vows.** All eight are in. Choices that keep yours are marked with a star. Keeping it gives Inspiration, and once is enough for a die in the Big Roll.
+- **The Big Roll.** A d20, your best bonus, and a d4 for everyone and everything you helped. **30 is a dawn, 20 is a lamp,** and under that is one candle passed from hand to hand.
+- **Fights: Story, Hero or Legend,** in Settings, changeable at any time.
+
+**Numbers from thousands of computer-played chapters** (`node tools/sim.mjs 1000 diff`), as wins in a hundred:
+
+| | Tomb | Lamps | Bell Hill |
+| --- | --- | --- | --- |
+| Story | 99 | 99+ | 99 |
+| Hero | 92 | 97 | 93 |
+| Legend | 76 | 89 | 78 |
+
+On Hero, fights last about four rounds, five to six for the boss. By class, the wizard finds Bell Hill hardest (89) and the rogue easiest (98). Most heroes bring five to seven friend dice to the Big Roll, and it comes out as a dawn a bit over half the time, a lamp about four times in ten, and a candle about once in fifteen.
+
+**Also in:** playing offline, the home-screen icon, and picking up on the page where you stopped.
+
+**Left for step 3 on purpose:** subclasses, swapping moves at camp (there's only one to choose so far), saving the song as a picture, titles, and clothes and gear you find.
+
+## Practical notes
+
+- **Look:** built on Once Upon a Die's table, book, paper figures, lettering and sounds. Pictures come from the same free pack, [Dungeon Crawl Stone Soup tiles](https://opengameart.org/content/dungeon-crawl-32x32-tiles) (public domain). All nine peoples can be built from it: its draconians serve as Dragonborn, its demonspawn as Tieflings, and its ogre as the Goliath.
+- **Rules:** from SRD 5.2.1, the free Creative Commons version of the 2024 rules, with its credit line. The game itself never uses the name "Dungeons & Dragons" or anything outside that free set.
+- **Hosting:** a plain website on GitHub Pages like the others. The address would end in `/ballad/`.
+
+## Decisions for Rob
+
+| Question | My pick |
+| --- | --- |
+| Which story? | **Decided:** the hero who already died |
+| Title? | *The Ballad of ____*, with the hero's name filling the blank |
+| Do you roll to defend? | Yes, and judge it in step 1 |
+| How long? | Ten chapters |
+| Companions? | Two at a time, one card each a round |
+| Do you want to know the twists? | Your call. They stay in the spoilers file until you ask |

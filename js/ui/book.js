@@ -1,0 +1,41 @@
+// Where you are in the book, and turning from one page to the next. fight.js and tale.js do what happens on each page.
+import { $, closeSheet, ic, snd, aim, globals, modalOpen } from './dom.js';
+import { now } from './rolls.js';
+import { stage } from '../stage/stage.js';
+import { data, save, seed } from '../save.js';
+import { newRun, absorb, rest } from '../engine/story.js';
+import { LEGEND } from '../../data/peoples.js';
+import { heroCard } from './card.js';
+import { title, settings } from './title.js';
+import { fight, pull, untag } from './fight.js';
+import { torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
+
+// The chapter, in order. Each page says where to go when it's done.
+const STOPS = {
+  mountain: () => fight('mountain', () => go('torn')), torn: () => torn(() => go('tomb')),
+  tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
+  square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
+  lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => end(),
+};
+export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp', end: 'at the end of Chapter One' };
+function finish(b) { absorb(data.run, b); data.battle = null; }
+export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }
+// Open the book where it was left, or at the beginning for a hero who hasn't been in it yet.
+export function openBook({ fresh = false } = {}) {
+  if (fresh || !data.run) { data.run = newRun(data.hero, seed()); data.battle = null; }
+  document.body.classList.remove('titled'); return go(STOPS[data.run.at] ? data.run.at : 'mountain');
+}
+export async function leave() { now.turn++; now.busy = false; closeSheet(); untag(); $('#hud').hidden = true; stage.light(0); aim('shut', 1300); await stage.close({ sound: snd }); }
+export async function turnTo(id, near) { aim(near, 900); if (stage.shut > 0.5) await stage.open(id, { sound: snd }); else await stage.page(id, { sound: snd }); }
+export function hud(chapter, name) {
+  $('#hud').hidden = false; $('#hud').innerHTML = `<div class="where"><small>${chapter || ''}</small><b>${name || ''}</b></div><button data-act="card" aria-label="Character sheet">${ic('scroll-unfurled')}</button><button data-act="settings" aria-label="Sound, motion and difficulty">${ic('sound-on')}</button><button data-act="home" aria-label="Close the book">${ic('book-cover')}</button>`;
+  Object.assign(globals, { card: () => { if (!modalOpen()) heroCard(data.battle ? data.battle.hero : data.run.hero, { run: data.run }); }, settings, home: () => { if (!now.busy) leave().then(title); }, pull });
+}
+
+// ---------------------------------------------------------------- the square at Restwell, which turns up on several pages
+export const LAMPS = [[-3.55, -1.25], [3.6, -1.2], [-2.35, -1.65]];
+export function dress(how, lit = 0) {          // how: dark, or anything else for the way it looked this morning
+  const quick = 60; LAMPS.forEach(([x, z], i) => stage.put('post', x, z, { s: 0.72 }).enter(quick * i)); stage.statue = stage.add(LEGEND, how === 'dark' ? -0.35 : 0.4, -1.45, { size: 1.55, stone: true, color: '#a9a294' }); stage.statue.enter(0).then(() => snd('land'));
+  const s = stage.statue, top = 0.5 + s.h; stage.bowl = stage.put('bowl', s.at[0], s.at[1] + 0.02, { y: top - 0.16, s: 0.62 }); stage.bowl.enter(420); if (how !== 'dark') stage.lamps(LAMPS.map(([x, z]) => [x, 2.32, z]), lit);
+}

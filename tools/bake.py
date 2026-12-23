@@ -1,0 +1,55 @@
+"""Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
+pasted together from. It finds what to bake by reading the names in data/peoples.js and data/classes.js.
+Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
+import sys, os, re, json
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sticker import deshadow
+ROOT = sys.argv[1]; GAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); COLS = 24
+K, W = (0, 0, 0, 255), (255, 255, 255, 255)
+def dots(black, white):
+    im = Image.new('RGBA', (32, 32))
+    for x, y in black: im.putpixel((x, y), K)
+    for x, y in white: im.putpixel((x, y), W)
+    return im
+both = lambda pts: pts + [(31 - x, y) for x, y in pts]
+OWN = {      # little things the tiles don't have. White takes the skin color.
+    'own/ears': dots(both([(12, 3), (11, 2), (10, 1), (9, 2), (10, 3), (11, 5), (12, 6), (10, 4)]), both([(12, 5), (12, 4), (11, 4), (11, 3), (10, 2)])),
+    'own/ears-small': dots(both([(12, 3), (11, 4), (11, 5), (12, 6)]), both([(12, 4), (12, 5)])),
+    'own/tusks': dots([], [(14, 7), (17, 7), (14, 6), (17, 6)]),
+    'own/horns': None, 'own/snuffer': None,
+}
+def horns():
+    im = Image.new('RGBA', (32, 32))
+    for x, y in both([(12, 1), (13, 2), (12, 3), (11, 3), (10, 2), (9, 1), (9, 0), (11, 0)]): im.putpixel((x, y), K)
+    for x, y in both([(12, 2), (11, 2)]): im.putpixel((x, y), (186, 160, 122, 255))
+    for x, y in both([(11, 1), (10, 1), (10, 0)]): im.putpixel((x, y), (240, 224, 188, 255))
+    return im
+OWN['own/horns'] = horns()
+def snuffer():        # a candle snuffer on a long pole, for the Snuffer
+    im = Image.new('RGBA', (32, 32)); wood, dark, brass, lit = (122, 84, 48, 255), (70, 46, 26, 255), (190, 146, 62, 255), (244, 214, 130, 255)
+    for y in range(3, 31): im.putpixel((24, y), K); im.putpixel((25, y), wood if y % 5 else dark); im.putpixel((26, y), K)
+    for x in range(25, 30): im.putpixel((x, 1), K); im.putpixel((x, 2), brass)
+    im.putpixel((29, 3), brass)
+    for y, r in ((4, 1), (5, 1), (6, 2), (7, 2), (8, 2)):
+        for x in range(29 - r, min(32, 30 + r)): im.putpixel((x, y), lit if x == 29 - r else brass)
+    for x in range(27, 32): im.putpixel((x, 9), K)
+    return im
+OWN['own/snuffer'] = snuffer()
+names = []
+for f in ('peoples', 'classes'):
+    for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
+        if n not in names: names.append(n)
+names.sort()
+rows = (len(names) + COLS - 1) // COLS; sheet = Image.new('RGBA', (COLS * 32, rows * 32)); at = {}
+for i, n in enumerate(names):
+    if n in OWN: t = OWN[n]
+    else:
+        p = f"{ROOT}/{'' if n.startswith('monster/') else 'player/'}{n}.png"
+        t = Image.open(p).convert('RGBA')
+        t = deshadow(t) if n.startswith('monster/') else t
+    sheet.paste(t, ((i % COLS) * 32, i // COLS * 32)); at[n] = i
+os.makedirs(f'{GAME}/assets/img', exist_ok=True); sheet.save(f'{GAME}/assets/img/layers.png', optimize=True)
+with open(f'{GAME}/data/layers.js', 'w', encoding='utf8', newline='\n') as f:
+    f.write(f'// Made by tools/bake.py: where each layer sits on assets/img/layers.png (32 px cells, {COLS} across).\nexport const COLS = {COLS};\nexport const LAYERS = {json.dumps(at)};\n')
+print(len(names), 'layers', os.path.getsize(f'{GAME}/assets/img/layers.png'), 'bytes')

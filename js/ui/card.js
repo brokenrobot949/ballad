@@ -1,0 +1,25 @@
+// The character sheet.
+import { modal, redrawModal, esc, ic, img, plus } from './dom.js';
+import { sheetOf, skillOf, figure, callName } from '../engine/hero.js';
+import { PEOPLES } from '../../data/peoples.js';
+import { CLASSES, ABILITIES } from '../../data/classes.js';
+import { BACKGROUNDS, VOWS } from '../../data/past.js';
+import { MOVES, FRIENDS } from '../../data/moves.js';
+export const fillMove = (h, text) => { const s = sheetOf(h); return text.replaceAll('{m}', s.mod[CLASSES[h.cls].attack]).replaceAll('{s}', s.mod.str); };
+export const useName = { action: 'Action', bonus: 'Bonus action', free: 'Free', auto: 'Reaction' };
+export function heroCard(h, { swap = null, run = null } = {}) {
+  let held = '';
+  const draw = () => {
+    const s = sheetOf(h), c = CLASSES[h.cls], p = PEOPLES[h.people], b = BACKGROUNDS[h.past], v = VOWS[h.vow];
+    return `<div class="who">${img(figure(h), 'big')}<div><h2>${esc(h.name || 'Nobody yet')}</h2><p class="sub">${p.name} ${c.name} · level ${h.level || 1}</p><p class="vitals"><span>${ic('hearts')} ${s.hp}</span><span>${ic('shield')} ${s.ac}</span><span>${ic('small-fire')} ${s.embers}</span></p></div></div>
+      <div class="abil">${Object.keys(ABILITIES).map((a) => `<${swap ? 'button data-act="ab" data-a="' + a + '"' : 'div'} class="ab ${held === a ? 'sel' : ''}"><b>${plus(s.mod[a])}</b><small>${ABILITIES[a]}</small></${swap ? 'button' : 'div'}>`).join('')}</div>
+      ${swap ? `<p class="hint">${held ? `Now tap another to trade it with ${ABILITIES[held]}.` : 'These suit your class. Tap two to trade them.'}</p>` : ''}
+      <h4>Good at</h4><p class="tags">${s.skills.map((k) => { const x = skillOf(h, k, s); return `<span>${x.name} <b>${plus(x.bonus)}</b></span>`; }).join('')}</p>
+      <h4>From your people</h4><p><b>${p.gift[0]}.</b> ${p.gift[1]}</p>
+      ${v ? `<h4>Your vow</h4><p><b>${v.name}.</b> Keep it and you earn Inspiration, which lets you roll any d20 again.</p>` : ''}
+      ${run && run.friends.length ? `<h4>With you</h4><p>${run.friends.map((f) => FRIENDS[f].name).join(' and ')}.</p>` : ''}
+      ${b ? `<h4>${run && !run.flags.keep ? 'Lost, a hundred years ago' : 'In your pocket'}</h4><p>${b.keep[0].toUpperCase() + b.keep.slice(1)}. You grew up in ${b.place}.</p>` : ''}
+      <h4>In a fight</h4><dl class="mlist">${s.moves.map((id) => { const m = MOVES[id]; return `<dt>${ic(m.icon)} ${esc(callName(h, id))} <small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small></dt><dd>${fillMove(h, m.text)}</dd>`; }).join('')}</dl>`;
+  };
+  modal(draw(), { ab: ({ a }) => { if (!held) held = a; else { if (held !== a) { const o = [...(h.order || CLASSES[h.cls].order)], i = o.indexOf(held), j = o.indexOf(a); [o[i], o[j]] = [o[j], o[i]]; h.order = o; swap(); } held = ''; } redrawModal(draw()); } });
+}

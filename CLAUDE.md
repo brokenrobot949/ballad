@@ -1,0 +1,38 @@
+# The Ballad of ____: project notes for Claude Code
+
+A single-player epic told as a pop-up book, on simplified 2024 D&D rules, in the art style of Once Upon a Die.
+**Status: build steps 1 and 2 of 5 are made** (make a hero, then Chapter One from start to finish). Rob chose the story "the hero who already died".
+The design and build order are in `docs/DESIGN.md`; follow it, and update it when Rob changes a decision.
+
+## How it's put together
+- `data/` is all the words and numbers. `js/engine/` is the rules only (no page, no clock, no `Math.random`): each call changes a plain,
+  saveable object and returns a list of events. `battle.js` is any fight, `story.js` the talks, camp, Big Roll and level-up, `verse.js` the song.
+- `js/ui/book.js` is the order of the pages (`STOPS`) and turns them. `fight.js` acts out a fight, `tale.js` every page that isn't one,
+  `rolls.js` what they share, `make.js` the bard. `data/chapter1.js` has the chapter's words, `data/fights.js` its fights, `data/moves.js` the moves.
+- `js/stage/` is everything 3D: `stage.js` (book, camera, figures, effects), `paper.js` (scenery), `tex.js` (figures from layers, cover), `dice.js`.
+- After changes run `node tools/check.mjs` (missing art, icons, words, verses). After rule or number changes run `node tools/sim.mjs 1000 class`,
+  `800 people`, `800 diff` and `1000 big` side by side; on Hero, aim for about 90% wins in about four rounds (six for a boss).
+- After adding, removing or renaming a file run `node tools/check.mjs fix`: it rewrites the list of files `sw.js` keeps for playing offline.
+- `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
+  the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.
+- New layers named in `data/peoples.js` or `data/classes.js` need `tools/bake.py`; new icons need `tools/icons.py`.
+- To play locally: `node tools/serve.mjs 8123`, or Rob can double-click `play.cmd`.
+
+## Who you're working with
+Rob is the game designer and does not write code. Explain changes in plain language, and never ask Rob to edit files.
+`docs/SPOILERS.md` gives away the story. Don't volunteer what's in it unless Rob asks. It's only on Rob's computer: git ignores it, the
+project on GitHub is public, and it must never be added there.
+
+## Hard rules
+- Static site for GitHub Pages: no build step, no CDN, no requests to other sites. Plain ES modules, relative paths.
+- Phones first (375 x 812), then a phone on its side, then a computer. Touch targets at least 44 px.
+- Rules content comes only from SRD 5.2.1 (CC BY 4.0), with its attribution statement in the credits. Never use "Dungeons & Dragons",
+  "D&D" or anything outside the SRD in the game itself.
+- Everything drawn or heard needs a license that allows it, listed in `CREDITS.md` and in `js/ui/credits.js` (keep them in step).
+- Rob's games share one github.io address, so prefix every saved key with `ballad:`.
+
+## Where things come from
+- Stage, book, paper figures, dice, lettering, sounds: https://github.com/brokenrobot949/once-upon-a-die (its `CLAUDE.md` has spoilers
+  for that game too).
+- Figures: Dungeon Crawl Stone Soup tiles (CC0), https://opengameart.org/content/dungeon-crawl-32x32-tiles. Layer order that works:
+  halo, cloak, wings, base, legs, boots, body, hair or beard, head, left hand, right hand.

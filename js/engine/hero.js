@@ -1,0 +1,62 @@
+// A hero is a short list of choices. Every number on the sheet is worked out from them, here.
+import { PEOPLES, PLAIN, HAIR, HAIR_COLORS, BEARDS, CLOAKS } from '../../data/peoples.js';
+import { CLASSES, ABILITIES, SKILLS } from '../../data/classes.js';
+import { BACKGROUNDS, VOWS, NAMES, PRONOUNS } from '../../data/past.js';
+import { MOVES } from '../../data/moves.js';
+import { int, pick } from './rng.js';
+
+export const SPREAD = [3, 2, 1, 1, 0, -1];
+// A level here is worth two in the full rules, so level 10 is as high as anyone goes.
+const upTo = (h) => { const l = h.level || 1; return { l, full: l * 2, prof: 2 + Math.floor((l * 2 - 1) / 4), best: Math.min(2, Math.floor(l / 2)), next: Math.max(0, Math.min(3, l - 7)) }; };
+export const sides = (d) => +d.split('d')[1], count = (d) => +d.split('d')[0];
+
+export function blank(rng) { return { people: '', cls: '', past: '', vow: '', name: '', pro: 'they', level: 1, order: null, look: { build: 0, tone: 1, hair: 'shaggy', hairColor: 1, beard: 'none', outfit: 0, hat: -1, cloak: 'none' }, rng: rng >>> 0 }; }
+
+export function sheetOf(h) {
+  const c = CLASSES[h.cls], p = PEOPLES[h.people], b = BACKGROUNDS[h.past], order = h.order || c.order, mod = {}, { l, full, prof, best, next } = upTo(h);
+  order.forEach((a, i) => { mod[a] = SPREAD[i] + (i === 0 ? best : i === 1 ? next : 0); });
+  const skills = [];
+  for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
+  const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0);
+  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : 0);
+  const moves = l >= 10 ? [...c.epic] : [...c.moves, ...(h.learned || [])]; if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
+  return { mod, skills, hp, ac, prof, embers: 2 + l, moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
+}
+export const callName = (h, id) => (h.weapon && id === CLASSES[h.cls].main ? h.weapon : MOVES[id].name);          // the weapon you named goes by its name
+const WITS = ['lore', 'insight', 'persuasion', 'deception', 'intimidation'];
+const NIMBLE = ['athletics', 'acrobatics'], TALK = ['persuasion', 'intimidation'];
+export const bestOf = (h, id) => (id === 'nimble' || id === 'best' ? (id === 'best' ? TALK : NIMBLE).map((k) => skillOf(h, k)).sort((a, c) => c.bonus - a.bonus)[0] : skillOf(h, id));      // some things can be done two ways, and you use the one you're better at
+export function skillOf(h, id, s = sheetOf(h)) {                  // the bonus for a skill, and where it comes from
+  const [name, a] = SKILLS[id], parts = [[ABILITIES[a], s.mod[a]]]; if (s.skills.includes(id)) parts.push(['Training', s.prof]);
+  return { id, name, parts, bonus: parts.reduce((n, x) => n + x[1], 0), adv: h.people === 'gnome' && WITS.includes(id) ? ['Cunning'] : [] };
+}
+
+// The layers of the paper figure, from the back to the front. A layer is a name, or [name, color] to paint it.
+export function figure(h) {
+  const L = h.look, out = [];
+  if (!h.people) return out;
+  const p = PEOPLES[h.people], c = h.cls && CLASSES[h.cls], tone = p.tones[L.tone % p.tones.length], hair = HAIR_COLORS[L.hairColor];
+  if (CLOAKS[L.cloak]) out.push(CLOAKS[L.cloak]);
+  out.push([p.base[L.build], tone]);
+  if (c) out.push(...c.outfits[L.outfit]); else out.push(...PLAIN);
+  if (p.hair && BEARDS[L.beard]) out.push([BEARDS[L.beard], hair]);
+  if (p.hair && HAIR[L.hair]) out.push([HAIR[L.hair], hair]);
+  for (const o of p.over || []) out.push([o, tone]);
+  if (c && p.hair && L.hat >= 0) out.push(c.hats[L.hat]);
+  if (p.plain) out.push(...p.plain);
+  if (c) out.push(...c.hold);
+  return out;
+}
+
+export function rollName(o) { return `${pick(o, NAMES.first)} ${pick(o, NAMES.last)}`; }
+export function randomLook(h, o) {
+  const p = PEOPLES[h.people], c = CLASSES[h.cls], styles = Object.keys(HAIR), beards = Object.keys(BEARDS), cloaks = Object.keys(CLOAKS), L = h.look;
+  L.build = int(o, 2); L.tone = int(o, p.tones.length); L.hair = styles[1 + int(o, styles.length - 1)]; L.hairColor = int(o, HAIR_COLORS.length); L.beard = L.build === 1 && int(o, 3) === 0 ? beards[1 + int(o, 3)] : 'none';
+  L.outfit = int(o, c.outfits.length); L.hat = int(o, 3) === 0 ? int(o, c.hats.length) : -1; L.cloak = int(o, 2) ? cloaks[1 + int(o, cloaks.length - 1)] : 'none';
+}
+export function randomHero(o) {
+  const h = blank(o.rng), any = (x) => pick(o, Object.keys(x));
+  h.people = any(PEOPLES); h.cls = any(CLASSES); h.past = any(BACKGROUNDS); h.vow = any(VOWS); h.pro = any(PRONOUNS); randomLook(h, o); h.name = rollName(o);
+  return h;
+}
+export const ready = (h) => !!(h.people && h.cls && h.past && h.vow && h.name);
