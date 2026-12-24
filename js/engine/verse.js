@@ -8,12 +8,13 @@ import { VERSES as STAIR } from '../../data/stair.js';
 import { VERSES as CROWN } from '../../data/crown.js';
 import { VERSES as EIGHTH } from '../../data/chapter8.js';
 import { VERSES as NINTH } from '../../data/chapter9.js';
+import { VERSES as TENTH } from '../../data/chapter10.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
 const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('*', '').replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
 const REALM = { shore, steps, stair, crown };          // chapters Four to Seven are wherever you went
-export const verses = (run) => (run.chapter === 9 ? ninth : run.chapter === 8 ? eighth : run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
+export const verses = (run) => (run.chapter === 10 ? tenth : run.chapter === 9 ? ninth : run.chapter === 8 ? eighth : run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
 const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
 export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, found: found(run), stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
@@ -67,6 +68,17 @@ function ninth(run) {
   if (f.echoes) out.push(V.echoes[f.echoes]);
   if (t.wind) out.push([...V.wind[t.wind.approach], ...V.wind[t.wind.end]]);
   if (run.big) out.push([...V.top[run.stand || 'stay'], ...V.top[run.big.tier]]);
+  return out;
+}
+function tenth(run) {
+  const V = TENTH, t = run.tale, said = run.said || {}, f = run.flags, out = [V.duck], asked = ['sorry10', 'lamps10', 'night10', 'bram10', 'gloam10', 'things10', 'pockets10'].filter((id) => said[id]);
+  if (t.corner) out.push([...V.corner[t.corner.approach], ...V.corner[t.corner.end]]);
+  if (asked.length) out.push(V.sit[asked.some((id) => said[id].ok) ? 'some' : 'none']);
+  if (f.dots) out.push(V.dots[f.dots]);
+  if (t.box) out.push([...V.box[t.box.approach], ...V.box[t.box.end]]);
+  if (f.feast) out.push(V.feast);
+  if (t.theend) out.push([...V.theend[t.theend.approach], ...V.theend[t.theend.end]]);
+  if (run.big) out.push([...V.last[run.stand || 'dawn'], ...V[run.stand || 'dawn'][run.big.tier]], V.good);
   return out;
 }
 function shore(run) {

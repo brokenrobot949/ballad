@@ -14,14 +14,14 @@ export const SPREAD = [3, 2, 1, 1, 0, -1];
 // A level here is worth two in the full rules, so level 10 is as high as anyone goes.
 const upTo = (h) => { const l = h.level || 1; return { l, full: l * 2, prof: 2 + Math.floor((l * 2 - 1) / 4), best: Math.min(2, Math.floor(l / 2)), next: Math.max(0, Math.min(3, Math.floor(l / 2) - 2)) }; };          // so there's always something: your best ability at 2 and 4, your next best at 6, 8 and 10, and your training in between
 // From level 3, the attacks that cost nothing roll one more die.
-export const practiced = (h, m) => { const l = h.level || 1; return l >= 3 && l < 10 && m.use === 'action' && !!m.dmg && !m.cost && !m.once && !m.prop; };
+export const practiced = (h, m) => { const l = h.level || 1; return l >= 3 && !h.old && m.use === 'action' && !!m.dmg && !m.cost && !m.once && !m.prop; };
 export const diceFor = (h, m) => (practiced(h, m) ? m.dmg.replace(/^\d+/, (n) => +n + 1) : m.dmg);
 export const sides = (d) => +d.split('d')[1], count = (d) => +d.split('d')[0];
 
 export function blank(rng) { return { people: '', cls: '', past: '', vow: '', name: '', pro: 'they', level: 1, order: null, look: { build: 0, tone: 1, hair: 'shaggy', hairColor: 1, beard: 'none', outfit: 0, hat: -1, cloak: 'none' }, rng: rng >>> 0 }; }
 
-// The specialty, and what it does. At the height of your powers a hundred years ago it was all just you, so it doesn't count there.
-export const pathOf = (h) => ((h.level || 1) < 10 && PATHS[h.path]) || {};
+// The specialty, and what it does. A hundred years ago (old) it was all just you, so it doesn't count there, and nor does anything else that you've picked up since.
+export const pathOf = (h) => (!h.old && PATHS[h.path]) || {};
 // Everything you know that takes up room. You can have six of them ready; anything that waits its turn, or came with you, is always there.
 export const READY = 6;
 export const known = (h) => { const c = CLASSES[h.cls], p = pathOf(h); return [...c.moves, ...(h.learned || []), ...(p.move ? [p.move] : [])]; };
@@ -38,8 +38,8 @@ export function sheetOf(h) {
   const skills = [];
   for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
   const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0) + (h.prayer === 'strong' ? l : 0);
-  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0) + (h.hoard === 'scale' && l < 10 ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
-  const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); if (h.hoard === 'jar' && l < 10) moves.push('jar'); moves.push('dodge');
+  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (h.old ? 3 : h.charm ? 1 : 0) + (h.hoard === 'scale' && !h.old ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
+  const moves = h.old ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && !h.old) moves.push('breath'); if (h.hoard === 'jar' && !h.old) moves.push('jar'); if (h.boon && !h.old) moves.push(h.boon); moves.push('dodge');          // boon: something the Dark's been keeping for you
   return { mod, skills, hp, ac, prof, embers: 2 + l + (h.kept === 'flask' ? 1 : 0), moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
 }
 export const callName = (h, id) => (h.weapon && id === CLASSES[h.cls].main ? h.weapon : MOVES[id].name);          // the weapon you named goes by its name

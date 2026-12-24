@@ -296,6 +296,74 @@ def yeti():       # Mrs. Thaw, in her apron
     d.point([(15, 9), (16, 9)], fill=ln); d.line([(13, 11), (14, 12), (17, 12), (18, 11)], fill=ln); d.point([(14, 11), (17, 11)], fill=white); d.point([(11, 10), (20, 10)], fill=C(214, 160, 176))
     for x, y in ((8, 14), (23, 14), (7, 20), (24, 20), (9, 5), (22, 5)): d.point((x, y), fill=dim)
     return im
+# Chapter Ten's. The coat on a chair, twice: once when you can't see what it is, and once when you can.
+def chair(dark=False):
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,)
+    ln, wood, lit, coat, coat2, brass, seat = [C(74, 80, 128)] + [C(26, 26, 44)] * 6 if dark else (C(44, 30, 30), C(150, 100, 64), C(190, 138, 92), C(86, 80, 122), C(64, 60, 96), C(234, 184, 74), C(196, 84, 90))
+    for x in (8, 22): d.rectangle((x, 20, x + 2, 31), fill=wood, outline=ln)
+    d.line((10, 27, 22, 27), fill=lit if not dark else ln)
+    d.rectangle((7, 1, 9, 5), fill=lit, outline=ln); d.rectangle((22, 1, 24, 5), fill=lit, outline=ln)          # the tops of its back
+    d.rectangle((6, 19, 25, 22), fill=seat, outline=ln)
+    d.polygon([(11, 3), (20, 3), (25, 5), (28, 9), (30, 20), (26, 21), (24, 14), (24, 25), (7, 25), (7, 14), (5, 21), (1, 20), (3, 9), (6, 5)], fill=coat, outline=ln)
+    if dark:
+        for x in (12, 18): d.point((x, 8), fill=C(120, 130, 190))          # that might be eyes
+        return im
+    d.polygon([(11, 3), (20, 3), (17, 9), (14, 9)], fill=coat2, outline=ln); d.line((15, 9, 15, 24), fill=ln); d.line((8, 14, 8, 23), fill=coat2); d.line((23, 14, 23, 23), fill=coat2)
+    for y in (12, 16, 20): d.point([(17, y), (18, y)], fill=brass)
+    return im
+def stonebox(lid=1):       # 0: shut. 1: open, and in a bad mood
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, st, lit, dim, dark, white, yel, red = C(46, 42, 50), C(166, 160, 154), C(204, 198, 190), C(124, 118, 118), C(24, 20, 34), C(250, 248, 240), C(244, 196, 66), C(176, 70, 80)
+    for x in (4, 23): d.rectangle((x, 28, x + 5, 31), fill=dim, outline=ln)          # its corners, that it walks on
+    d.polygon([(3, 14), (28, 14), (27, 29), (4, 29)], fill=st, outline=ln); d.line((5, 16, 5, 27), fill=lit); d.line((26, 16, 26, 27), fill=dim); d.line((5, 28, 26, 28), fill=dim)
+    for x in (7, 19): d.rectangle((x, 21, x + 5, 26), fill=lit, outline=dim)
+    d.line([(13, 27), (15, 24), (14, 22), (17, 20)], fill=ln)
+    if lid:
+        d.rectangle((4, 9, 27, 16), fill=dark, outline=ln); d.rectangle((9, 14, 22, 16), fill=red)
+        for x in (5, 9, 13, 17, 21, 25): d.polygon([(x, 16), (x + 2, 16), (x + 1, 14)], fill=white)
+        d.polygon([(1, 8), (4, 1), (29, 1), (30, 8)], fill=lit, outline=ln); d.line((5, 3, 27, 3), fill=white); d.line((3, 7, 29, 7), fill=dim)
+        for x in (10, 19): d.rectangle((x, 10, x + 2, 12), fill=yel); d.point((x + 1, 12), fill=ln)
+        d.line((9, 9, 12, 10), fill=ln); d.line((19, 10, 22, 9), fill=ln); top = 1
+    else:
+        d.polygon([(1, 14), (3, 8), (28, 8), (30, 14)], fill=lit, outline=ln); d.line((4, 10, 27, 10), fill=white); d.line((3, 13, 28, 13), fill=dim); top = 8
+    for x, y in ((14, top), (17, top - 1 if top else 0), (20, top)):          # somebody's left it some daisies
+        y = max(1, y); d.point([(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)], fill=white); d.point((x, y), fill=yel)
+    return im
+LETTER = {'T': ['#######', '#######', '  ###  ', '  ###  ', '  ###  ', '  ###  ', '  ###  ', '  ###  '], 'H': ['## ##', '## ##', '## ##', '#####', '#####', '## ##', '## ##', '## ##'], 'E': ['######', '######', '##    ', '##### ', '##### ', '##    ', '######', '######'], 'N': ['##  ##', '### ##', '### ##', '######', '######', '## ###', '## ###', '##  ##'], 'D': ['##### ', '######', '##  ##', '##  ##', '##  ##', '##  ##', '######', '##### ']}
+def letters(im, word, x, y, fill, lit, wide=1):
+    d = im.load()
+    for ch in word:
+        for j, row in enumerate(LETTER[ch]):
+            for i, c in enumerate(row):
+                if c == '#':
+                    for w in range(wide):
+                        if 0 <= x + i * wide + w < 32: d[x + i * wide + w, y + j] = lit if j == 0 else fill
+        x += len(LETTER[ch][0]) * wide + 1
+def the_end():       # three letters, and three more, and a hat
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, ink, lit, paper, white, gold, red = C(20, 18, 30), C(48, 42, 62), C(120, 112, 146), C(232, 222, 198), C(255, 255, 255), C(234, 184, 74), C(196, 72, 78)
+    for x in (9, 19): d.rectangle((x, 26, x + 2, 30), fill=ink); d.line((x - 1, 31, x + 4, 31), fill=ln); d.line((x - 1, 30, x + 4, 30), fill=ink)
+    d.line([(3, 12), (1, 16), (2, 20)], fill=ln, width=2); d.line([(27, 12), (30, 15), (29, 19)], fill=ln, width=2); d.ellipse((27, 18, 31, 22), fill=gold, outline=ln); d.point([(29, 19), (29, 20), (30, 20)], fill=ln); d.rectangle((0, 19, 3, 21), fill=paper, outline=ln)          # it's got a watch, and a thumb
+    d.rectangle((4, 4, 27, 26), fill=paper); letters(im, 'THE', 6, 8, ink, lit); letters(im, 'END', 6, 17, ink, lit)
+    d.rectangle((11, 0, 20, 3), fill=ink, outline=ln); d.line((12, 2, 19, 2), fill=red); d.rectangle((8, 3, 23, 4), fill=ln)          # a very neat hat
+    for x in (12, 18): d.rectangle((x, 5, x + 2, 6), fill=white, outline=None); d.point([(x + 1, 6), (x + 1, 5)], fill=ln)
+    return im
+def then_what():       # and this is what it's like when it doesn't know
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, ink, lit, paper, white, yel, pink, wood = C(30, 34, 62), C(76, 94, 158), C(150, 170, 220), C(246, 238, 218), C(255, 255, 255), C(240, 186, 70), C(226, 140, 146), C(238, 212, 170)
+    for x in (9, 19): d.rectangle((x, 27, x + 2, 30), fill=ink); d.line((x - 1, 31, x + 4, 31), fill=ln)
+    d.line([(4, 16), (1, 18), (3, 21)], fill=ln, width=2); d.line([(26, 15), (29, 13)], fill=ln, width=2)
+    d.rectangle((4, 4, 27, 27), fill=paper); letters(im, 'TH', 9, 9, ink, lit); letters(im, 'EN', 9, 19, ink, lit)
+    for x in (12, 18): d.rectangle((x, 5, x + 2, 7), fill=white, outline=lit); d.point((x + 1, 6), fill=ln)
+    d.polygon([(28, 2), (30, 2), (30, 17), (28, 17)], fill=yel, outline=ln); d.rectangle((28, 0, 31, 2), fill=pink, outline=ln); d.polygon([(28, 17), (31, 17), (29, 21)], fill=wood, outline=ln)          # it's Dorrie's
+    d.line([(9, 3), (12, 1), (15, 3), (18, 0), (21, 3)], fill=ln); return im
+def hush():       # this is what the Dark looks like
+    im = Image.new('RGBA', (32, 32), (18, 18, 34, 255)); d = im.load()
+    for x, y in ((7, 9), (23, 6), (25, 20), (12, 24)): d[x, y] = (255, 246, 214, 255)
+    for x, y in ((16, 14), (4, 19), (19, 27), (29, 12), (14, 4)): d[x, y] = (120, 126, 176, 255)
+    return im
+OWN['own/corner'] = chair(True); OWN['own/chair'] = chair(); OWN['own/box'] = stonebox(); OWN['own/box-shut'] = stonebox(0); OWN['own/the-end'] = the_end(); OWN['own/then'] = then_what(); OWN['own/hush'] = hush()
 OWN['own/foothill'] = foothill(); OWN['own/wind'] = wind(); OWN['own/yeti'] = yeti()
 OWN['own/suitcase'] = draw(['    kkk    ', '   k   k   ', 'kkkkkkkkkkk', 'kobbbobbbok', 'kobwwobrbok', 'kobwwobrbok', 'kobbbobbbok', 'kobbbobbbok', 'kkkkkkkkkkk'], 20, 21, INK)
 names = []

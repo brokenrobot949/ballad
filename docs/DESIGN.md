@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 6, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 has begun: Chapters Eight and Nine, the first two of Act III. The title and all names are still working ones.
+Design draft 7, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 is nearly done: Chapters Eight, Nine and Ten, the whole of Act III, with four endings. **The story can be played from the first page to the last.** The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -165,7 +165,7 @@ Each step ends with something to play and a reason to stop or go on.
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
-5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight and Nine built and put online December 24, 2026.**
+5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight, Nine and Ten, and the four endings, built and put online December 24, 2026.** That's the whole of the story.
 
 ## What step 1 has in it
 
@@ -456,7 +456,7 @@ On Hero the fights last between five and a half and six rounds, and up to eight 
 
 **All four, in any order:** in eight different orders, every fight stays between 97 and 100 on Hero.
 
-## What Act III has in it so far
+## What Act III has in it
 
 **Chapter Eight,** for a hero who has been to all four realms. It carries straight on from whichever came last.
 
@@ -493,6 +493,7 @@ On Hero the fights last between five and just over six rounds. The Shapes druid 
 | Four to Seven | 39 to 60 | 7 to 24 |
 | Eight | 33 to 49 | the same |
 | Nine | 36 to 48 | built this way |
+| Ten | 50 to 60, and about 75 in the first fight, where listening helps | built this way |
 
 Those fifteen are about as hard to win as they were on Hero, tried on the same heroes with the old numbers and the new. Foes hit about half as hard again when they do hit. The Shapes druid loses a little by it (about 94 wins in a hundred, from 97), and Legend is a few wins in a hundred harder in the later realms.
 
@@ -520,7 +521,36 @@ Those fifteen are about as hard to win as they were on Hero, tried on the same h
 
 On Hero the first two last nearly five rounds and the boss six and a half. The Shapes druid has the hardest time again: about 74 with the boss. The Big Roll comes out best about two times in five, in the middle a third of the time, and worst one time in four.
 
-**Left for later:** Chapter Ten, the endings, the last four classes, and a shelf for finished ballads.
+**Chapter Ten,** for a hero who has finished Nine. It's the top of the mountain, and the end.
+
+- **Three fights,** each with four ways in, two pull tabs and three endings.
+- **A talk.** There's time to ask four things, out of six or seven, and then you get asked something back.
+- **A present, picked by feel.** Four of them, and you can only keep one. Each is an Epic Boon from the free rules.
+- **Five stars to join up,** all in one go, without lifting your finger or going along the same line twice. After three tries somebody helps.
+- **A last long rest,** with everybody there, and a tenth old move.
+- **The choice.** There are four endings, and all four are good ones. Before you pick, everybody has a say about it.
+- **The last Big Roll,** with up to 32 dice. It doesn't decide *whether* it works. It decides how well: each ending has three versions, so there are twelve last pages.
+- **How they all got on.** Tap anybody to find out. What you said in Chapter Eight, and who you made friends with, both get an answer.
+- **Going back.** Once it's over you can go back to the choice and pick another one. The book remembers which of the four you've seen.
+
+**New rules in Ten**
+
+- **In the dark.** In one fight you can't see what the foe's about to do. You can only hear it. Listening takes your bonus action, tells you what it is, and gives you advantage to dodge.
+- **A lid.** One foe shuts itself up, and takes half damage until you knock.
+- **Pages running out.** The last boss turns a page every round, and when there are none left it does something enormous. Turning back a page takes your bonus action and buys you two. It also brings somebody back from the chapter that you turn to, to help. There are ten to turn back to, in the order that *you* went.
+- **Epic Boons:** Night Spirit (Hidden, and half damage for three turns), Fate (add 2d4 to a roll that failed, twice a fight), Combat Prowess (a miss becomes a hit, three times a fight) and Spell Recall (you often get your Embers back).
+
+**Wins in a hundred,** for heroes who've finished Chapter Nine:
+
+| | First fight | Second fight | The boss |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 99 |
+| Hero | 96 | 99 | 96 |
+| Legend | 85 | 92 | 91 |
+
+On Hero the fights last between five and a half and six and a half rounds. Clerics, druids and monks have the hardest time: between 82 and 90 somewhere in the chapter. The Big Roll comes out best two times in five, in the middle two times in five, and smallest one time in five.
+
+**Left for later:** the last four classes (Paladin, Ranger, Sorcerer and Warlock), and a shelf for finished ballads.
 
 ## Practical notes
 

@@ -212,6 +212,32 @@ export const FOES = {
       { name: 'Down the back of your neck', dmg: '4d12', plus: 52, snuffs: true, reach: 'far', icon: 'wind-slap' },
       { name: 'Blows you into a drift', dmg: '4d12', plus: 52, catches: true, reach: 'far', icon: 'snowflake-1' },
     ] },
+  // Chapter Ten. noise: all that you get to hear of it, in the dark. idle: it does nothing (still: what to say about that)
+  corner: { name: 'Something in the Corner', kind: 'The Something', it: 'it', spr: 'corner', size: 2.1, color: '#1c1a28', hp: 160, ac: 13, reflex: 12, will: 11, atk: 13, first: 2,
+    turns: [
+      { name: 'Puts an arm round you', noise: 'Rustle, rustle', dmg: '4d12', plus: 52, catches: true, reach: 'far', icon: 'shirt-button' },
+      { name: 'Falls on top of you', noise: 'Creeeeeak', dmg: '8d8', plus: 64, prone: true, heavy: true, icon: 'falling' },
+      { name: 'Stands there', noise: '…', idle: true, still: true, icon: 'ghost' },
+      { name: 'Gets you on the shin', noise: 'Tock', dmg: '4d12', plus: 54, reach: 'far', icon: 'knee-cap' },
+    ] },
+  box: { name: 'Your Box', kind: 'The Box', it: 'it', spr: 'box', size: 2.3, color: '#8d8a88', hp: 158, ac: 14, reflex: 11, will: 12, atk: 13, first: 1,
+    turns: [
+      { name: 'Puts you to bed', dmg: '4d12', plus: 52, catches: true, icon: 'coffin' },
+      { name: 'Pulls its lid down', shut: true, icon: 'padlock' },
+      { name: 'Comes down on you, end first', dmg: '8d8', plus: 66, prone: true, heavy: true, icon: 'stone-tablet' },
+      { name: 'Slams its lid', dmg: '4d12', plus: 54, reach: 'far', icon: 'tombstone' },
+    ] },
+  theend: { name: 'The End', kind: 'The End', it: 'it', spr: 'theend', size: 3.2, color: '#2a2630', hp: 198, ac: 14, reflex: 13, will: 13, atk: 12, first: 3,
+    turns: [
+      { name: 'Puts a full stop on you', dmg: '4d12', plus: 32, reach: 'far', icon: 'ball-pyramid' },
+      { name: 'Comes down like a stamp', dmg: '4d12', plus: 32, prone: true, icon: 'thor-hammer' },
+      { name: 'Right across the page, in capitals', dmg: '8d8', plus: 46, heavy: true, icon: 'quill-ink' },
+    ],
+    later: [
+      { name: 'Rubs out where you’re standing', dmg: '4d12', plus: 32, reach: 'far', icon: 'pencil' },
+      { name: 'And they all went home', dmg: '4d12', plus: 32, reach: 'far', icon: 'house' },
+      { name: 'Right across the page, in capitals', dmg: '8d8', plus: 48, heavy: true, icon: 'quill-ink' },
+    ] },
 };
 // How hard the fights are. It only changes the other side.
 export const DIFF = { story: { name: 'Story', hp: 0.7, atk: -2, text: 'Foes are weaker. For the tale.' }, hero: { name: 'Hero', hp: 1, atk: 0, text: 'You’ll win most of the time, and feel it.' }, legend: { name: 'Legend', hp: 1.25, atk: 2, text: 'For people who like the word “lost”.' } };

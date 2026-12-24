@@ -93,8 +93,8 @@ export async function warm9(next) {
 }
 
 // ---------------------------------------------------------------- one to a step
-const COMES = { farmer: 'farmer', thaw: 'thaw', mare: 'mare', harriet: 'harriet', ada: 'ada', jory: 'jory', snib: 'snib', tib: 'tib', maud: 'maud', moths8: 'woolmoth', court: 'mayor', highmarch: 'penny', restwell: 'ferry' };          // who comes, by what they're called in the list of dice
-const CROWD = [[-3.35, 0.75], [3.45, 0.55], [-2.55, -0.3], [2.65, -0.42], [-3.6, -0.75], [3.65, -0.85], [-1.5, -0.62], [1.55, -0.55], [-3.4, 1.95], [3.45, 1.85], [-2.35, -1.25], [2.45, -1.25], [-0.7, -0.95]];
+export const COMES = { farmer: 'farmer', thaw: 'thaw', mare: 'mare', harriet: 'harriet', ada: 'ada', jory: 'jory', snib: 'snib', tib: 'tib', maud: 'maud', moths8: 'woolmoth', court: 'mayor', highmarch: 'penny', restwell: 'ferry' };          // who comes, by what they're called in the list of dice
+export const CROWD = [[-3.35, 0.75], [3.45, 0.55], [-2.55, -0.3], [2.65, -0.42], [-3.6, -0.75], [3.65, -0.85], [-1.5, -0.62], [1.55, -0.55], [-3.4, 1.95], [3.45, 1.85], [-2.35, -1.25], [2.45, -1.25], [-0.7, -0.95]];
 async function mountain(crowd) {
   const r = run(), ids = helpers(r).map((x) => x.id), list = [heroAt(0, 1.35), folk('keeperIn', -0.95, 1.1), folk('gloam', -1.8, 1.4), folk('bram', 0.95, 0.95), folk('dorrie', 1.9, 1.4)]; if (pal()) list.push(folk('pockets', -2.65, 1.65));
   if (crowd) { list.push(folk('inky', 0.75, 1.9)); Object.keys(COMES).filter((k) => ids.includes(k)).forEach((k, i) => { const [x, z] = CROWD[i]; list.push(folk(COMES[k], x, z, k === 'moths8' ? { fly: 1.6 } : k === 'mare' ? { size: 1.5 } : k === 'maud' ? { size: 1.5 } : k === 'thaw' ? { size: 1.5 } : {}, k)); }); } await arrive(list, 50);
