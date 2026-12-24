@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 8, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 is nearly done: Chapters Eight, Nine and Ten, the whole of Act III, with four endings, and all twelve classes. Only the shelf is left. **The story can be played from the first page to the last.** The title and all names are still working ones.
+Design draft 8, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. So is step 5: Chapters Eight, Nine and Ten, the whole of Act III, with four endings, all twelve classes, and the shelf. Everything in the build order is made. **The story can be played from the first page to the last.** The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -165,7 +165,7 @@ Each step ends with something to play and a reason to stop or go on.
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
-5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight, Nine and Ten, and the four endings, built and put online December 24, 2026.** That's the whole of the story. **The last four classes** (Paladin, Ranger, Sorcerer and Warlock) **built the same day.** The shelf is left.
+5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight, Nine and Ten, and the four endings, built and put online December 24, 2026.** That's the whole of the story. **The last four classes** (Paladin, Ranger, Sorcerer and Warlock) **built the same day,** and so was **the shelf.**
 
 ## What step 1 has in it
 
@@ -308,7 +308,7 @@ Built December 23, 2026: the second half of step 3, and the end of Act I. Who an
 On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Chorus bard hardest (89). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
 The Life cleric used to be the weakest specialty. Sacred Flame now does more damage for them, which took them from 86 to 97 at the Pageant.
 
-**Left for later:** the four last classes (now made: see the end), and a shelf for finished ballads.
+**Left for later:** the four last classes and a shelf for finished ballads (all now made: see the end).
 
 ## What Act II has in it
 
@@ -572,7 +572,19 @@ Built December 24, 2026, for every chapter. Each has two specialties, a new old 
 
 **Wins in a hundred on Hero** run from about 80 to 100 in every chapter, the same as the first eight classes. Paladins, rangers and warlocks are mostly between 95 and 100, and sorcerers between 80 and 97: they have the fewest Hit Points of anybody. The Dragon in the Family finds the Keeper hardest (86), and the Hiccups the Pageant (83). The first eight classes play exactly as they did before.
 
-**Left for later:** a shelf for finished ballads.
+### The shelf (built December 24, 2026)
+
+Until now, a new hero wiped out the last one. Now every ballad has a book of its own.
+
+- **What goes up.** A ballad goes on the shelf when it's finished, and stays there. If you begin another before you've finished, the old one goes up with a red ribbon in it, to mark your place. Ballads that were finished before there was a shelf go up by themselves.
+- **The spines.** Each is in its class's color, with the hero's name down it. A finished one has gold bands and the sign of its ending. An unfinished one has its class's sign and the ribbon.
+- **Taking one down** puts its name on the cover of the book on the table. A finished one can be read from the beginning: ten pages, one for each chapter, each the last page of that chapter with whoever was there, and its verses. It can also be opened at the last page, to choose another ending. Every ending that hero's had is listed.
+- **An unfinished one** can be read as far as it goes, or carried on with, even from half-way through a fight. Whatever's on the table goes up in its place.
+- **Either sort** can be kept as a picture, or taken off for good, which asks first. Endings you haven't seen aren't mentioned.
+- **Room.** A finished ballad takes about 27 KB, so a browser has room for well over a hundred. If it's ever full, the game says so before anything's lost.
+- The shelf is kept in the browser, like the rest of the game, so it doesn't follow you to another phone or computer.
+
+**Left for later:** nothing that was in the build order. The "later" column near the top still has ideas in it, like your last hero's ballad being sung in the next hero's taverns.
 
 ## Practical notes
 

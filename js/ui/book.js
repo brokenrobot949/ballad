@@ -8,7 +8,7 @@ import { LEGEND } from '../../data/peoples.js';
 import { heroCard } from './card.js';
 import { title, settings } from './title.js';
 import { fight, pull, untag } from './fight.js';
-import { torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
+import { run, torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
 import { door, road, market, cell, ward, wings, bow, end2 } from './tale2.js';
 import { coach, court, dinner, study, under, tower, map, end3 } from './tale3.js';
 import { choose } from './act2.js';
@@ -27,7 +27,7 @@ const STOPS = {
   tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
   square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
   lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
-  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3, 8: end8, 9: end9, 10: end10 }[data.run.chapter] || { shore: endShore, steps: endSteps, stair: endStair, crown: endCrown }[data.run.realm] || end)(),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => lastPage(),
   // Chapter Two
   door: () => door(() => go('road')), road: () => road(() => go('bridge')), bridge: () => fight('bridge', (b) => { finish(b); breather(rest(data.run)); go('market'); }),
   market: () => market(() => go('cell')), cell: () => cell(() => go('ward')), ward: () => ward(() => go('hounds')), hounds: () => fight('hounds', (b) => { finish(b); rest(data.run, true); go('wings'); }),
@@ -66,6 +66,7 @@ export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', 
   harness: 'on the front step', feet: 'in the foothills', black9: 'where the black starts', hut: 'at the Halfway Hut', doubts: 'having second thoughts', stove: 'with your feet up', echoes: 'listening', wind: 'on the ridge', warm9: 'where it won’t settle', relay: 'one step from the top',
   duck10: 'at the very top', corner: 'in the pitch dark', sit10: 'having a sit-down', dots10: 'looking up', box: 'being told to go to bed', feast10: 'at a midnight feast', theend: 'at the End', then10: 'on a clean page', go10: 'holding a pencil', after10: 'afterward', bed10: 'nearly asleep' };
 export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES[HOME()]);
+export const lastPage = () => ({ 2: end2, 3: end3, 8: end8, 9: end9, 10: end10 }[run().chapter] || { shore: endShore, steps: endSteps, stair: endStair, crown: endCrown }[run().realm] || end)();          // the last page of a chapter, which might be one out of an old ballad
 function finish(b) { absorb(data.run, b); data.battle = null; }
 export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }
 // Open the book where it was left, or at the beginning for a hero who hasn't been in it yet.

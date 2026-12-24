@@ -17,7 +17,8 @@ const REALM = { shore, steps, stair, crown };          // chapters Four to Seven
 export const verses = (run) => (run.chapter === 10 ? tenth : run.chapter === 9 ? ninth : run.chapter === 8 ? eighth : run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
 const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
-export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, found: found(run), stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
+export const chapterOf = (run, n) => (n === run.chapter ? { ...run } : { ...run, found: found(run), stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n });          // the way things stood at the end of an earlier chapter
+export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => verses(chapterOf(run, i + 1)));
 function opening(run) {
   const t = run.tale, V = VERSES, out = [V.mountain, run.found ? STEPS.found : V.gap, V.opening], had = (id) => run.help.includes(id);
   if (t.tomb) out.push([...V.tomb[t.tomb.approach], ...V.tomb[t.tomb.end === 'beat' && t.tomb.rose ? 'rose' : t.tomb.end]]);

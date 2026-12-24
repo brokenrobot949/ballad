@@ -1,7 +1,7 @@
 # The Ballad of ____: project notes for Claude Code
 
 A single-player epic told as a pop-up book, on simplified 2024 D&D rules, in the art style of Once Upon a Die.
-**Status: build steps 1 to 4 of 5 are made:** make a hero from twelve classes, then three chapters (the whole of Act I), then four realms in any order (the whole of Act II: the Last Shore, A Thousand Steps, the Dragon's Stair and Aldermark). Step 5, Act III, has all three chapters (Eight, Nine and Ten) and the four endings, so the story is finished, and all twelve classes are made. The shelf is left. Rob chose the story "the hero who already died".
+**Status: all five build steps are made:** make a hero from twelve classes, then three chapters (the whole of Act I), then four realms in any order (the whole of Act II: the Last Shore, A Thousand Steps, the Dragon's Stair and Aldermark). Step 5, Act III, has all three chapters (Eight, Nine and Ten) and the four endings, so the story is finished, all twelve classes are made, and so is the shelf. Rob chose the story "the hero who already died".
 The design and build order are in `docs/DESIGN.md`; follow it, and update it when Rob changes a decision.
 
 ## How it's put together
@@ -9,7 +9,7 @@ The design and build order are in `docs/DESIGN.md`; follow it, and update it whe
   saveable object and returns a list of events. `battle.js` is any fight, `story.js` the talks, camp, Big Roll and level-up, `verse.js` the song.
 - `js/ui/book.js` is the order of the pages (`STOPS`) and turns them. `fight.js` acts out a fight, `tale.js` Chapter One's pages that aren't
   one (and the talks, Big Roll and song every chapter shares), `tale2.js` Chapter Two's (and the flaps
-  and the long rest), `tale3.js` Chapter Three's, `act2.js` the map, `shore.js` the Last Shore's, `steps.js` A Thousand Steps', `stair.js` the Dragon's Stair's, `crown.js` Aldermark's, `tale8.js` Chapter Eight's, `tale9.js` Chapter Nine's, `tale10.js` Chapter Ten's and the endings, `rolls.js` what they share, `make.js` the bard, `keep.js` the ballad as a picture.
+  and the long rest), `tale3.js` Chapter Three's, `act2.js` the map, `shore.js` the Last Shore's, `steps.js` A Thousand Steps', `stair.js` the Dragon's Stair's, `crown.js` Aldermark's, `tale8.js` Chapter Eight's, `tale9.js` Chapter Nine's, `tale10.js` Chapter Ten's and the endings, `rolls.js` what they share, `make.js` the bard, `keep.js` the ballad as a picture, `shelf.js` the shelf (its words are in `data/shelf.js`).
 - `data/chapters.js` joins the chapters up. `chapter1.js` to `chapter3.js` have the words, `fights.js` to `fights3.js` the fights, `paths.js` the specialties,
   `moves.js` the moves. A new chapter needs those two files, a `paperN.js`, a `taleN.js`, and its pages in `book.js` (`STOPS`, `HOME`, `PLACES` and the `end` list), its verses in `verse.js`,
   its first page in `FIRST` in `chapters.js`, one more old move per class, a table in `sim.mjs`, and its pages in `check.mjs` and `robot.js`. Chapter Ten is the last, and has the endings in `data/endings.js`. Chapter Nine is the most ordinary to copy: `chapter9.js`, `fights9.js`, `paper9.js`, `tale9.js`. Who's still around in the next chapter is `CARRY`, and how a fight ended is turned into who that is by `LATE` in `story.js`.
@@ -26,11 +26,12 @@ The design and build order are in `docs/DESIGN.md`; follow it, and update it whe
 - After adding, removing or renaming a file run `node tools/check.mjs fix`: it rewrites the list of files `sw.js` keeps for playing offline.
 - `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
   the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.
+- **The shelf** is a saved key of its own, `ballad:shelf`, kept by `save.js`: `putAway` puts a copy of what's on the table on it, `takeDown` swaps. Call `putAway` before anything that writes over `data.hero`, and stop if it says false (no room). An old ballad is read back on the last page of each chapter: `lookBack` in `tale.js` makes `run()` that ballad for the time being, so a chapter's last page (`end8` and so on) must get everything from `run()`, never `data.run`, and save nothing.
 - **Classes** are all data: a line in `classes.js`, two specialties in `paths.js`, moves in `moves.js` (what each flag does is at the top of it) and lines of the same name in `LINES` in `fights.js`. A new kind of flag needs `battle.js`, `fight.js` to act it out, and `sim.mjs` so that the pretend player uses it. Choices in the middle of a roll are `ways` in `battle.js` and `EXTRA` in `rolls.js`. A specialty's `pet` is drawn small on the hero, and full size in `CAST` for running out.
 - New layers named in `data/peoples.js` or `data/classes.js` need `tools/bake.py`; new icons need `tools/icons.py`.
 - **Online:** https://brokenrobot949.github.io/ballad/, from the `main` branch of https://github.com/brokenrobot949/ballad. Pushing to `main` updates the
-  live game, so run the checks first. **Finished chapters always go public** (Rob, December 23, 2026): once one is built and tested, push it
-  without asking. For anything else, push only when Rob asks. This project commits with GitHub's no-reply address; keep it that way.
+  live game, so run the checks first. **Finished work always goes live** (Rob, December 24, 2026: "always push live"): once
+  something is built and tested, push it without asking, then check the live game. Don't push anything half-done. This project commits with GitHub's no-reply address; keep it that way.
 - To play locally: `node tools/serve.mjs 8123`, or Rob can double-click `play.cmd`.
 
 ## Who you're working with

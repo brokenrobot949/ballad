@@ -4,7 +4,7 @@ import { now, read, wipe, play, second } from './rolls.js';
 import { stage } from '../stage/stage.js';
 import { wait, tween, ease } from '../stage/anim.js';
 import { audio } from '../audio.js';
-import { data, save, seed } from '../save.js';
+import { data, save, seed, putAway, onTable, shelf as onShelf } from '../save.js';
 import { words, spots, choices, pick, choose, learn, lessons, callIt, helpers, bigRoll, tier, tiers, levelUp, turnChapter, onward, replay, unsay, LAMPS as THREE } from '../engine/story.js';
 import { figure } from '../engine/hero.js';
 import { verses } from '../engine/verse.js';
@@ -19,13 +19,17 @@ import { turnTo, hud, dress, leave, openBook, go, LAMPS } from './book.js';
 import { title } from './title.js';
 import { keepsake } from './keep.js';
 import { make } from './make.js';
+import { shelf, noRoom } from './shelf.js';
 
 const HOOK = CHAPTERS[1].HOOK;
 export const WIDE = { x: 0, half: 4.15, top: 4.1, front: 3.2, back: -2.3 }, ROOM = { x: 0, half: 3.7, top: 3.4, front: 3.2, back: -2.2 };
 const SIZE = { marlo: 1.12, posy: 0.74, kettle: 0.86, bram: 1.28, mayor: 1.02, pockets: 0.92, patron1: 0.95, folk1: 0.94, folk4: 0.82, tam: 0.7, nib: 0.78, dog: 0.62, nine2: 0.92, nine5: 0.95, tallow: 1.04, flitch: 0.98, dorrie: 1.1, aldous: 1.12, snuffer: 1.6, peddler: 0.98, captain: 1.08, coachman: 1.05, steed: 1.1, snail: 1.5, gardener: 0.9, inky: 0.72, cook: 1.06, cutter: 1.35, clock: 0.85, latch: 1.7, gloam: 1.15, guest3: 0.94, guest5: 0.96, ferry: 1.06, whelk: 0.8, crabBoat: 1.25, skipper: 0.92, nessa: 1.06, post: 0.98, wrecker: 1.06, old: 1.08, maud: 1.9, jory: 1.02, joryVest: 1.02, marrow: 1.06, dunnock: 1.2, goose: 1, ambrose: 0.95, twins: 0.72, twin2: 0.72, mason: 1.04, tally: 1.08, orrin: 1.06, plinth: 0.92, biscuit: 0.62, pane: 1.45, aldousClean: 2.1, snib: 0.82, cob: 0.94, nan: 0.98, purl: 0.88, mould: 0.95, tumble: 0.92, wat: 0.98, dot: 0.6, kob1: 0.82, kob2: 0.92, kob3: 0.88, yak: 1.35, harriet: 1.12, suit: 1.9, peebles: 1.04, boot: 0.96, ada: 1.06, lou: 1, batch: 1.08, chip: 0.92, lark: 1, finch: 1.04, pip: 0.66, pipHands: 0.66, perch: 0.88, hen: 0.5, penny: 1.1, tib: 0.76, tibDuck: 0.76, tibSmall: 0.66, enid: 0.6, justice: 2.1, interestSmall: 0.42, keeperHome: 1.1, keeperIn: 1.1, thaw: 1.7, then: 2.2, foothill: 1.9, ingle: 2, farmer: 1.04, mare: 2, coat: 2, woolmoth: 0.8, troll: 1.5 }, BASE = { thaw: '#c9d6ea', marlo: '#6b8a4a', posy: '#d9b65c', kettle: '#7d5bb0', bram: '#8a5a3a', mayor: '#6a4a86', pockets: '#5a7a4a', dorrie: '#a3312a', aldous: '#a3312a', captain: '#3f5a96', tallow: '#8a6a3a', flitch: '#6a4a5a', snuffer: '#22202c', nib: '#c9c6cf', peddler: '#c9c6cf', tam: '#c9c6cf', bed1: '#c9c6cf', bed2: '#c9c6cf', bed3: '#c9c6cf', coachman: '#3d3a5e', steed: '#8f86c0', snail: '#8f9ac0', gardener: '#5a7a5a', inky: '#6a5a9a', cook: '#c9b9a0', cutter: '#5a5a6a', clock: '#7a5a3a', latch: '#8a8a98', gloam: '#8f86a8', guest1: '#5a5688', guest2: '#6a4a78', guest3: '#4a6a8a', guest4: '#7a5a6a', guest5: '#5a5688', guest6: '#4a6a6a', ferry: '#3f7496', whelk: '#9a6a7a', crabBoat: '#7a4a34', skipper: '#b8902e', nessa: '#2f8a90', post: '#3a5490', wrecker: '#6a5a3a', old: '#6a8aa0', maud: '#4a3a5a', jory: '#c99a3a', joryVest: '#c99a3a', marrow: '#7a4a6a', dunnock: '#6a7a4a', goose: '#e8eef4', ambrose: '#7a5a92', twins: '#a83a34', twin2: '#3a5a98', mason: '#8a8078', tally: '#5a7a8a', orrin: '#c99a3a', plinth: '#8a6a4a', pane: '#3a4a7a', aldousClean: '#6d6a72', snib: '#6a9a5a', cob: '#3a3454', nan: '#a3423a', purl: '#6a9a5a', mould: '#3a4a9a', tumble: '#5a7ab0', wat: '#8a6a3a', dot: '#b89a8a', kob1: '#7a5a3a', kob2: '#8a4a3a', kob3: '#5a6a4a', yak: '#7a6a54', harriet: '#8a94a8', suit: '#3f7a45', peebles: '#4a5c96', boot: '#3f5088', ada: '#6a7a52', lou: '#2a2838', batch: '#c9b48a', chip: '#8a8078', lark: '#c87a9a', finch: '#4a7a6a', pip: '#c8503a', pipHands: '#c8503a', perch: '#8a9a5a', hen: '#c9a06a', penny: '#4a4658', tib: '#8a4a8a', tibDuck: '#8a4a8a', tibSmall: '#c9c6cf', enid: '#c9b48a', justice: '#b9b4ae', interestSmall: '#d8c9a0', keeperHome: '#b8902e', keeperIn: '#b8902e', farmer: '#b8574a', mare: '#2a2438', coat: '#8d8a94', woolmoth: '#a8a2b4', troll: '#5a7a5a' };
 export let cast = {};                                        // who's on the page, by name
 export const clear = () => { cast = {}; };
-export const run = () => data.run;
+let back = null, then = null;                               // somebody's reading an old ballad: the run as it was then, and what to do once its last page is up
+export const lookBack = (r, f = null) => { back = r; then = f; };
+export const looking = () => !!back;
+export const run = () => back || data.run;
 export const story = (list) => list.map((t) => `<p class="story">${em(t)}</p>`).join('');
 export const head = (P) => `${P.chapter ? `<p class="chapter">${P.chapter}</p>` : ''}${P.title ? `<h2>${P.title}</h2>` : ''}`;
 const whole = (t) => (t.includes('<i>') ? t.replace(/^(<svg.*?<\/svg>)?(.*)$/s, (all, pic = '', words) => `${pic}<span>${words}</span>`) : t);          // so that a leaning word keeps its place in the line
@@ -147,7 +151,7 @@ export async function end() {
   const gone = stale(), r = run(); if (!stage.bowl || stage.shut > 0.5 || !stage.cast.includes(stage.bowl)) { closeSheet(); cast = {}; const day = r.big?.tier === 'day'; audio.music(r.big?.tier === 'candle' ? 'tavern' : 'ending'); await turnTo(day ? 'dawn' : 'square', WIDE); if (gone()) return; await gather(r.big?.tier || 'lamp'); if (gone()) return; shine(r.big?.tier || 'lamp'); }
   finale();
 }
-export function finale() { const r = run(); hud(`Chapter ${NUMBER[r.chapter]}`, onward(r) || r.chapter < 10 ? 'The end, for now' : 'The End'); if (!r.sung) { r.sung = true; data.played++; save(); } song(); }
+export function finale() { if (back) { then(); return; } const r = run(); hud(`Chapter ${NUMBER[r.chapter]}`, onward(r) || r.chapter < 10 ? 'The end, for now' : 'The End'); if (!r.sung) { r.sung = true; data.played++; save(); } song(); }
 function song() {
   const r = run(), v = verses(r), more = r.hero.level <= Math.min(9, r.chapter); let n = 0; [0, 1, 2, 3].forEach((i) => setTimeout(() => snd('pen'), i * 380));
   sheet(`<p class="chapter">The Ballad of ${esc(run().hero.name)}</p><div class="ballad">${v.map((s) => `<p>${s.map((l) => `<span style="animation-delay:${(0.1 + n++ * 0.24).toFixed(2)}s">${esc(l)}</span>`).join('')}</p>`).join('')}</div>${more ? button(`${ic('round-star')} And after that?`) : button('Go on')}`, { on: () => (more ? grow() : last()) }, { cls: 'end song', sound: 'page', near: WIDE });
@@ -160,9 +164,11 @@ function grow() {
 function curtain() {
   const r = run(), C = book(r).CURTAIN, E = book(r).ENDINGS, seen = Object.keys(E).filter((id) => (data.ends || []).includes(id));
   sheet(`<h2>The End</h2><p class="story">${em(seen.length > 3 ? C.all : C.found(seen.length))}</p><div class="four">${Object.entries(E).map(([id, e]) => `<span class="${seen.includes(id) ? 'on' : ''}">${ic(seen.includes(id) ? e.icon : 'open-book')}<b>${seen.includes(id) ? e.name : '?'}</b></span>`).join('')}</div><div class="stack"><button class="btn" data-act="keep">${ic('scroll-unfurled')} Keep your ballad as a picture</button><button class="btn quiet" data-act="pencil">${ic('pencil')} <span>${C.back}<small>${C.small}</small></span></button><button class="btn quiet" data-act="song">${ic('musical-notes')} Hear it again</button><div class="row"><button class="btn quiet" data-act="again">${ic('open-book')} Play Chapter Ten again</button><button class="btn quiet" data-act="new">${ic('quill')} ${C.fresh}</button></div><button class="btn quiet" data-act="home">${ic('book-cover')} Close the book</button></div>`,
-    { song, keep: () => keepsake(r), pencil: () => { unsay(r); data.battle = null; save(); go('then10'); }, again: () => { data.run = replay(r); data.battle = null; go(data.run.at); }, new: another, home: () => leave().then(title) }, { near: WIDE, cls: 'end' });
+    { song, keep: () => keepsake(r), pencil: () => { unsay(r); data.battle = null; save(); go('then10'); }, again: () => { data.run = replay(r); data.battle = null; go(data.run.at); }, new: another, home: () => leave().then(() => { if (!landed) { title(); return; } const id = landed; landed = ''; shelf(id); }) }, { near: WIDE, cls: 'end' });
 }
-const another = async () => { await leave(); data.draft = null; data.step = 0; data.battle = null; save(); make(); };
+let landed = '';          // it's only just gone up on the shelf, and nobody's seen it there yet
+export const goesUp = () => { const had = onShelf().some((b) => b.done && onTable(b)); if (putAway(Date.now()) && !had) landed = data.hero.book; };
+const another = async (sure) => { if (sure !== true && !putAway()) { noRoom(() => another(true)); return; } await leave(); data.draft = null; data.step = 0; data.battle = null; save(); make(); };
 function last() {
   if (book(run()).CURTAIN) { curtain(); return; } const r = run(), n = r.chapter, on = onward(r), as = `is saved, just as ${{ she: 'she is', he: 'he is' }[r.hero.pro] || 'they are'}`, again = () => { if (n === 1) { openBook({ fresh: true }); return; } data.run = replay(r); data.battle = null; go(data.run.at); };
   sheet(`<h2>The end of Chapter ${NUMBER[n]}</h2><p class="story">${on ? `${esc(r.hero.name)} ${as}. There’s another page.` : `That’s as far as the book goes for now. ${esc(r.hero.name)} ${as}, for the next part.`}</p><div class="stack">${on ? `<button class="btn" data-act="next">${ic('open-book')} On to Chapter ${NUMBER[n + 1]}</button>` : ''}<button class="btn ${on ? 'quiet' : ''}" data-act="song">${ic('musical-notes')} Hear it again</button><button class="btn quiet" data-act="keep">${ic('scroll-unfurled')} Keep your ballad as a picture</button><div class="row"><button class="btn quiet" data-act="again">${ic('open-book')} Play Chapter ${NUMBER[n]} again</button><button class="btn quiet" data-act="new">${ic('quill')} Another hero</button></div><button class="btn quiet" data-act="home">${ic('book-cover')} Close the book</button></div>`,

@@ -3,7 +3,7 @@ import { $, sheet, redraw, closeSheet, ic, img, esc, em, snd, aim, toast } from 
 import { stage } from '../stage/stage.js';
 import { wait } from '../stage/anim.js';
 import { audio } from '../audio.js';
-import { data, save, seed } from '../save.js';
+import { data, save, seed, putAway } from '../save.js';
 import { blank, figure, randomLook, randomHero, rollName, ready } from '../engine/hero.js';
 import { PEOPLES, PLAIN, HAIR, HAIR_COLORS, BEARDS, CLOAKS, CLOAK_COLORS, LEGEND, CAST } from '../../data/peoples.js';
 import { CLASSES } from '../../data/classes.js';
@@ -91,7 +91,7 @@ async function finish() {
   sheet(`${verse(`“…was <ins>${esc(h.name)}</ins>.”`)}${marlo('The whole inn has gone quiet. “I’ve sung that song for thirty years,” says Old Marlo. “How would *you* know a thing like that?”')}<div class="row"><button class="btn go" data-act="shut">${ic('book-cover')} Finish your drink, and go</button></div>`, { shut: cover }, { cls: 'make', near: ROOM });
 }
 async function cover() {
-  closeSheet(); audio.music(''); data.hero = h; data.draft = null; data.step = 0; data.battle = null; data.run = null; save(); stage.name(''); aim('shut', 1500); await stage.close({ sound: snd }); await wait(350);
+  closeSheet(); audio.music(''); putAway(); data.hero = h; data.draft = null; data.step = 0; data.battle = null; data.run = null; save(); stage.name(''); aim('shut', 1500); await stage.close({ sound: snd }); await wait(350);
   for (let i = 1; i <= h.name.length; i++) { stage.name(h.name, i); if (h.name[i - 1] !== ' ') { snd('stamp'); audio.note([3, 7, 10, 15, 19][i % 5] - 12, { vol: 0.05, len: 0.5 }); } await wait(95); }
   audio.grand(); stage.burst({ x: 0, y: 1.4, z: 1.4 }, 'spark', 34, { up: 3, out: 5, size: 0.3, life: 1300, spread: 3 }); await wait(700);
   sheet(`<p class="center">That’s how they sing it. This is how it went.</p><div class="row"><button class="btn go" data-act="open">${ic('open-book')} Open the book</button></div>`, { open: () => { closeSheet(); openBook(); } }, { cls: 'thin', near: 'shut' });

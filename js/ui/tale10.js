@@ -16,7 +16,7 @@ import { TOLD, AFTER, GOODNIGHT } from '../../data/endings.js';
 import { fillMove, useName } from './card.js';
 import { ways } from './fight.js';
 import { turnTo, hud } from './book.js';
-import { cast, clear, run, story, head, button, folk, heroAt, arrive, stale, talk, count, finale, WIDE, ROOM } from './tale.js';
+import { looking, goesUp, cast, clear, run, story, head, button, folk, heroAt, arrive, stale, talk, count, finale, WIDE, ROOM } from './tale.js';
 import { pause, kept } from './tale2.js';
 import { COMES, CROWD } from './tale9.js';
 
@@ -147,5 +147,5 @@ export async function bed10(next) {
 }
 async function bedtime(inside) { const way = run().stand || 'dawn'; if (inside) { things([['bed10', -1.35, -0.6, { s: 0.95 }], ['chair10', 1.15, -0.85, { s: 0.75 }], ...(way === 'dawn' ? [['box10', 2.3, 0.35, { s: 0.42 }]] : [])]); const h = heroAt(-0.6, 0.35); await arrive([h]); return; } if (way === 'night') { things([['blanket10', -0.55, 0.15, { s: 0.85 }], ['chair10', 2.05, -0.55, { s: 0.75 }]]); await arrive([heroAt(-0.45, 0.65), folk('keeperIn', -1.55, 0.95), folk('bram', 0.75, 1.1)]); return; } things([['chair10', 0, -0.1, { s: 0.8 }], ['box10', -2.1, -0.6, { s: 0.5 }]]); await arrive([folk('keeperIn', 0.05, 0.15), folk('inky', -0.95, 0.75), folk('bram', 1.15, 0.85)]); }
 export async function end10() {
-  const gone = stale(), r = run(), way = r.stand || 'dawn', page = 'bed' + way; audio.music('ending'); data.ends = [...new Set([...(data.ends || []), way])]; save(); if (stage.id !== page || stage.shut > 0.5 || !cast.then || !stage.cast.includes(cast.then)) { closeSheet(); clear(); await turnTo(page, WIDE); if (gone()) return; await bedtime(way === 'dawn' || way === 'share'); if (gone()) return; const t = folk('then', 2, -0.55, { size: 1.8 }); t.dress(CAST.theend); await t.enter(0); if (gone()) return; stage.light(way === 'sun' ? 6 : 14); } finale();
+  const gone = stale(), r = run(), way = r.stand || 'dawn', page = 'bed' + way; audio.music('ending'); if (!looking()) { data.ends = [...new Set([...(data.ends || []), way])]; save(); goesUp(); } if (stage.id !== page || stage.shut > 0.5 || !cast.then || !stage.cast.includes(cast.then)) { closeSheet(); clear(); await turnTo(page, WIDE); if (gone()) return; await bedtime(way === 'dawn' || way === 'share'); if (gone()) return; const t = folk('then', 2, -0.55, { size: 1.8 }); t.dress(CAST.theend); await t.enter(0); if (gone()) return; stage.light(way === 'sun' ? 6 : 14); } finale();
 }

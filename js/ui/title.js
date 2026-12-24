@@ -2,18 +2,20 @@
 import { $, closeSheet, ic, aim, modal, redrawModal, closeModal, globals, esc } from './dom.js';
 import { stage } from '../stage/stage.js';
 import { audio } from '../audio.js';
-import { data, save } from '../save.js';
+import { data, save, shelf as books, putAway, finished } from '../save.js';
 import { credits } from './credits.js';
 import { make } from './make.js';
 import { openBook, place } from './book.js';
 import { DIFF } from '../../data/foes.js';
+import { shelf, noRoom } from './shelf.js';
+import { SHELF } from '../../data/shelf.js';
 export function title() {
-  document.body.classList.add('titled'); audio.music('title'); closeSheet(); const r = data.run, going = r && data.hero, half = data.draft && data.step > 0; stage.name(data.hero ? data.hero.name : '');
-  $('#title').innerHTML = `<nav>${half ? `<button class="btn big" data-act="half">${ic('conversation')} <span>Back to the bard<small>He’s kept your place</small></span></button>` : data.hero ? `<button class="btn big" data-act="on">${ic('open-book')} <span>Open the book<small>${esc(data.hero.name)}, ${going ? place(r) : 'from the beginning'}</small></span></button>` : ''}
-    <button class="btn ${half || data.hero ? 'quiet' : 'big'}" data-act="new">${ic('quill')} ${data.hero || half ? 'Begin another ballad' : 'Begin the ballad'}</button><div class="lks"><button class="lk" data-act="settings">${ic('sound-on')} Settings</button><button class="lk" data-act="credits">${ic('scroll-unfurled')} Credits</button></div></nav>`;
+  document.body.classList.add('titled'); audio.music('title'); closeSheet(); if (finished(data.run) && !books().some((b) => b.done && b.id === data.hero.book)) putAway(); const r = data.run, up = books().length, going = r && data.hero, half = data.draft && data.step > 0; stage.name(data.hero ? data.hero.name : '');
+  $('#title').innerHTML = `<nav>${half ? `<button class="btn big" data-act="half">${ic('conversation')} <span>Back to the bard<small>He’s kept your place</small></span></button>` : ''}${data.hero ? `<button class="btn big ${half ? 'quiet' : ''}" data-act="on">${ic('open-book')} <span>Open the book<small>${esc(data.hero.name)}, ${going ? place(r) : 'from the beginning'}</small></span></button>` : ''}
+    <button class="btn ${half || data.hero ? 'quiet' : 'big'}" data-act="new">${ic('quill')} ${data.hero || half ? 'Begin another ballad' : 'Begin the ballad'}</button>${up ? `<button class="btn quiet" data-act="shelf">${ic('book-pile')} <span>${SHELF.name}<small>${SHELF.button(up)}</small></span></button>` : ''}<div class="lks"><button class="lk" data-act="settings">${ic('sound-on')} Settings</button><button class="lk" data-act="credits">${ic('scroll-unfurled')} Credits</button></div></nav>`;
   $('#title').hidden = false; aim('shut', 0);
   const go = async (f) => { $('#title').hidden = true; document.body.classList.remove('titled'); await f(); };
-  Object.assign(globals, { settings, credits, new: () => go(() => { data.draft = null; data.step = 0; data.battle = null; save(); return make(); }), half: () => go(() => make()), on: () => go(() => openBook()) });
+  Object.assign(globals, { settings, credits, shelf: () => go(() => shelf()), new: () => { const begin = () => go(() => { data.draft = null; data.step = 0; data.battle = null; save(); return make(); }); if (putAway()) begin(); else noRoom(begin); }, half: () => go(() => make()), on: () => go(() => openBook()) });
 }
 export function settings() {
   const s = data.settings, bar = (k, n) => `<div class="set"><b>${n}</b><span class="seg">${[['Off', 0], ['Low', 0.25], ['Medium', 0.5], ['High', 0.8]].map(([t, v]) => `<button data-act="vol" data-k="${k}" data-v="${v}" class="${s[k] === v ? 'sel' : ''}">${t}</button>`).join('')}</span></div>`;
