@@ -100,7 +100,7 @@ export const FOES = {
       { name: 'Somebody’s kneecap, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'knee-cap' },
       { name: 'Falls on you, all of it', dmg: '4d8', plus: 6, prone: true, heavy: true, flops: true, icon: 'crossed-bones' },
     ] },
-  pane: { name: 'The Window', kind: 'The Knight', it: 'it', spr: 'pane', size: 2.05, color: '#3a4a7a', hp: 108, ac: 15, reflex: 13, will: 12, atk: 14, first: 3, panes: true,
+  pane: { name: 'The Window', kind: 'The Knight', it: 'it', spr: 'pane', stages: ['pane', 'paneLess', 'paneLeast'], size: 2.05, color: '#3a4a7a', hp: 108, ac: 15, reflex: 13, will: 12, atk: 14, first: 3, panes: true,
     turns: [
       { name: 'The red sword', dmg: '1d12', plus: 6, icon: 'shard-sword' },
       { name: 'A piece of the sky, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'cracked-glass' },
@@ -116,6 +116,29 @@ export const FOES = {
       { name: 'Every prayer there ever was', dmg: '1d12', plus: 8, reach: 'far', icon: 'sonic-shout' },
       { name: 'One finger', dmg: '1d12', plus: 8, icon: 'pointing' },
       { name: 'Picks you up, to keep', dmg: '4d8', plus: 7, catches: true, heavy: true, icon: 'grab' },
+    ] },
+  suit: { name: 'The Terrible Dragon', kind: 'The Dragon', it: 'it', spr: 'suit', size: 1.9, color: '#3f7a45', hp: 112, ac: 14, reflex: 13, will: 12, atk: 15, first: 1, panes: true, stages: ['suit', 'suitLess', 'suitLeast'],
+    turns: [
+      { name: 'Teeth, and a hammer', dmg: '1d12', plus: 6, icon: 'fangs' },
+      { name: 'A great whoosh of fire', dmg: '1d10', plus: 6, reach: 'far', icon: 'dragon-breath' },
+      { name: 'Rears up, and comes down', dmg: '4d8', plus: 6, prone: true, heavy: true, flops: true, icon: 'dragon-head' },
+    ] },
+  harriet: { name: 'Dame Harriet', kind: 'Dame Harriet', it: 'her', she: true, spr: 'harriet', size: 1.18, color: '#8a94a8', hp: 108, ac: 15, reflex: 13, will: 13, atk: 14, first: 2,
+    turns: [
+      { name: 'A very long lance', dmg: '1d12', plus: 7, icon: 'spears' },
+      { name: 'A net, out of a bucket', dmg: '1d10', plus: 5, catches: true, reach: 'far', icon: 'fishing-net' },
+      { name: 'Gerald', dmg: '4d8', plus: 8, heavy: true, reach: 'only', icon: 'crossbow' },
+    ] },
+  ingle: { name: 'Ingle', kind: 'Ingle', it: 'her', she: true, spr: 'ingle', size: 2.9, color: '#3f7a45', hp: 128, ac: 14, reflex: 11, will: 12, atk: 15, first: 0,
+    turns: [
+      { name: 'A claw, feeling about', dmg: '1d12', plus: 7, icon: 'dragon-spiral' },
+      { name: 'Her tail, coming round', dmg: '1d12', plus: 5, shoves: true, reach: 'far', icon: 'spiked-dragon-head' },
+      { name: 'One very big breath', dmg: '4d8', plus: 7, eats: true, heavy: true, reach: 'only', icon: 'wind-slap' },
+    ],
+    later: [
+      { name: 'A wing, as big as a field', dmg: '1d12', plus: 7, reach: 'far', icon: 'spiked-dragon-head' },
+      { name: 'A claw, feeling about', dmg: '1d12', plus: 8, icon: 'dragon-spiral' },
+      { name: 'Lies down, without looking', dmg: '4d8', plus: 8, prone: true, heavy: true, icon: 'dragon-head' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

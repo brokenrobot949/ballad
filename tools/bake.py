@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js and data/steps.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js, data/steps.js and data/stair.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -100,8 +100,49 @@ def pane(lost=0):       # the knight in the window: a tall thin sheet of colored
     im.putpixel((27, 2), lead); d.rectangle((24, 19, 30, 20), fill=lead); d.rectangle((26, 21, 28, 24), fill=steel2, outline=lead); d.line((20, 17, 25, 21), fill=lead); d.line((20, 18, 25, 22), fill=red); d.line((20, 19, 25, 23), fill=lead)
     return im
 for i, n in enumerate(('pane', 'pane-less', 'pane-least')): OWN['own/' + n] = pane(i)
+# The Dragon's Stair. The kobolds' heads are all in the same place, so a hat fits any of them
+OWN['own/official'] = draw(['   kkkkkkk   ', '   kbbbbok   ', '   kbbbbok   ', '   kbbbbok   ', '   kyyyyyk   ', '   kbbbbok   ', 'kkkkkkkkkkkkk', ' koooooooook '], 8, 0, {**INK, 'b': (58, 52, 84), 'o': (36, 32, 56)})
+OWN['own/kerchief'] = draw(['   kkkkk   ', '  krrwrrk  ', ' krwrrrwrk ', ' krrrwrrrrk', ' kkkkkkkrrk', '        krk', '       krrk', '        kk '], 9, 1, INK)
+OWN['own/knitting'] = draw(['k          k', 'sk        ks', ' sk      ks ', '  skkkkkks  ', ' kvVvVvVvVk ', ' kVvVvVvVvk ', ' kvVvVvVvVk ', ' kyyyyyyyyk ', ' kvVvVvVvVk ', ' kVvVvVvVvk ', ' kvVvVvVvVk ', ' kyyyyyyyyk ', ' kVvVvVvVvk ', ' kk k kk k  '], 5, 15, {**INK, 'V': (104, 176, 86)})
+OWN['own/half-moons'] = draw(['kkk kkk', 'kwkkkwk', ' k   k '], 10, 9, {'k': (240, 210, 110), 'w': (210, 236, 250)})
+OWN['own/volume'] = draw(['kkkkkkkkkk', 'kddwkkwddk', 'kdwwwwwwdk', 'kdwgwwgwdk', 'kdwwwwwwdk', 'kdwgwwgwdk', 'kddddddddk', ' kkkkkkkk '], 2, 18, INK)
+OWN['own/nightcap'] = draw(['       kk  ', '      kwwk ', '   kkkkwwk ', '  kpqpqkk  ', ' kpqpqpk   ', 'kpqpqpqpk  ', 'kwwwwwwwwk ', ' kkkkkkkk  '], 9, 1, {**INK, 'p': (96, 140, 206), 'q': (62, 100, 168)})
+OWN['own/baby'] = draw(['   kkkk  ', '  kwwwwk ', ' kwggggwk', ' kwkgkgwk', ' kwgGggwk', '  kwwwwk ', ' kwwwwwwk', ' kwwwwwwk', '  kwwwwk ', '   kkkk  '], 20, 8, {'k': (0, 0, 0), 'w': (250, 226, 190), 'g': (148, 138, 146), 'G': (200, 90, 90)})
+OWN['own/crook'] = draw([' kkkk ', 'kbbbbk', 'kbkkbk', 'kk kbk', '   kbk'] + ['   kbk'] * 24 + ['    k '], 23, 0, INK)
+OWN['own/mister-flat'] = draw(['kk  kk  ', 'kpkkpk  ', 'kppppk  ', 'kpkpkkk ', 'kpppppppk', 'kkpqpqppk', ' kppppppk', '  kkkkkk '], 2, 19, {'k': (0, 0, 0), 'p': (206, 186, 170), 'q': (170, 146, 132)})
+OWN['own/snib'] = draw([' kw      kw ', ' kwk    kwk ', '  kvkkkkvk  ', ' kvVvVvVvVk ', ' kkkkkkkkkk '], 9, 2, {**INK, 'V': (104, 176, 86)})
+OWN['own/ruff'] = draw(['kvVkvVkvVkvVk', 'kwkvwkvkwkvwk', ' k  k   k  k '], 8, 16, {**INK, 'V': (104, 176, 86)})
+OWN['own/gorget'] = draw(['kkkkkk', 'kswwsk', ' kryk ', '  kk  '], 13, 12, INK)
+def costume(lost=0):       # the Terrible Dragon: curtains, clothes pegs, and six odd shoes. The back runs off, and then the middle
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); ln = (18, 26, 20, 255); C = lambda *c: tuple(c) + (255,)
+    green, lime, dark, leaf, gold, bone, red, sock, white = C(74, 142, 70), C(122, 186, 92), C(44, 96, 58), C(96, 160, 120), C(236, 196, 84), C(238, 224, 188), C(206, 60, 50), C(232, 110, 120), C(250, 246, 234)
+    shoe = [C(206, 60, 50), C(90, 60, 38), C(60, 110, 190), C(236, 196, 84), C(150, 90, 170), C(240, 240, 240)]
+    def leg(x, i, y=23): d.rectangle((x, y, x + 2, 29), fill=C(120, 108, 112), outline=ln); d.rectangle((x - 2, 28, x + 2, 31), fill=shoe[i], outline=ln)
+    if lost < 1:
+        leg(23, 4); leg(27, 5); d.line([(27, 15), (30, 12), (30, 6), (28, 4)], fill=ln, width=4); d.line([(27, 15), (30, 12), (30, 6), (28, 4)], fill=leaf, width=2); d.polygon([(26, 1), (31, 3), (27, 7)], fill=red, outline=ln)
+        d.polygon([(19, 13), (23, 10), (28, 12), (30, 17), (29, 25), (19, 25)], fill=leaf, outline=ln)
+        for x in (21, 24, 27): d.line((x, 13, x, 24), fill=dark)
+        d.polygon([(21, 10), (23, 6), (25, 10)], fill=gold, outline=ln); d.line((20, 14, 20, 24), fill=bone)
+    if lost < 2:
+        leg(14, 2); leg(18, 3); d.polygon([(10, 12), (14, 8), (19, 8), (21, 12), (21, 25), (10, 25)], fill=dark, outline=ln)
+        for x, y in ((13, 11), (17, 13), (13, 16), (18, 18), (14, 21), (19, 23), (18, 10)): d.point((x, y), fill=gold); d.point((x + 1, y), fill=red)
+        d.polygon([(13, 8), (15, 4), (18, 8)], fill=gold, outline=ln); d.line((11, 13, 11, 24), fill=bone)
+    leg(5, 0); leg(9, 1); d.polygon([(4, 14), (7, 9), (12, 11), (12, 25), (4, 25)], fill=green, outline=ln)
+    for y in (15, 18, 21): d.line((6, y, 11, y), fill=lime)
+    d.polygon([(8, 9), (12, 8), (11, 12)], fill=gold, outline=ln)
+    d.polygon([(0, 8), (3, 5), (6, 2), (12, 2), (14, 6), (12, 11), (8, 12), (7, 10), (0, 10)], fill=green, outline=ln)       # its head, with the mouth open
+    d.polygon([(1, 13), (8, 12), (12, 11), (11, 15), (3, 16)], fill=green, outline=ln); d.rectangle((2, 11, 8, 12), fill=C(90, 24, 30)); d.line([(6, 12), (2, 12), (0, 14), (0, 16)], fill=sock, width=1); d.point((1, 16), fill=sock)
+    for x in (1, 3, 5): d.rectangle((x, 10, x, 11), fill=bone)
+    for x in (4, 7): d.point((x, 13), fill=bone)
+    d.ellipse((6, 3, 10, 7), fill=white, outline=ln); d.point([(7, 5), (8, 5)], fill=ln); d.point((2, 7), fill=ln); d.line((4, 6, 5, 4), fill=lime)
+    for x in (8, 11): d.line([(x, 2), (x + 1, 0)], fill=bone, width=1); d.point((x + 2, 0), fill=bone)
+    if lost: d.line([(13 if lost > 1 else 22, y) for y in range(12, 26)], fill=C(0, 0, 0)[:3] + (0,)); [im.putpixel(((13 if lost > 1 else 22), y), white) for y in range(13, 25, 2)]
+    if not lost: return im
+    out = Image.new('RGBA', (32, 32)); out.paste(im, (4 if lost == 1 else 9, 0)); return out
+for i, n in enumerate(('costume', 'costume-less', 'costume-least')): OWN['own/' + n] = costume(i)
 names = []
-for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps'):
+for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

@@ -4,11 +4,12 @@ import { VERSES as SECOND } from '../../data/chapter2.js';
 import { VERSES as THIRD } from '../../data/chapter3.js';
 import { VERSES as SHORE } from '../../data/shore.js';
 import { VERSES as STEPS } from '../../data/steps.js';
+import { VERSES as STAIR } from '../../data/stair.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
 const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
-const REALM = { shore, steps };          // chapters Four to Seven are wherever you went
+const REALM = { shore, steps, stair };          // chapters Four to Seven are wherever you went
 export const verses = (run) => (run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
 const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
@@ -62,5 +63,15 @@ function steps(run) {
   if (f.strips) out.push(V.strips);
   if (t.face) out.push([...V.face[t.face.approach], ...V.face[t.face.end]]);
   if (run.big) out.push([...V.lights[run.stand || 'open'], ...V.lights[run.big.tier]]);
+  return out;
+}
+function stair(run) {
+  const V = STAIR, t = run.tale, f = run.flags, out = [V.dragon], stop = (l) => [l[0], l[1].replace(/;$/, '.')], L = f.off ? run.load || [] : [];
+  if (t.suit) out.push([...V.suit[t.suit.approach], ...V.suit[t.suit.end]]);
+  if (L.length > 2) out.push([...V.pack[L[1]], ...stop(V.pack[L[2]])]); if (L.length) out.push([...V.pack[L[0]], ...V.pack.end]);
+  if (t.slayer) out.push([...V.slayer[t.slayer.approach], ...V.slayer[t.slayer.end]]);
+  if (t.ingle) out.push([...V.top[t.ingle.approach], ...V.top[t.ingle.end]]);
+  if (f.truth) out.push(V.eye);
+  if (run.big) out.push([...V.bed[run.stand || 'turns'], ...V.bed[run.big.tier]]);
   return out;
 }

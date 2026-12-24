@@ -105,6 +105,12 @@ export const CAST = {
   orrin: ['cloak/yellow', ['base/human_female', '#d9a888'], ['legs/leg_armor_1', '#d9b04a'], 'boots/middle_gray', ['body/plate', '#e0b84e'], ['hair/fem_white', '#dcdce4'], 'own/broom'],
   plinth: [['base/gnome_male', '#f2c8a8'], ['body/robe_brown', '#8a6a4a'], ['beard/long_white', '#f4f0ea'], 'own/duster'], monk: [['base/human_male', '#c98a5e'], ['body/robe_brown', '#7a5a40']],
   pane: ['own/pane'], paneLess: ['own/pane-less'], paneLeast: ['own/pane-least'], sheep: [['monster/animals/sheep', '#fbf6ea']],
+  // The Dragon's Stair. Everybody in Underfoot's a kobold
+  cob: ['monster/kobold_old', 'own/official'], snib: ['monster/kobold_new', 'own/snib', 'own/ruff'], nan: ['monster/big_kobold_old', 'own/kerchief'], purl: [['monster/kobold_new', '#c9a9b4'], 'own/knitting'],
+  mould: ['monster/kobold_demonologist', 'own/half-moons', 'own/volume'], tumble: [['monster/kobold_old', '#b9a68e'], 'own/nightcap', 'own/baby'], wat: [['monster/big_kobold_new', '#b0b48a'], 'own/crook'], dot: ['monster/kobold_new', 'own/mister-flat'],
+  kob1: ['monster/kobold_new'], kob2: ['monster/big_kobold_new'], kob3: [['monster/kobold_old', '#a9b9a0']], yak: ['monster/animals/yak_new'],
+  harriet: ['cloak/green', ['base/human_female', '#eec4a4'], 'legs/leg_armor_1', 'boots/middle_gray', ['body/crystal_plate', '#d9deea'], ['hair/fem_white', '#dfe2ea'], 'own/gorget', 'hand_right/lance'],
+  suit: ['own/costume'], suitLess: ['own/costume-less'], suitLeast: ['own/costume-least'], ingle: ['monster/dragons/dragon'],
   aldousStone: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/big-chin', 'head/crown_gold_1', 'own/snow'], aldousClean: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/big-chin', 'head/crown_gold_1'],
   guest5: [['base/halfling_male', '#d5c8e6'], 'legs/pants_black', 'boots/middle_brown', 'body/robe_blue_white', ['hair/short_white', '#5a4a78']], guest6: [['base/demonspawn_red_female', '#a9a0d0'], 'body/robe_black_gold', ['hair/arwen', '#e4e0ee'], 'own/horns'],
 };

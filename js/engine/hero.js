@@ -37,8 +37,8 @@ export function sheetOf(h) {
   const skills = [];
   for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
   const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0) + (h.prayer === 'strong' ? l : 0);
-  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
-  const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
+  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0) + (h.hoard === 'scale' && l < 10 ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
+  const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); if (h.hoard === 'jar' && l < 10) moves.push('jar'); moves.push('dodge');
   return { mod, skills, hp, ac, prof, embers: 2 + l + (h.kept === 'flask' ? 1 : 0), moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
 }
 export const callName = (h, id) => (h.weapon && id === CLASSES[h.cls].main ? h.weapon : MOVES[id].name);          // the weapon you named goes by its name

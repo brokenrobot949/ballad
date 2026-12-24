@@ -5,15 +5,17 @@
 //   T.at('court', { cls: 'bard' }, null)       and one from Chapter Three with a hero who has finished Chapter Two
 //   T.at('quay', { cls: 'monk' }, null)        and the Last Shore with one who has finished Chapter Three
 //   T.at('foot', { cls: 'monk', after: 'shore' }, null)     A Thousand Steps, for somebody who's been to the Last Shore first (leave out after to go there first)
+//   T.at('notice', { cls: 'monk', after: 'shore' }, null)     the Dragon's Stair, the same way (after can be 'both', for somebody who's been to the other two)
 //   T.fast(6); T.play('end')                   click through by itself until that page, choosing at random
 //   T.report()                                 which pages it saw, anything that went wrong, and any button too small to tap
 // Page names are the ones in js/ui/book.js. It writes over the save on this computer, so don't use it where you're playing for real.
 import { data, save } from '../js/save.js';
 import { blank } from '../js/engine/hero.js';
-import { newRun, turnChapter, embark, callThem, keepIt, climbOn, answer } from '../js/engine/story.js';
+import { newRun, turnChapter, embark, callThem, keepIt, climbOn, answer, carry, setOff, treasure } from '../js/engine/story.js';
 import { pathsFor } from '../data/paths.js';
 import { CLASSES } from '../data/classes.js';
 import { VERSES as SUNG } from '../data/chapter2.js';
+import { SPOTS as PACKS } from '../data/stair.js';
 import { openBook } from '../js/ui/book.js';
 import { stage } from '../js/stage/stage.js';
 import { clock } from '../js/stage/anim.js';
@@ -23,7 +25,7 @@ export const seen = [], wrong = [], small = new Set(), wide = new Set();
 addEventListener('error', (e) => wrong.push(`${e.message} ${(e.error?.stack || '').slice(0, 300)}`)); addEventListener('unhandledrejection', (e) => wrong.push(String(e.reason?.stack || e.reason).slice(0, 400)));
 const BED = Object.fromEntries(Object.entries(SUNG.ward).filter(([k]) => k !== 'end'));
 const ready = async () => { while (!stage.cam || document.querySelector('#loading')) await new Promise((r) => setTimeout(r, 100)); };
-const TWO = ['door', 'road', 'bridge', 'market', 'cell', 'ward', 'hounds', 'wings', 'stage', 'bow'], THREE = ['coach', 'wood', 'court', 'dinner', 'study', 'butler', 'under', 'window', 'tower', 'map'], SEA = ['quay', 'crab', 'flats', 'knock', 'keeper', 'hearth', 'maud', 'lamp'], HILL = ['foot', 'bones', 'climb', 'glass', 'crypt', 'face', 'vigil'], ACT2 = ['choose', ...SEA, ...HILL];
+const TWO = ['door', 'road', 'bridge', 'market', 'cell', 'ward', 'hounds', 'wings', 'stage', 'bow'], THREE = ['coach', 'wood', 'court', 'dinner', 'study', 'butler', 'under', 'window', 'tower', 'map'], SEA = ['quay', 'crab', 'flats', 'knock', 'keeper', 'hearth', 'maud', 'lamp'], HILL = ['foot', 'bones', 'climb', 'glass', 'crypt', 'face', 'vigil'], PEAK = ['notice', 'suit', 'town', 'slayer', 'hoard', 'ingle', 'eye', 'bed'], ACT2 = ['choose', ...SEA, ...HILL, ...PEAK];
 export async function at(page, o = {}, more = () => {}) {
   const then = o.then || (() => {}); o = { ...o }; delete o.then; more ||= () => {}; await ready(); stop(); const hero = { ...blank(7), people: 'elf', cls: 'fighter', past: 'baker', vow: 'small', name: 'Wren Ashdown', pro: 'they', ...o }, one = newRun(hero, 42 + Math.floor(Math.random() * 1e6)), four = ACT2.includes(page), three = four || THREE.includes(page), two = three || TWO.includes(page); let run = one;
   if (two) { Object.assign(one, { at: 'end', friends: ['bram'], help: ['posy', 'bram'], big: { tier: 'day', total: 31 }, done: ['inn'], tale: { tomb: { approach: 'claim', end: 'beat', props: [] }, lamps: { approach: 'shine', end: 'beat', props: ['lamp'] }, hill: { approach: 'ask', end: 'mercy', props: [] } } }); one.big.dice = 4; one.hero.level = 2; one.hero.learned = [CLASSES[hero.cls].learn[0]]; more(one); run = turnChapter(one); if (page !== 'door') run.hero.path = o.path || pathsFor(hero.cls)[0].id; if (three) { const c = CLASSES[hero.cls]; Object.assign(run, { at: 'end', friends: [...new Set([...run.friends, 'dorrie'])], help: [...run.help, 'ward', 'nib', 'nine'], big: { tier: 'glow', total: 40 }, stand: o.stand || ['true', 'both', 'hers'][Math.floor(Math.random() * 3)], tale: { bridge: { approach: 'pay', end: 'paid' }, hounds: { approach: 'beds', end: 'mercy' }, stage: { approach: 'ask', end: 'beat' } }, done: ['nine', 'escape', 'tam'], said: { nine: { cid: 'yes', ok: true }, nib: { cid: 'x', ok: true }, escape: { cid: 'nib', ok: true }, tam: { cid: Object.keys(BED)[0], ok: true } } }); run.hero.level = 3; run.hero.learned = [c.learn[0], c.later[0]]; run = turnChapter(run); if (four) { ashore(run, page, c, o); } else if (page !== 'coach') { run.hero.wear = 'dusk'; run.flags.dressed = true; } if (!four && !['coach', 'wood', 'court'].includes(page)) { run.hero.title = 'late'; run.flags.in = true; } if (['butler', 'under', 'window', 'tower', 'map'].includes(page)) run.flags.letters = true; if (four) run = shipped; } } run.at = page; if (!two) more(run); else then(run);
@@ -33,8 +35,13 @@ export async function at(page, o = {}, more = () => {}) {
 let shipped = null;
 function ashore(run, page, c, o) {
   Object.assign(run, { at: 'end', friends: [...new Set([...run.friends, 'dorrie'])], help: [...run.help, 'gloam', 'inky', 'cook'], big: { tier: o.tier3 || 'two', total: 40 }, stand: 'tell', tale: { wood: { approach: 'up', end: 'beat' }, butler: { approach: 'order', end: 'mercy' }, window: { approach: 'chair', end: 'beat' } }, said: { soup: { cid: 'late', ok: true } } }); run.flags.letters = true; run.hero.level = 4; run.hero.learned = [c.learn[0], c.later[0], c.third[0]]; run.hero.title = 'late';
-  let r = turnChapter(run); if (o.after) { if (o.after === 'shore') atSea(r, 'end', o); else upHill(r, 'end', o); Object.assign(r, { at: 'end', stand: o.after === 'shore' ? 'share' : 'open', big: { tier: o.after === 'shore' ? 'most' : 'half', total: 44, dice: 5 } }); r.hero.level = 5; r.hero.learned = [c.learn[0], c.later[0], c.third[0], c.fourth[0]]; r = turnChapter(r); }
-  shipped = r; if (page === 'choose') return; if (SEA.includes(page)) atSea(r, page, o); else upHill(r, page, o);
+  const old = [c.learn[0], c.later[0], c.third[0], c.fourth[0], c.fifth[0]]; let r = turnChapter(run); for (const [n, was] of (o.after === 'both' ? ['shore', 'steps'] : o.after ? [o.after] : []).entries()) { ({ shore: atSea, steps: upHill, stair: upStair })[was](r, 'end', o); Object.assign(r, { at: 'end', stand: { shore: 'share', steps: 'open', stair: 'turns' }[was], big: { tier: { shore: 'most', steps: 'half', stair: 'winks' }[was], total: 44, dice: 5 } }); r.hero.level = 5 + n; r.hero.learned = old.slice(0, 4 + n); r = turnChapter(r); }
+  shipped = r; if (page === 'choose') return; if (SEA.includes(page)) atSea(r, page, o); else if (PEAK.includes(page)) upStair(r, page, o); else upHill(r, page, o);
+}
+function upStair(r, page, o) {
+  embark(r, 'stair'); const i = page === 'end' ? 9 : PEAK.indexOf(page), load = o.load || Object.keys(PACKS).sort(() => Math.random() - 0.5).slice(0, 3); if (i > 0) { r.done.push('cob'); r.said = { cob: { cid: 'print', ok: true } }; r.help.push('cob'); } if (i > 1) { r.tale.suit = { approach: 'clap', end: 'mercy', props: [] }; r.help.push('snib', 'suit'); }
+  if (i > 2) { for (const id of load) { r.done.push(id); r.said[id] = { cid: 'x', ok: true }; r.help.push(PACKS[id].who); if (!r.load?.includes(id)) carry(r, id); } setOff(r); } if (i > 3) { r.tale.slayer = { approach: 'chair', end: 'beat', props: [] }; r.help.push('harriet'); } if (i > 4) { treasure(r, o.hoard || ['tooth', 'scale', 'jar'][Math.floor(Math.random() * 3)]); r.done.push('talkSnib'); r.team = 'bram'; }
+  if (i > 5) { r.tale.ingle = { approach: 'me', end: 'mercy', props: [] }; r.help.push('ingle'); } if (i > 6) r.flags.truth = true;
 }
 function upHill(r, page, o) {
   embark(r, 'steps'); const i = page === 'end' ? 9 : HILL.indexOf(page); if (i > 0) { r.done.push('jory'); r.said = { jory: { cid: 'x', ok: true } }; r.help.push('jory'); } if (i > 1) { r.tale.bones = { approach: 'kind', end: 'mercy', props: [] }; r.help.push('marrow', 'bones'); }
@@ -54,7 +61,7 @@ export function play(until = 'end', { walk = 0.25, avoid = [] } = {}) {
     const r = data.run; if (seen.at(-1) !== r.at) seen.push(r.at); if (r.at === until && !now.busy) { stop(); seen.push('there'); return; } if (now.busy) return; const s = document.querySelector('#sheet'); if (s.hidden) { if (++quiet === 140) seen.push('stuck at ' + r.at); return; } quiet = 0; look();
     const flap = [...document.querySelectorAll('#over .lift')]; if (flap.length && s.querySelector('[data-act=spot]') && Math.random() < 0.3) { rnd(flap).click(); return; }
     const all = [...s.querySelectorAll('[data-act]:not(:disabled)')].filter((e) => !skip.includes(e.dataset.act) && !(e.dataset.act === 'in' && r.at === 'court')), by = (a) => all.filter((e) => e.dataset.act === a);
-    const e = rnd(by('def')) || rnd(by('read')) || rnd(by('lay').filter((x) => x.ariaPressed !== 'true')) || rnd(by('hold')) || rnd(by('pick')) || (Math.random() < 0.5 && rnd(by('mate'))) || (Math.random() < walk && rnd(by('walk'))) || rnd(by('do').filter((x) => x.dataset.id !== 'dodge')) || rnd(by('endt')) || rnd(all); if (e) e.click();
+    const e = rnd(by('def')) || rnd(by('read')) || rnd(by('lay').filter((x) => x.ariaPressed !== 'true')) || (Math.random() < 0.8 && rnd(by('deep'))) || rnd(by('hold')) || rnd(by('pick')) || (Math.random() < 0.5 && rnd(by('mate'))) || (Math.random() < walk && rnd(by('walk'))) || rnd(by('do').filter((x) => x.dataset.id !== 'dodge')) || rnd(by('endt')) || rnd(all); if (e) e.click();
   }, 70); return 'off it goes';
 }
 // Plays the whole book over and over with different heroes and says how it went.

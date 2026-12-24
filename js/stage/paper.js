@@ -5,6 +5,7 @@ import { PAGES2, THINGS2, LOOK2 } from './paper2.js';
 import { PAGES3, THINGS3, LOOK3 } from './paper3.js';
 import { PAGES4, THINGS4, LOOK4 } from './paper4.js';
 import { PAGES5, THINGS5, LOOK5 } from './paper5.js';
+import { PAGES6, THINGS6, LOOK6 } from './paper6.js';
 
 const W = 1024, H = 460, TAU = Math.PI * 2;
 // ---------------------------------------------------------------- a sheet of paper you can cut shapes from
@@ -110,7 +111,7 @@ function stars(s, n, low) { for (let i = 0; i < n; i++) s.dot(s.rnd(0, s.w), s.r
 // ---------------------------------------------------------------- the pages (Chapter Two's are in paper2.js, Three's in paper3.js, the Last Shore's in paper4.js, and A Thousand Steps' in paper5.js)
 export { glow, candle, blocks, web, lantern, wash, stars };
 const P = {
-  ...PAGES2, ...PAGES3, ...PAGES4, ...PAGES5,
+  ...PAGES2, ...PAGES3, ...PAGES4, ...PAGES5, ...PAGES6,
   tavern: {
     sky(s) {
       for (let i = 0; i < 15; i++) s.rect(i * 70 - 6, -10, 70, 760, shade('#7a5230', s.rnd(-0.16, 0.06)), { edge: 1, edgeColor: 'rgba(255,230,180,.12)', shadow: 3 });
@@ -232,7 +233,7 @@ function town(lit) {
 }
 // ---------------------------------------------------------------- things that stand on the page by themselves. 110 to the unit.
 const THINGS = {
-  ...THINGS2, ...THINGS3, ...THINGS4, ...THINGS5,
+  ...THINGS2, ...THINGS3, ...THINGS4, ...THINGS5, ...THINGS6,
   post: [96, 400, (s) => { s.rect(42, 92, 13, 306, '#2f2c3c'); s.rect(26, 380, 46, 18, '#3c394c'); s.rect(20, 92, 58, 10, '#2f2c3c'); s.poly([[26, 92], [32, 34], [66, 34], [72, 92]], '#8a83a0', { edge: 2 }); s.poly([[20, 36], [49, 8], [78, 36]], '#2f2c3c'); }],
   crook: [240, 440, (s) => { s.rect(18, 20, 17, 416, '#5a4030'); s.rect(18, 20, 196, 15, '#5a4030'); s.line([[30, 104], [104, 30]], '#5a4030', 12); s.rect(4, 418, 46, 18, '#4a3428'); }],
   bigLamp: [150, 190, (s) => { s.line([[75, 2], [75, 34]], '#c9c2b2', 5); s.poly([[34, 66], [75, 30], [116, 66]], '#4a3a30'); s.poly([[38, 66], [112, 66], [102, 160], [48, 160]], '#ffcf6a', { edge: 2.5 }); s.flame(75, 156, 0.86); s.line([[75, 66], [75, 160]], '#4a3a30', 4); s.rect(36, 158, 78, 14, '#4a3a30'); }],
@@ -249,7 +250,7 @@ const madeThings = new Map();
 export function thing(id) { if (!madeThings.has(id)) { const [name, how] = id.split(':'), [w, h, draw] = THINGS[name], s = new Sheet(w, h, id.length * 7 + 3); draw(s, how);          // 'leaf:sun' is a leaf with a sun on it
     grain(s.g, w, h, 0.7); madeThings.set(id, rim(s, 3)); } return madeThings.get(id); }
 export const LOOK = {      // light and the color of the book's cover
-  ...LOOK2, ...LOOK3, ...LOOK4, ...LOOK5,
+  ...LOOK2, ...LOOK3, ...LOOK4, ...LOOK5, ...LOOK6,
   tavern: { sun: '#ffe6c4', power: 2.1, fill: '#ffdcb0', fillPower: 1.3, candle: 22, lamp: 0, bg: '#1b100a' },
   tomb: { sun: '#93a4e0', power: 0.85, fill: '#7f8cc9', fillPower: 0.62, candle: 9, lamp: 46, bg: '#0d0b14' },
   mountain: { sun: '#ff9a62', power: 1.5, fill: '#a88ad0', fillPower: 0.95, candle: 12, lamp: 40, bg: '#140a18' },

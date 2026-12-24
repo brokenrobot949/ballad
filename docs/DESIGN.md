@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. Two of the four realms of Act II (step 4) are made as well. The title and all names are still working ones.
+Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. Three of the four realms of Act II (step 4) are made as well. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -164,7 +164,7 @@ Each step ends with something to play and a reason to stop or go on.
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
-4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first two realms, the Last Shore and A Thousand Steps, built and put online December 23, 2026.** Two realms to go: the Dragon's Stair and Aldermark.
+4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first three realms, the Last Shore, A Thousand Steps and the Dragon's Stair, built and put online December 23, 2026.** One realm to go: Aldermark.
 5. **Act III,** the endings, the last four classes and the shelf.
 
 ## What step 1 has in it
@@ -385,7 +385,40 @@ On Hero the fights last about six rounds. The Keeper is the hardest: rogues and 
 
 On Hero the fights last between five and six rounds, and about seven as the last realm of the four. The Dawnkeeper cleric (85) and Chorus bard (86) find Sir Aldous hardest, and the Evoker wizard (87) and Circle of Shapes druid (87) the window. As the fifth, sixth or seventh chapter it stays between 94 and 100. The Big Roll is all thousand about half the time, and falls flat about one time in ten.
 
-**Left for later:** each new realm needs two more old moves for every class (`fourth` and `fifth` in `classes.js` are used up by the first two realms).
+**The third realm: the Dragon's Stair**
+
+| Page | What you do |
+| --- | --- |
+| Please Do Not Look | A gate, a notice, and a small official who'd rather you went home |
+| The Terrible Dragon | A fight with fifteen feet of curtains, which comes to bits as you go |
+| Underfoot | A town with its windows open. **Six people, who've each got a cure that they swear by.** Ask everybody, but you can only carry three |
+| Dame Harriet | A fight with a dragonslayer in the snow, and with Gerald, her crossbow |
+| Lost Property | Everything anybody's ever dropped, labeled. **One of three things to keep for good,** a long rest and a sixth old move |
+| Put Out That Light | The boss. What you carried up are your pull tabs, and halfway through the page has to unfold |
+| Supposed to Be Dead | **Turn a very large eye** back through a hundred years |
+| Who'll Sit Up? | Decide who'll do it, then **the Big Roll,** as quietly as you can |
+| The song | New verses, about the things you chose to carry as well |
+
+**New rules**
+
+- **A sixth old move** for every class: One, Two, Three; Evasion; Death Ward; Haste; Retaliation; Animate Objects; Ice Storm; Perfect Focus. Whichever realm comes third has it.
+- **Three things to carry.** Each is a pull tab in the boss fight and a friend's die in the Big Roll. You can swap them until you leave town. Go up with nothing and somebody lends you a pillow.
+- **Something off the shelf:** a tooth (a natural 19 is a critical hit too), a scale (1 more Armor) or a jar (once a fight, 3d6 fire).
+- **An attack that goes over your head.** One very big breath only gets you if you're Far. Most big attacks are the other way round.
+- **Nodding off** (a foe that mostly misses) and **being careful** (a foe that does half damage).
+- **Big Roll:** sound asleep, forty winks, or one eye at a time.
+
+**Wins in a hundred** (`node tools/sim.mjs 1000 diffD`), as Chapter Four:
+
+| | The Terrible Dragon | Dame Harriet | The boss |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 97 | 95 | 97 |
+| Legend | 88 | 84 | 87 |
+
+On Hero the fights last between five and six and a half rounds, and up to eight as the last realm of the four. The Chorus bard (80) and Dawnkeeper cleric (about 87) find the boss hardest. As the fifth, sixth or seventh chapter it stays between 94 and 99. The Big Roll is sound asleep about half the time, and one eye at a time about one time in seven.
+
+**Left for later:** Aldermark needs two more old moves for every class (`seventh` in `classes.js`).
 
 ## Practical notes
 
