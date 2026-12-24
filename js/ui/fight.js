@@ -5,7 +5,7 @@ import { stage } from '../stage/stage.js';
 import { wait, clock, tween, ease } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { data, save, seed } from '../save.js';
-import { newBattle, approach, start, act, moves, step, walk, mates, mate, endTurn, defend, choose, hold, edge, guard, intent, swinging, diceOf, keepsVow, anythingLeft, modOf, standing, ranged, foeOf, gratis, fight as rules } from '../engine/battle.js';
+import { newBattle, freshen, approach, start, act, moves, step, walk, mates, mate, endTurn, defend, choose, hold, edge, guard, intent, swinging, diceOf, keepsVow, anythingLeft, modOf, standing, ranged, foeOf, gratis, fight as rules } from '../engine/battle.js';
 import { figure, skillOf, bestOf, sheetOf } from '../engine/hero.js';
 import { words } from '../engine/story.js';
 import { MOVES, CONDITIONS } from '../../data/moves.js';
@@ -38,7 +38,7 @@ const lamp = () => stage.light(shown.you <= 0 ? 6 : shown.cond.you.has('caught')
 
 // ---------------------------------------------------------------- setting the page
 export async function fight(id, done) {
-  const run = data.run, old = data.battle, F0 = PAGES[id] || {}; b = old && old.v === 2 && old.id === id ? old : newBattle({ ...run, diff: data.settings.diff, told: run.told?.length || 0 }, id, seed()); data.battle = b; save(); after = done; const mine = ++now.turn, y = b.you, f = b.foe; wipe(); told = null; now.busy = false;
+  const run = data.run, old = data.battle, F0 = PAGES[id] || {}; const from = { ...run, diff: data.settings.diff, told: run.told?.length || 0 }; b = old && old.v === 2 && old.id === id ? freshen(old, from) : newBattle(from, id, seed()); data.battle = b; save(); after = done; const mine = ++now.turn, y = b.you, f = b.foe; wipe(); told = null; now.busy = false;
   shown = { you: y.hp, foe: f.hp, embers: y.embers, insp: y.insp, hidden: y.hidden, far: b.far, beast: y.beast || 0, cond: { you: new Set(['prone', 'caught', 'faded', 'rage', 'open', 'tough', 'holes'].filter((c) => y[c])), foe: new Set(['prone', 'frightened', 'stunned', 'burning', 'bare', 'small', 'rattled', 'tangled', 'glow', 'shut', 'sheep', 'nod', 'care', 'blind', 'quiver'].filter((c) => f[c])) }, grown: f.grown || 0, as: f.as || '' };
   const R = rules(b), early = b.phase === 'scene' || b.phase === 'told'; audio.music(early ? 'road' : R.music); closeSheet(); hud(R.chapter || F0.chapter, R.title || F0.title); await turnTo(f.late && !(R.late?.back && b.phase === 'over' && b.end !== 'lost') ? R.late?.page || 'gape' : R.page, room()); if (mine !== now.turn) return;
   await props(); await cast(); if (mine !== now.turn) return;

@@ -302,10 +302,10 @@ Built December 23, 2026: the second half of step 3, and the end of Act I. Who an
 | | Wood | Butler | Pudding |
 | --- | --- | --- | --- |
 | Story | 100 | 100 | 100 |
-| Hero | 99 | 99 | 95 |
-| Legend | 95 | 88 | 79 |
+| Hero | 98 | 97 | 95 |
+| Legend | 89 | 89 | 81 |
 
-On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Balladeer bard hardest (84). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
+On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Chorus bard hardest (89). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
 The Life cleric used to be the weakest specialty. Sacred Flame now does more damage for them, which took them from 86 to 97 at the Pageant.
 
 **Left for later:** the four last classes, and a shelf for finished ballads.
@@ -317,7 +317,7 @@ Built December 23 and 24, 2026. Who and why are in the spoilers file.
 **How the four realms work**
 
 - **The map comes first.** Each chapter from Four to Seven opens on it. Tap a corner to read about it, then go. Corners that aren't written yet say so, and it lights the ones you've been to.
-- **Any order.** The number on the chapter is just when you got there. Whoever is waiting grows with you: more Hit Points, a little more to hit, a little more damage. So the same realm is a fair fight as your fourth chapter or your seventh.
+- **Any order.** The number on the chapter is just when you got there. Whoever is waiting grows with you: more Hit Points, and more damage when it hits you. So the same realm is a fair fight as your fourth chapter or your seventh.
 - **The Big Roll asks for more** the later you come, because there are more people behind you.
 - **Promises from Act I are remembered:** what you said about bringing the sun back, and which fires answered yours.
 
@@ -348,10 +348,10 @@ Built December 23 and 24, 2026. Who and why are in the spoilers file.
 | | The house | The Keeper | Maud |
 | --- | --- | --- | --- |
 | Story | 100 | 100 | 100 |
-| Hero | 99+ | 93 | 98 |
-| Legend | 97 | 81 | 90 |
+| Hero | 98 | 96 | 98 |
+| Legend | 93 | 79 | 85 |
 
-On Hero the fights last about six rounds. The Keeper is the hardest: rogues and barbarians win nearly always, and the Circle of the Land druid (85) and Evoker wizard (87) find it hardest. As the fifth, sixth or seventh chapter it stays between 91 and 100. The Big Roll is everybody about two times in three, and falls flat about one time in sixteen.
+On Hero the fights last about six rounds. The Keeper is the hardest: rogues and barbarians win nearly always, and the Shapes druid (83), Land druid (88) and Evoker wizard (89) find it hardest. As the fifth, sixth or seventh chapter it stays between 93 and 99. The Big Roll is everybody about two times in three, and falls flat about one time in sixteen.
 
 **The second realm: A Thousand Steps**
 
@@ -380,10 +380,10 @@ On Hero the fights last about six rounds. The Keeper is the hardest: rogues and 
 | | The bones | The window | Sir Aldous |
 | --- | --- | --- | --- |
 | Story | 100 | 100 | 100 |
-| Hero | 98 | 95 | 96 |
-| Legend | 94 | 78 | 84 |
+| Hero | 99 | 95 | 97 |
+| Legend | 90 | 81 | 83 |
 
-On Hero the fights last between five and six rounds, and about seven as the last realm of the four. The Dawnkeeper cleric (85) and Chorus bard (86) find Sir Aldous hardest, and the Evoker wizard (87) and Circle of Shapes druid (87) the window. As the fifth, sixth or seventh chapter it stays between 94 and 100. The Big Roll is all thousand about half the time, and falls flat about one time in ten.
+On Hero the fights last between five and six rounds, and about seven as the last realm of the four. The Chorus bard (86) finds Sir Aldous hardest, and the Shapes druid (88) and Evoker wizard (89) the window. As the fifth, sixth or seventh chapter it stays between 92 and 99. The Big Roll is all thousand about half the time, and falls flat about one time in ten.
 
 **The third realm: the Dragon's Stair**
 
@@ -413,10 +413,10 @@ On Hero the fights last between five and six rounds, and about seven as the last
 | | The Terrible Dragon | Dame Harriet | The boss |
 | --- | --- | --- | --- |
 | Story | 100 | 100 | 100 |
-| Hero | 97 | 95 | 97 |
-| Legend | 88 | 84 | 87 |
+| Hero | 97 | 96 | 97 |
+| Legend | 84 | 81 | 85 |
 
-On Hero the fights last between five and six and a half rounds, and up to eight as the last realm of the four. The Chorus bard (80) and Dawnkeeper cleric (about 87) find the boss hardest. As the fifth, sixth or seventh chapter it stays between 94 and 99. The Big Roll is sound asleep about half the time, and one eye at a time about one time in seven.
+On Hero the fights last between five and six and a half rounds, and up to eight as the last realm of the four. The Chorus bard (89) finds the boss hardest, and the Shapes druid (84) and Evoker wizard (87) Dame Harriet. As the fifth, sixth or seventh chapter it stays between 94 and 99. The Big Roll is sound asleep about half the time, and one eye at a time about one time in seven.
 
 **The fourth realm: Aldermark**
 
@@ -449,10 +449,10 @@ On Hero the fights last between five and six and a half rounds, and up to eight 
 | | The Long Arm of the Law | Fair's Fair | The boss |
 | --- | --- | --- | --- |
 | Story | 100 | 100 | 100 |
-| Hero | 99 | 97 | 96 |
-| Legend | 93 | 88 | 81 |
+| Hero | 97 | 96 | 96 |
+| Legend | 88 | 87 | 81 |
 
-On Hero the fights last between five and a half and six rounds, and up to eight as the last realm of the four. The Scribe wizard (87) and Evoker wizard (90) find the judge hardest, and the Land druid (92) and Chorus bard (93) the boss. As the fifth, sixth or seventh chapter it stays between 94 and 100. The Big Roll opens every window about half the time, and one about one time in seven.
+On Hero the fights last between five and a half and six rounds, and up to eight as the last realm of the four. The Scribe wizard and Land druid (both 88) find the judge hardest, and the Evoker wizard (88) the boss. As the fifth, sixth or seventh chapter it stays between 95 and 98. The Big Roll opens every window about half the time, and one about one time in seven.
 
 **All four, in any order:** in eight different orders, every fight stays between 97 and 100 on Hero.
 
@@ -483,17 +483,17 @@ On Hero the fights last between five and a half and six rounds, and up to eight 
 
 On Hero the fights last between five and just over six rounds. The Shapes druid has the hardest time: 88 in the second and third fights on Hero, and about 58 on Legend. The Big Roll comes out best a bit less than half the time, in the middle a third of the time, and worst one time in five.
 
-**Dodging works again.** Armor hardly grows as you go up levels, but the foes' aim had been getting better every chapter. So the roll to defend, which ought to be half the fun, had nearly stopped mattering. In Chapter Eight the foes miss more and hurt more. How many blows a sensible player dodges on Hero:
+**Dodging works again.** Armor hardly grows as you go up levels, but the foes' aim had been getting better every chapter. So the roll to defend, which ought to be half the fun, had nearly stopped mattering. Chapter Eight was built so that foes miss more and hurt more, and on December 24, 2026 Rob had the fifteen fights in Chapters Three to Seven changed to match. How many blows a sensible player dodges on Hero:
 
-| Chapter | Dodged |
-| --- | --- |
-| One | 55 to 60 in a hundred |
-| Two | 41 to 47 |
-| Three | 17 to 23 |
-| Four to Seven | 8 to 22 |
-| Eight | 33 to 49 |
+| Chapter | Dodged, in a hundred | Before |
+| --- | --- | --- |
+| One | 55 to 60 | the same |
+| Two | 41 to 47 | the same |
+| Three | 42 to 46 | 18 to 24 |
+| Four to Seven | 39 to 60 | 7 to 24 |
+| Eight | 33 to 49 | the same |
 
-Chapters Three to Seven are still as they were. Putting them right means new numbers for fifteen fights, and it's Rob's choice.
+Those fifteen are about as hard to win as they were on Hero, tried on the same heroes with the old numbers and the new. Foes hit about half as hard again when they do hit. The Shapes druid loses a little by it (about 94 wins in a hundred, from 97), and Legend is a few wins in a hundred harder in the later realms.
 
 **Left for later:** Chapters Nine and Ten, the endings, the last four classes, and a shelf for finished ballads.
 
