@@ -2,13 +2,15 @@
 import { VERSES } from '../../data/chapter1.js';
 import { VERSES as SECOND } from '../../data/chapter2.js';
 import { VERSES as THIRD } from '../../data/chapter3.js';
+import { VERSES as SHORE } from '../../data/shore.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
-const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self'); };
-export const verses = (run) => ({ 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
+const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
+const REALM = { shore };          // chapters Four to Seven are wherever you went
+export const verses = (run) => (run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
-export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, stand: '', said: {}, told: [], ...run.past[n], chapter: n }));
+export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
 function opening(run) {
   const t = run.tale, V = VERSES, out = [V.mountain, V.gap, V.opening], had = (id) => run.help.includes(id);
   if (t.tomb) out.push([...V.tomb[t.tomb.approach], ...V.tomb[t.tomb.end === 'beat' && t.tomb.rose ? 'rose' : t.tomb.end]]);
@@ -37,5 +39,16 @@ function third(run) {
   if (t.butler) out.push([...V.butler[t.butler.approach], ...V.butler[t.butler.end]]);
   if (t.window) out.push([...V.window[t.window.approach], ...V.window[t.window.end]]);
   if (run.big) out.push([...V.fire[run.stand || 'tell'], ...V.fire[run.big.tier]]);
+  return out;
+}
+function shore(run) {
+  const V = SHORE, t = run.tale, said = run.said || {}, f = run.flags, out = [V.tide], stop = (l) => [l[0], l[1].replace(/;$/, '.')];
+  if (t.crab) out.push([...V.crab[t.crab.approach], ...V.crab[t.crab.end]]);
+  const met = ['margaret', 'nessa', 'post', 'wrecker', 'whale', 'kettle4'], here = met.filter((id) => said[id]), kind = here.filter((id) => said[id].ok); if (here.length) out.push([...V.flats[kind[0] || 'none'], ...(kind[1] ? stop(V.flats[kind.at(-1)]) : V.flats.end)]);
+  if (f.knock) out.push(V.knock[f.knock]);
+  if (t.keeper) out.push([...V.keeper[t.keeper.approach], ...V.keeper[t.keeper.end]]);
+  if (said.why) out.push(V.name);
+  if (t.maud) out.push([...V.maud[t.maud.approach], ...V.maud[t.maud.end]]);
+  if (run.big) out.push([...V.boats[run.stand || 'keep'], ...V.boats[run.big.tier]]);
   return out;
 }

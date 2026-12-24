@@ -57,7 +57,7 @@ class Mini {
   cast() { return tween(320, (k) => { this.off = Math.sin(k * Math.PI) * 0.35; if (!this.flat) this.body.rotation.x = -0.14 - Math.sin(k * Math.PI) * 0.16; }, ease.lin); }
   shake(n = 0.16, ms = 280) { const p = this.g.position; return tween(ms, (k) => { p.x = this.home.x + Math.sin(k * 26) * n * (1 - k); this.roll(Math.sin(k * 20) * 0.12 * (1 - k)); }, ease.lin); }
   // Knocked flat: over onto its side, since from up here a figure lying on its back looks much like one standing.
-  roll(v) { this.body.rotation.z = -this.lay * 1.42 + v; }
+  roll(v) { this.body.rotation.z = -this.lay * (this.size >= 1.9 ? 0.5 : 1.42) + v; }          // anything huge only slumps, or it'd be off the page
   tip(k) { this.lay = k; this.body.position.y = this.lift + k * this.w * 0.3; this.body.rotation.x = -0.14 - k * 0.72; this.roll(0); }
   async fall() { if (this.flat) return; this.flat = true; await tween(460, (k) => this.tip(k), ease.bounce); }
   async stand() { if (!this.flat) return; this.flat = false; await tween(420, (k) => this.tip(1 - k), ease.back); this.tip(0); }

@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js and data/chapter3.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js and data/shore.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -59,8 +59,18 @@ OWN['own/muffler'] = draw(['krrrrk', 'krdrrk', ' kkrk ', '  krk ', '  kdk ', '  
 OWN['own/ladle'] = draw(['   kk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', 'kkksk', 'kgssk', 'kggk ', ' kk  '][::-1], 1, 5, INK)
 OWN['own/moon'] = draw([' yy ', 'y   ', 'y   ', ' yy '], 14, 0, {'y': (238, 226, 160)})
 OWN['own/crown-moon'] = draw(['k      k', 'yk    ky', 'wyk  kyw', 'kwyyyywk', ' kkkkkk '], 12, 0, {'k': (0, 0, 0), 'y': (214, 206, 232), 'w': (255, 250, 214), 's': (238, 226, 160)})
+# The Last Shore
+OWN['own/cottage'] = draw(['          kkkkkk  kkkk  ', '       kkkoyoyokkkkrrk  ', '     kkoyoyyoyoyokkrrk  ', '   kkoyoykkkkkkoyokrrk  ', '  kyoyoykpfpfpkoyoyokk  ', ' kyoyoyokfkfkfkyoyoyoyk ', 'kyoyoyoykyfffykoyoyoyoyk', 'kkkkkkkkkkkkkkkkkkkkkkkk', ' kwwwwwwwwwwwwwwwwwwwwk ', ' kwkkkkwwkkkkkkwwkkkkwk ', ' kwkyykwwkrrrrkwwkyykwk ', ' kwkyykwwkrrrrkwwkyykwk ', ' kwrvrvwwkrryrkwwrvrvwk ', ' kwwwwwwwkrrrrkwwwwwwwk ', ' kkkkkkkkkkkkkkkkkkkkkk '], 4, 0, {**INK, 'p': (236, 150, 176)})
+OWN['own/boat-hat'] = draw(['           kk           ', '          krrk          ', '       kkk kv kkk       ', '      kvvvkvvkvvvk      ', '       kkkkkkkkkk       ', '     kkrrrrrrrrrrkk     ', '   kkrrrrrrrrrrrrrrkk   ', '  krrdrrrrrrrrrrrrdrrk  ', ' krrdrrrrrrrrrrrrrrdrrk ', 'krrrrrrrrrrrrrrrrrrrrrrk', 'kwwwwwwwwwwwwwwwwwwwwwwk', ' kkkkkkkkkkkkkkkkkkkkkk '], 4, 1, INK)
+OWN['own/maud-eyes'] = draw([' kkkkk     kkkkk ', 'kwwwwwk   kwwwwwk', 'kwkkwwk   kwkkwwk', 'kwkkkwk   kwkkkwk', 'kwkkkwk   kwkkkwk', 'kwwwwwk   kwwwwwk', ' kkkkk     kkkkk ', '  s           s  ', ' sbs  kkkkk  sbs ', '  s  k     k  s  '], 7, 10, {'k': (30, 16, 40), 'w': (250, 246, 236), 's': (150, 214, 240), 'b': (226, 246, 252)})
+OWN['own/mop'] = draw(['  kkk  ', ' kwswk ', 'kwswswk', 'kswswsk', 'kwswswk', 'kwkwkwk', 'k kbk k'] + ['  kbk  '] * 22 + ['   k   '], 2, 1, INK)
+OWN['own/souwester'] = draw(['   kkkk   ', '  kyyyyk  ', ' kyywyyyk ', ' kyyyyyok ', 'kyyyyyyyok', 'koooooooookk', ' kkkkkkkkook', '         kk '], 11, 0, INK)
+OWN['own/flask'] = draw([' kk ', 'ksgk', 'kgok', 'ksgk', 'kssk', ' kk '], 18, 16, INK)
+OWN['own/scarf'] = draw([' kkkkkkk ', 'krryrryrk', 'kryrryrrk', ' kkkkkrrk', '     kyyk', '     krrk', '     krrk', '     kyyk', '     krrk', '     krrk', '     kyyk', '     k kk'], 11, 8, INK)
+OWN['own/hull'] = draw(['          r    r          ', '          r    r          ', '          r    r          ', '          r    r          ', '          r    r          ', 'kk        r    r        kk', 'kbkkkkkkkkkkkkkkkkkkkkkkbk', 'kwwwwwwwwwwwwwwwwwwwwwwwwk', ' kvvvvvvvvvvvvvvvvvvvvvvk ', ' kvvdvvvvvvvvvvvvvvvvdvvk ', '  kvvvvvvvvvvvvvvvvvvvvk  ', '  kdvvvvvvvvvvvvvvvvvvdk  ', '   kkkkkkkkkkkkkkkkkkkk   '], 3, 10, {**INK, 'v': (62, 116, 150), 'd': (38, 78, 108)})
+OWN['own/post'] = draw(['    kkkkkk    ', '   kbbbbbbk   ', '  kbbbyybbbk  ', '  kkkkkkkkkkk ', '   kddddddddk ', '    kkkkkkkk  ', '              ', '              ', '              ', '              ', '              ', '              ', '              ', '     kkkkkkk  ', '     koooook  ', '     kowwwok  ', '     kowkwok  ', '     koooook  ', '     kkkkkkk  '], 10, 0, {**INK, 'b': (58, 84, 140), 'd': (34, 50, 92), 'o': (150, 100, 60)})
 names = []
-for f in ('peoples', 'classes', 'paths', 'chapter3'):
+for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

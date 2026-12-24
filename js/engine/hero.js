@@ -5,6 +5,7 @@ import { BACKGROUNDS, VOWS, NAMES, PRONOUNS } from '../../data/past.js';
 import { MOVES } from '../../data/moves.js';
 import { PATHS } from '../../data/paths.js';
 import { BOXES, TITLES } from '../../data/chapter3.js';
+import { KEPT } from '../../data/shore.js';
 import { int, pick } from './rng.js';
 
 export const titleOf = (h) => (TITLES.find((t) => t.id === h.title)?.how || '{n}').replace('{n}', h.name.trim());          // what the butler called you
@@ -38,7 +39,7 @@ export function sheetOf(h) {
   const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0);
   const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
   const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
-  return { mod, skills, hp, ac, prof, embers: 2 + l, moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
+  return { mod, skills, hp, ac, prof, embers: 2 + l + (h.kept === 'flask' ? 1 : 0), moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
 }
 export const callName = (h, id) => (h.weapon && id === CLASSES[h.cls].main ? h.weapon : MOVES[id].name);          // the weapon you named goes by its name
 const WITS = ['lore', 'insight', 'persuasion', 'deception', 'intimidation'];
@@ -63,6 +64,7 @@ export function figure(h) {
   for (const o of p.over || []) out.push([o, tone]);
   if (c && p.hair && L.hat >= 0) out.push(c.hats[L.hat]);
   if (p.plain) out.push(...p.plain);
+  if (c && KEPT[h.kept]?.wear) out.push(...KEPT[h.kept].wear);          // something a friend saved for you
   if (c) out.push(...(path.hold || c.hold));
   return out;
 }

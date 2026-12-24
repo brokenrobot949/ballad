@@ -2,7 +2,7 @@
 // turns: what it does, in order, round and round. The first one is also what you get if you turn your back. heavy ones are announced a turn early.
 // each, count: a crowd that attacks as one. It gets weaker as it gets smaller, so its attacks say per (one die for every two of them, or for every one if it says every).
 // fades: takes your color. copy: does whatever you did last, with your dice. regen: Hit Points back at the start of its turn, unless it's burning or fire or light has just hit it.
-// later: what it does once it's Bloodied, in place of turns.
+// later: what it does once it's Bloodied, in place of turns. shut: it goes indoors, and everything does half damage until its next turn. wise: use the same attack twice running and it's seen it.
 // reach 'far': it can do that from across the page. Otherwise it has to come to you, and a heavy one is wasted if you've stepped away.
 export const FOES = {
   goblin: { name: 'Grave Robber', kind: 'Goblin', it: 'it', spr: 'goblin', size: 0.92, color: '#5a3a30', hp: 36, ac: 13, reflex: 16, will: 13, atk: 5, first: 2,
@@ -68,6 +68,30 @@ export const FOES = {
       { name: 'The Dark, at the window', dmg: '1d12', plus: 4, fades: true, reach: 'far', icon: 'night-sky' },
       { name: 'A very long spoon', dmg: '1d12', plus: 5, icon: 'spoon' },
       { name: 'Every lamp in the room', dmg: '4d8', plus: 5, eats: true, heavy: true, icon: 'unlit-candelabra' },
+    ] },
+  // the realms. These are the numbers for a hero of level 4: whoever comes later finds them bigger (see GROW in battle.js)
+  crab: { name: 'The House', kind: 'The House', it: 'it', spr: 'crab', size: 1.95, color: '#7a4a34', hp: 114, ac: 15, reflex: 13, will: 13, atk: 15, first: 1,
+    turns: [
+      { name: 'A claw like a gate', dmg: '1d12', plus: 7, icon: 'crab-claw' },
+      { name: 'Indoors, and shuts the door', shut: true, icon: 'locked-door' },
+      { name: 'Both claws at once', dmg: '4d8', plus: 6, catches: true, heavy: true, icon: 'crab-claw' },
+    ] },
+  keeper: { name: 'The Keeper', kind: 'The Keeper', it: 'them', many: true, wise: true, spr: 'keeper', size: 1.14, color: '#b8902e', hp: 100, ac: 15, reflex: 14, will: 13, atk: 13, first: 3,
+    turns: [
+      { name: 'The wet end', dmg: '1d12', plus: 6, icon: 'broom' },
+      { name: 'The soap, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'soap' },
+      { name: 'Your own best trick', dmg: '4d8', plus: 5, prone: true, heavy: true, icon: 'boot-kick' },
+    ] },
+  maud: { name: 'Maud', kind: 'Maud', it: 'her', she: true, spr: 'maud', size: 2.5, color: '#4a3a5a', hp: 140, ac: 14, reflex: 13, will: 11, atk: 16, first: 0,
+    turns: [
+      { name: 'One arm', dmg: '1d12', plus: 7, icon: 'kraken-tentacle' },
+      { name: 'A fishing boat, thrown', dmg: '1d12', plus: 6, reach: 'far', icon: 'fishing-boat' },
+      { name: 'All the arms, coming down', dmg: '4d8', plus: 7, prone: true, heavy: true, icon: 'tentacle-strike' },
+    ],
+    later: [
+      { name: 'A faceful of ink', dmg: '1d12', plus: 7, eats: true, reach: 'far', icon: 'droplet-splash' },
+      { name: 'One arm', dmg: '1d12', plus: 8, icon: 'kraken-tentacle' },
+      { name: 'A great big hug', dmg: '4d8', plus: 8, catches: true, heavy: true, icon: 'tentacles-barrier' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

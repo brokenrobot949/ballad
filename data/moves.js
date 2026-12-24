@@ -103,6 +103,16 @@ export const MOVES = {
   command: { name: 'Command', short: 'One word. It falls Prone', icon: 'kneeling', use: 'bonus', cost: 1, vs: 'will', dmg: '1d6', prone: true, look: 'holy', text: '“*Down*.” It takes 1d6 damage and falls Prone.' },
   fireball: { name: 'Fireball', short: '8d6, half if you miss', icon: 'bright-explosion', use: 'action', cost: 3, vs: 'reflex', dmg: '8d6', half: true, burn: true, look: 'meteor', text: '8d6 fire damage, and it burns. Half if you miss.' },
 
+  // and at the fourth, wherever that turns out to be
+  vex: { near: true, name: 'Get inside its guard', short: '2d8 + {m}, then advantage', icon: 'sword-brandish', use: 'action', cost: 1, vs: 'ac', dmg: '2d8', add: true, lit: true, look: 'cut', text: '2d8 + {m} damage, and your next attack has advantage.' },
+  cunning: { near: true, name: 'Cunning Strike', short: '3d6 + {m}, knocks it down', icon: 'foot-trip', use: 'action', cost: 1, vs: 'ac', dmg: '3d6', add: true, sneak: true, prone: true, look: 'cut', text: '3d6 + {m} damage, and it falls Prone. With advantage, 1d6 more.' },
+  flameStrike: { name: 'Flame Strike', short: '5d8, half if you miss', icon: 'sun-spear', use: 'action', cost: 2, vs: 'reflex', dmg: '5d8', half: true, look: 'holy', text: 'A column of fire, straight down. 5d8 radiant damage. Half if you miss.' },
+  coneCold: { name: 'Cone of Cold', short: '5d8, blows it back', icon: 'snowflake-1', use: 'action', cost: 2, vs: 'reflex', dmg: '5d8', half: true, push: true, look: 'thunder', text: '5d8 cold damage, and it ends up Far. Half if you miss.' },
+  pickUp: { near: true, name: 'Pick it up and throw it', short: '3d6 + {m}, and it’s down', icon: 'throwing-ball', use: 'action', cost: 1, vs: 'ac', dmg: '3d6', add: true, prone: true, push: true, look: 'cut', text: '3d6 + {m} damage. It ends up Far, and Prone.' },
+  unseen: { name: 'Invisibility', short: 'You’re hidden. No roll', icon: 'invisible', use: 'bonus', cost: 1, dark: 'unseen', hide: true, look: 'hide', text: 'You’re hidden, without a roll. Your next attack has advantage, and it can’t see you.' },
+  barkskin: { name: 'Barkskin', short: '+2 to defend, all fight', icon: 'holy-oak', use: 'bonus', cost: 1, ward: 2, look: 'bless', text: '+2 to defend for the rest of the fight. Birds may take an interest.' },
+  stepWind: { name: 'Step of the Wind', short: 'Away, and hard to hit', icon: 'wingfoot', use: 'bonus', cost: 1, misty: 'stepWind', look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
+
   // a hundred years ago, at the height of your powers
   axe20: { near: true, name: 'Greataxe', short: '4d12 + 14', icon: 'battle-axe', use: 'action', vs: 'ac', dmg: '4d12', plus: 14, look: 'cut', text: '4d12 + 14 damage.' },
   rage20: { name: 'Rage', short: 'Half damage, all fight', icon: 'enrage', use: 'bonus', cost: 1, rage: 99, look: 'surge', text: 'For the rest of the fight, hits do half damage to you, and your axes do 2 more.' },
@@ -139,6 +149,12 @@ export const MOVES = {
   key: { near: true, name: 'Turn the key back', short: 'He loses a turn', icon: 'clockwork', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 15, dmg: '1d8', stun: true, look: 'cut', text: 'Athletics or Acrobatics, Medium. 1d8 damage and he’s Stunned.' },
   cloth: { name: 'Whip the cloth out', short: '3d6, knocks her down', icon: 'table', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and she falls Prone. The glasses stay where they are.' },
   gong: { name: 'Bang the gong', short: 'She’s Frightened, 2 turns', icon: 'gong', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', fear: 2, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d8 thunder damage and she’s Frightened for two turns.' },
+  anchor: { name: 'Let go the anchor', short: '3d6, knocks it down', icon: 'anchor', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and it falls Prone.' },
+  doorbell: { near: true, name: 'Ring the doorbell', short: 'It loses a turn', icon: 'ringing-bell', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', stun: true, look: 'bell', text: 'Athletics or Acrobatics, Easy. Somebody opens the door, hard. 1d8 damage and it’s Stunned.' },
+  bucket: { name: 'Kick the bucket', short: '3d6, and they slip', icon: 'empty-wood-bucket', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and they fall Prone.' },
+  net: { name: 'Drop the net', short: 'They’re tangled, 2 turns', icon: 'fishing-net', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', tangle: 2, look: 'cut', text: 'Athletics or Acrobatics, Easy. 1d8 damage and they’re Restrained for two turns.' },
+  horn: { name: 'Sound the foghorn', short: 'She loses a turn', icon: 'hunting-horn', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', stun: true, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d8 thunder damage and she’s Stunned, listening.' },
+  lens: { name: 'Swing the light round', short: '4d6, right in the eye', icon: 'light-projector', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '4d6', look: 'holy', text: 'Athletics or Acrobatics, Easy. 4d6 radiant damage.' },
   potion: { name: 'Potion of Healing', short: 'Heal 2d4 + 2', icon: 'health-potion', use: 'bonus', once: true, heal: '2d4', plus: 2, look: 'heal', text: 'Get back 2d4 + 2 Hit Points. You’ve got one.' },
   warm: { name: 'Warm yourself up', short: 'Your color comes back', icon: 'candle-light', use: 'bonus', warm: true, look: 'heal', text: 'You stop being Faded.' },
   breakFree: { name: 'Break free', short: 'Get out from under it', icon: 'breaking-chain', use: 'bonus', skill: 'nimble', target: 10, free: true, look: 'cut', text: 'Athletics or Acrobatics, Easy.' },
@@ -148,7 +164,7 @@ export const CONDITIONS = {
   prone: { name: 'Prone', icon: 'falling', text: 'Attacks against it have advantage, and its own next attack has disadvantage.', you: 'You’re on the floor. Getting up takes your bonus action.' },
   frightened: { name: 'Frightened', icon: 'ghost', text: 'Its attacks have disadvantage, so you defend with advantage.' },
   stunned: { name: 'Stunned', icon: 'night-sleep', text: 'It loses its next turn, and attacks against it have advantage.' },
-  caught: { name: 'Restrained', icon: 'breaking-chain', text: '', you: 'You’re under the cap. You attack and defend with disadvantage until you break free.' },
+  caught: { name: 'Restrained', icon: 'breaking-chain', text: '', you: 'You’re held fast. You attack and defend with disadvantage until you break free.' },
   burning: { name: 'Burning', icon: 'small-fire', text: 'It takes 1d4 fire damage at the start of its turn.' },
   faded: { name: 'Faded', icon: 'ghost', text: '', you: 'Your color’s gone. You attack with disadvantage until you heal, warm yourself up, or hit something with fire or light.' },
   bare: { name: 'Empty-handed', icon: 'hand', text: 'You’ve got its weapon. Its next attack does half damage, and nothing else.' },
@@ -156,6 +172,7 @@ export const CONDITIONS = {
   rattled: { name: 'Put off', icon: 'imp-laugh', text: 'Its next attack has disadvantage, so you defend with advantage.' },
   tangled: { name: 'Restrained', icon: 'curling-vines', text: 'Attacks against it have advantage, and its own have disadvantage.' },
   glow: { name: 'Glowing', icon: 'fairy-wand', text: 'Attacks against it have advantage.' },
+  shut: { name: 'Shut in', icon: 'locked-door', text: 'It’s gone in, and shut the door. Everything does half damage until its next turn. Knocking it down opens the door.' },
   rage: { name: 'Raging', icon: 'enrage', text: '', you: 'Hits do half damage to you, and your axes do 2 more.' },
   open: { name: 'Reckless', icon: 'crossed-axes', text: '', you: 'You defend with disadvantage until your next turn.' },
 };
@@ -172,6 +189,8 @@ export const CARDS = {
   lob: { who: 'pockets', name: 'Throw it', short: '1d4 damage', icon: 'swap-bag', dmg: '1d4' },
   ankles: { who: 'pockets', name: 'Trip it', short: 'It falls Prone', icon: 'falling', prone: true, once: true },
   flourish: { who: 'dorrie', name: 'Flourish', short: '+1d4 to hit, next attack', icon: 'theater-curtains', flourish: true },
+  sideBySide: { who: 'keeper', name: 'Shoulder to shoulder', short: 'Advantage, next attack', icon: 'three-friends', aim: 'Shoulder to shoulder' },
+  mindOut: { who: 'keeper', name: '“Mind out!”', short: 'The next hit misses you both', icon: 'dodge', cover: true, once: true },
   voice: { who: 'dorrie', name: 'The Voice', short: 'It’s Frightened, 2 turns', icon: 'shouting', fear: 2, once: true },
 };
-export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] } };
+export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] }, keeper: { name: 'Your friend', cards: ['sideBySide', 'mindOut'] } };

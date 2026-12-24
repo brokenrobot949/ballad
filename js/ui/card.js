@@ -2,6 +2,7 @@
 import { modal, redrawModal, esc, ic, img, plus } from './dom.js';
 import { sheetOf, skillOf, figure, callName, known, beastly, practiced, diceFor, titleOf } from '../engine/hero.js';
 import { PATHS } from '../../data/paths.js';
+import { KEPT } from '../../data/shore.js';
 import { PEOPLES } from '../../data/peoples.js';
 import { CLASSES, ABILITIES } from '../../data/classes.js';
 import { BACKGROUNDS, VOWS } from '../../data/past.js';
@@ -20,6 +21,7 @@ export function heroCard(h, { swap = null, run = null } = {}) {
       ${w ? `<h4>Your calling</h4><p><b>${w.name}.</b> ${fillMove(h, w.does)}</p>` : ''}
       <h4>From your people</h4><p><b>${p.gift[0]}.</b> ${p.gift[1]}</p>
       ${v ? `<h4>Your vow</h4><p><b>${v.name}.</b> Keep it and you earn Inspiration, which lets you roll any d20 again.</p>` : ''}
+      ${KEPT[h.kept] ? `<h4>From an old friend</h4><p><b>${KEPT[h.kept].name}.</b> ${KEPT[h.kept].does}</p>` : ''}
       ${run && run.friends.length ? `<h4>With you</h4><p>${run.friends.map((f) => FRIENDS[f].name).join(' and ')}.</p>` : ''}
       ${b ? `<h4>${run && !run.flags.keep ? 'Lost, a hundred years ago' : 'In your pocket'}</h4><p>${b.keep[0].toUpperCase() + b.keep.slice(1)}. You grew up in ${b.place}.</p>` : ''}
       <h4>In a fight</h4><dl class="mlist">${s.moves.map((id) => { const m = MOVES[id]; return `<dt>${ic(m.icon)} ${esc(callName(h, id))} <small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small></dt><dd>${fillMove(h, m.text, id)}</dd>`; }).join('')}</dl>${rest.length ? `<h4>Not ready just now</h4><p>${rest.map((id) => MOVES[id].name).join(', ')}. You can swap your six when you make camp.</p>` : ''}`;

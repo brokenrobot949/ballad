@@ -6,7 +6,7 @@ import { stage } from '../stage/stage.js';
 import { wait, tween, ease } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { save } from '../save.js';
-import { words, spots, stand, helpers, wear, titles, entitle, spin, MINUTES, TRUTHS } from '../engine/story.js';
+import { words, spots, stand, helpers, wear, titles, entitle, spin, been, MINUTES, TRUTHS } from '../engine/story.js';
 import { figure } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
 import { PAGES, BOXES, SCENES, STANDS, BIG, TOLD, HOOK, WHEEL, LETTERS, LAST, REALMS, MAP } from '../../data/chapter3.js';
@@ -129,10 +129,11 @@ async function alight(next) {
 function verdict(next) { const r = run(), t = BIG.tiers.find((x) => x.id === r.big.tier); sheet(`<p class="chapter">You rolled ${r.big.total}</p><h2>${t.name}</h2>${story([...t.text, ...words(r, TOLD[r.stand || 'tell'][t.id])])}${button('Go on')}`, { on: () => knock(next) }, { near: WIDE, cls: 'end' }); }
 async function knock(next) { const gone = stale(); closeSheet(); audio.music(''); await wait(400); for (const [len, gap] of [[1.5, 900], [1.5, 900], [0.35, 500]]) { if (gone()) return; audio.note(-9, { vol: 0.16, len }); stage.shake(0.06); stage.light(len > 1 ? 52 : 40); await wait(gap); } if (gone()) return; stage.light(34); stage.prepare('map'); sheet(`<h2>${HOOK.title}</h2>${story(words(run(), HOOK.text))}${button(`${ic('compass')} ${HOOK.go}`)}`, { on: next }, { near: WIDE, cls: 'end' }); }
 
-// ---------------------------------------------------------------- the map. It stands up
-const CORNER = { shore: ['lighthouse', -3.05, 1.25, 0.72], steps: ['cathedral', 2.95, 1.3, 0.72], stair: ['stair', -2.95, -1, 0.78], crown: ['aldermark', 2.95, -1.05, 0.78] };
-const fires = () => ({ four: 4, two: 2, spark: 1 }[run().big?.tier] || 2), burning = (id) => REALMS[id].lit <= fires();
-async function unroll() { const list = Object.entries(CORNER).map(([id, [what, x, z, s]], i) => { const t = stage.put(what + (burning(id) ? ':lit' : ''), x, z, { s }); stage.corners[id] = t; if (burning(id)) t.bright(0.75); return t.enter(200 + i * 260).then(() => snd('pop')); }); await Promise.all(list); }
+// ---------------------------------------------------------------- the map. It stands up, and act2.js uses it again
+export const CORNER = { shore: ['lighthouse', -3.05, 1.25, 0.72], steps: ['cathedral', 2.95, 1.3, 0.72], stair: ['stair', -2.95, -1, 0.78], crown: ['aldermark', 2.95, -1.05, 0.78] };
+const fires = () => ({ four: 4, two: 2, spark: 1 }[(run().past?.[3] || run()).big?.tier] || 2);
+export const burning = (id) => REALMS[id].lit <= fires() || been(run()).includes(id);          // somebody there has lit something, or you have
+export async function unroll() { const list = Object.entries(CORNER).map(([id, [what, x, z, s]], i) => { const t = stage.put(what + (burning(id) ? ':lit' : ''), x, z, { s }); stage.corners[id] = t; if (burning(id)) t.bright(0.75); return t.enter(200 + i * 260).then(() => snd('pop')); }); await Promise.all(list); }
 export async function map(next) {
   const gone = stale(), P = await open('map', WIDE, 'title'); if (gone()) return; stage.corners = {}; await unroll(); if (gone()) return; await arrive([heroAt(0, 0.35), folk('bram', -0.95, 0.75), folk('dorrie', 0.95, 0.8), ...(pal() ? [folk('pockets', 0.2, 1.4)] : [])], 90); if (gone()) return; const seen = new Set();
   const table = () => sheet(`${head(P)}<p class="hint top">${MAP.hint}</p><div class="ways pair">${Object.entries(REALMS).map(([id, R]) => `<button class="way ${seen.has(id) ? 'dim' : ''}" data-act="see" data-id="${id}">${ic(R.icon)}<span><b>${R.name}</b><small>${burning(id) ? 'There’s a fire there' : 'It’s dark'}</small></span></button>`).join('')}</div>${button('Step back from it', 'on', seen.size ? 'go' : 'quiet')}`, { see: ({ id }) => look(id), on: () => { sheet(`${story(MAP.out)}${button(`${ic('quill')} ${MAP.go}`)}`, { on: next }, { near: WIDE }); } }, { near: WIDE });

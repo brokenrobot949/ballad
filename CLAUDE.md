@@ -1,7 +1,7 @@
 # The Ballad of ____: project notes for Claude Code
 
 A single-player epic told as a pop-up book, on simplified 2024 D&D rules, in the art style of Once Upon a Die.
-**Status: build steps 1 to 3 of 5 are made** (make a hero from eight classes, then three chapters, the whole of Act I). Next is step 4, Act II: four realms in any order. Rob chose the story "the hero who already died".
+**Status: build steps 1 to 3 of 5 are made** (make a hero from eight classes, then three chapters, the whole of Act I), **and the first realm of step 4,** Act II: four realms in any order. The Last Shore is made; A Thousand Steps, the Dragon's Stair and Aldermark are left. Rob chose the story "the hero who already died".
 The design and build order are in `docs/DESIGN.md`; follow it, and update it when Rob changes a decision.
 
 ## How it's put together
@@ -9,12 +9,15 @@ The design and build order are in `docs/DESIGN.md`; follow it, and update it whe
   saveable object and returns a list of events. `battle.js` is any fight, `story.js` the talks, camp, Big Roll and level-up, `verse.js` the song.
 - `js/ui/book.js` is the order of the pages (`STOPS`) and turns them. `fight.js` acts out a fight, `tale.js` Chapter One's pages that aren't
   one (and the talks, Big Roll and song every chapter shares), `tale2.js` Chapter Two's (and the flaps
-  and the long rest), `tale3.js` Chapter Three's, `rolls.js` what they share, `make.js` the bard, `keep.js` the ballad as a picture.
+  and the long rest), `tale3.js` Chapter Three's, `act2.js` the map, `shore.js` the Last Shore's, `rolls.js` what they share, `make.js` the bard, `keep.js` the ballad as a picture.
 - `data/chapters.js` joins the chapters up. `chapter1.js` to `chapter3.js` have the words, `fights.js` to `fights3.js` the fights, `paths.js` the specialties,
   `moves.js` the moves. A new chapter needs those two files, a `paperN.js`, a `taleN.js`, and its pages in `book.js`.
-- `js/stage/` is everything 3D: `stage.js` (book, camera, figures, effects), `paper.js` to `paper3.js` (scenery by chapter), `tex.js` (figures from layers, cover), `dice.js`.
+- **Act II:** Chapters Four to Seven are whichever realm was picked (`run.realm`), so nothing in a realm may assume its chapter number. A realm is: words `data/shore.js`,
+  fights `data/shore-fights.js`, pages `js/ui/shore.js`, scenery `paper4.js`, a line in `REALM` and `GOING` in `data/act2.js`, its pages and ending in `book.js`, its verses in `verse.js`,
+  a table in `sim.mjs`, and its pages in `check.mjs` and `robot.js`. The map finds it by itself. Each new one also needs two more old moves per class (the shore's are `fourth` in `classes.js`).
+- `js/stage/` is everything 3D: `stage.js` (book, camera, figures, effects), `paper.js` to `paper4.js` (scenery by chapter), `tex.js` (figures from layers, cover), `dice.js`.
 - After changes run `node tools/check.mjs` (missing art, icons, words, verses). After rule or number changes run `node tools/sim.mjs 1000 class`,
-  `800 people`, `800 diff` and `1000 big` side by side (for Chapter Two `path`, `people2`, `diff2`, `big2`; for Three `path3`, `people3`, `diff3`, `big3`, `told3`); on Hero, aim for about 90% wins in about four rounds (six for a boss).
+  `800 people`, `800 diff` and `1000 big` side by side (for Chapter Two `path`, `people2`, `diff2`, `big2`; for Three `path3`, `people3`, `diff3`, `big3`, `told3`; for the Last Shore `path4`, `people4`, `diff4`, `big4`, `kept4`, and `at4` for the later chapters); on Hero, aim for about 90% wins in about four rounds (six for a boss).
 - After adding, removing or renaming a file run `node tools/check.mjs fix`: it rewrites the list of files `sw.js` keeps for playing offline.
 - `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
   the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.

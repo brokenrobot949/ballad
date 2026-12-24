@@ -13,14 +13,14 @@ available at https://creativecommons.org/licenses/by/4.0/legalcode. The rules ha
 
 - **Heroes, townsfolk and creatures**: Dungeon Crawl Stone Soup tiles, by the Dungeon Crawl Stone Soup artists. Public domain (CC0).
   https://opengameart.org/content/dungeon-crawl-32x32-tiles. Layered, recolored and given a paper edge by `js/stage/tex.js`.
-  The elf's ears, the orc's tusks, the tiefling's horns, the Snuffer's pole, the false chin, the big scissors, the banner and the lute, the bow tie, the ladle and a few other small things were drawn for this game.
+  The elf's ears, the orc's tusks, the tiefling's horns, the Snuffer's pole, the false chin, the big scissors, the banner and the lute, the bow tie, the ladle, the house on the crab, the mop, the sou'wester, the boat hats, Maud's face and a few other small things were drawn for this game.
 - **Icons**: https://game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Recolored. By Lorc, Delapouite, Skoll,
   sbed, Felbrigg, DarkZaitzev, John Colburn (Badges), John Redman, Zeromancer, Caro Asercion, Cathelineau, Faithtoken and Sparker. The plain shield was drawn for this game.
 - **Scenery, the book, the cover, the dice, the app icon and the sharing picture** were drawn for this game, most of them by its own code.
 
 ## Sound
 
-- **Music**: medieval tunes by RandomMind, public domain (CC0), from OpenGameArt: The Bard's Tale (title), The Old Tower Inn (the inn),
+- **Music**: medieval tunes by RandomMind, public domain (CC0), from OpenGameArt: The Bard's Tale (title and the map), The Old Tower Inn (the inn and the lighthouse kitchen),
   Exploration (the tomb and the road), Market Day and Battle (fights), Minstrel Dance (the night market), Kings Feast (backstage and dinner), Rising Moon (the Evening Court), Lament for a Warrior's Soul (the letters and the roof), Rejoicing (the ending), Victory Theme and Defeat Theme.
 - **Boss music**: "Determined Pursuit" by Emma_MA, public domain (CC0),
   https://opengameart.org/content/determined-pursuit-epic-orchestra-loop.

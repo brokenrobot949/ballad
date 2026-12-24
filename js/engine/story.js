@@ -1,6 +1,6 @@
 // One hero's way through a chapter: where they are, who they've helped, what they've got left. The rules only, like battle.js.
 // A run is a plain object that can be saved at any time.
-import { SCENES, FIRST, book } from '../../data/chapters.js';
+import { SCENES, FIRST, REALM, CORNERS, book } from '../../data/chapters.js';
 import { PATHS } from '../../data/paths.js';
 import { CLASSES, ABILITIES } from '../../data/classes.js';
 import { BACKGROUNDS, PRONOUNS, VOWS } from '../../data/past.js';
@@ -14,17 +14,24 @@ export function newRun(hero, seed, diff = 'hero') {
 }
 // On to the next chapter. What happened in this one is put away under run.past, and the run is kept as it stood, so the chapter can be played again.
 export function turnChapter(run) {
-  const n = run.chapter, was = { help: run.help, tale: run.tale, big: run.big, vows: run.vows, flags: run.flags, done: run.done, said: run.said || {}, stand: run.stand || '', told: run.told || [] }, h = was.help, start = structuredClone({ ...run, start: null }); start.past = { ...(run.past || {}), [n]: was };
-  Object.assign(start, { chapter: n + 1, at: FIRST[n + 1], hp: null, embers: null, insp: run.insp || run.hero.people === 'human', help: [], flags: was.flags.keep ? { keep: true } : {}, done: [], seen: [], vows: 0, tale: {}, said: {}, wait: null, last: null, big: null, sung: false, lamps: 0, whistles: 0, lifts: [], items: { ...run.items }, less: 0, team: '', stand: '', minutes: MINUTES, told: [] });
+  const n = run.chapter, was = { help: run.help, tale: run.tale, big: run.big, vows: run.vows, flags: run.flags, done: run.done, said: run.said || {}, stand: run.stand || '', told: run.told || [], realm: run.realm || '' }, h = was.help, start = structuredClone({ ...run, start: null }); start.past = { ...(run.past || {}), [n]: was };
+  Object.assign(start, { chapter: n + 1, realm: '', at: FIRST[n + 1] || 'choose', hp: null, embers: null, insp: run.insp || run.hero.people === 'human', help: [], flags: was.flags.keep ? { keep: true } : {}, done: [], seen: [], vows: 0, tale: {}, said: {}, wait: null, last: null, big: null, sung: false, lamps: 0, whistles: 0, lifts: [], items: { ...run.items }, less: 0, team: '', stand: '', minutes: MINUTES, told: [] });
   if (was.flags.keep) helps(start, 'keep'); if (start.friends.includes('pockets')) helps(start, 'pockets');
   if (n === 1) { if (h.includes('posy')) helps(start, 'posy'); if (h.includes('mayor') || h.includes('town') || was.big?.tier === 'day') helps(start, 'restwell'); }
   if (n === 2) { for (const id of ['restwell', 'troll', 'ward', 'nine']) if (h.includes(id)) helps(start, id); if (was.big?.tier === 'blaze') helps(start, 'highmarch'); }
+  if (n >= 3) { for (const id of [...LONG, ...(book(run).CARRY || [])]) if (h.includes(id)) helps(start, id); if (h.includes('gloam')) helps(start, 'court'); }
   start.start = structuredClone(start); return start;
 }
+const LONG = ['restwell', 'highmarch', 'court'];          // whole towns, which stay on your side for good
+// Which realms you've been to, which are left, and which of those are written.
+export const been = (run) => [...Object.values(run.past || {}).map((p) => p.realm), run.realm].filter(Boolean);
+export const left = (run) => CORNERS.filter((id) => !been(run).includes(id));
+export const onward = (run) => run.chapter < 3 || left(run).some((id) => REALM[id]);          // is there another chapter to go on to?
+export function embark(run, id) { if (run.chapter < 4 || run.realm || !REALM[id] || !left(run).includes(id)) return false; run.realm = id; run.at = REALM[id].START; return true; }
 export const replay = (run) => ({ ...structuredClone(run.start), start: run.start, diff: run.diff });
 export const firstName = (h) => h.name.trim().split(/\s+/)[0];
 // What the words need to know.
-export const ask = (run) => ({ h: run.hero, name: firstName(run.hero), people: run.hero.people, cls: run.hero.cls, keep: BACKGROUNDS[run.hero.past].keep, P: PRONOUNS[run.hero.pro], place: BACKGROUNDS[run.hero.past].place, title: titleOf(run.hero), stand: run.past?.[2]?.stand || 'true', truths: run.told?.length || 0, then2: { tier: run.past?.[2]?.big?.tier || '', bridge: run.past?.[2]?.tale.bridge?.end || '', hounds: run.past?.[2]?.tale.hounds?.end || '', stage: run.past?.[2]?.tale.stage?.end || '', caught: !!run.past?.[2]?.flags.caught }, has: (f) => !!run.flags[f], friend: (id) => run.friends.includes(id), helped: (id) => run.help.includes(id), met: (id) => !!run.past?.[run.chapter - 1]?.help.includes(id), then: { tier: run.past?.[1]?.big?.tier || '', hill: run.past?.[1]?.tale.hill?.end || '', tomb: run.past?.[1]?.tale.tomb?.end || '' } });
+export const ask = (run) => ({ h: run.hero, name: firstName(run.hero), people: run.hero.people, cls: run.hero.cls, keep: BACKGROUNDS[run.hero.past].keep, P: PRONOUNS[run.hero.pro], place: BACKGROUNDS[run.hero.past].place, pal: run.pal || 'your friend', named: !!run.pal, left: left(run), knows: (id) => run.help.includes(id) || Object.values(run.past || {}).some((p) => p.help.includes(id)), then3: { tier: run.past?.[3]?.big?.tier || '', stand: run.past?.[3]?.stand || 'tell', window: run.past?.[3]?.tale.window?.end || '' }, title: titleOf(run.hero), stand: run.past?.[2]?.stand || 'true', truths: run.told?.length || 0, then2: { tier: run.past?.[2]?.big?.tier || '', bridge: run.past?.[2]?.tale.bridge?.end || '', hounds: run.past?.[2]?.tale.hounds?.end || '', stage: run.past?.[2]?.tale.stage?.end || '', caught: !!run.past?.[2]?.flags.caught }, has: (f) => !!run.flags[f], friend: (id) => run.friends.includes(id), helped: (id) => run.help.includes(id), met: (id) => !!run.past?.[run.chapter - 1]?.help.includes(id), then: { tier: run.past?.[1]?.big?.tier || '', hill: run.past?.[1]?.tale.hill?.end || '', tomb: run.past?.[1]?.tale.tomb?.end || '' } });
 export const words = (run, v) => { const t = typeof v === 'function' ? v(ask(run)) : v; return t === undefined || t === null ? [] : Array.isArray(t) ? t : [t]; };
 
 const add = (list, x) => { if (!list.includes(x)) list.push(x); };
@@ -45,6 +52,8 @@ export function absorb(run, b) {
   if (b.id === 'hounds') { if (b.end === 'mercy') helps(run, 'hounds'); if (b.end !== 'lost' || (t.approach === 'beds' && t.approachOk)) helps(run, 'ward'); }
   if (b.id === 'wood' && b.end === 'mercy') helps(run, 'order'); if (b.id === 'butler' && b.end === 'mercy') helps(run, 'latch');
   if (b.id === 'window') { if (b.end === 'lost') { run.less = 1; run.embers = Math.min(run.embers, s.embers - 1); } else helps(run, 'gloam'); }
+  if (b.id === 'crab' && b.end !== 'lost') { helps(run, 'whelk'); if (b.end === 'mercy') helps(run, 'crab'); }
+  if (b.id === 'maud') { if (b.end === 'lost') { run.less = 1; run.embers = Math.min(run.embers, s.embers - 1); } else if (b.end === 'mercy') helps(run, 'maud'); }
   if (b.id === 'hill') { if (b.end !== 'lost') helps(run, 'hill'); if (t.props.includes('bell')) helps(run, 'bell'); }
 }
 
@@ -59,7 +68,7 @@ export function pick(run, id, cid) {
   vow(run, c.tags, ev); if (c.cost) { run.embers = glow(run) - c.cost; ev.push({ t: 'ember', n: run.embers }); } if (!c.skill) return settled(run, id, c, true, ev);
   const r = test(run, ev, { label: c.k.name, parts: c.k.parts, target: c.target, adv: c.k.adv }); r.what = 'check'; return offer(run, r, { k: 'scene', id, cid }, ev);
 }
-function offer(run, r, ctx, ev) { ev.push({ t: 'roll', roll: r }); if (run.insp && (ctx.k === 'big' ? tier(run, r.total) !== book(run).BIG.tiers[0] : !r.ok)) { run.wait = { roll: r, ctx }; return ev; } return finish(run, r, ctx, ev); }
+function offer(run, r, ctx, ev) { ev.push({ t: 'roll', roll: r }); if (run.insp && (ctx.k === 'big' ? tier(run, r.total).id !== book(run).BIG.tiers[0].id : !r.ok)) { run.wait = { roll: r, ctx }; return ev; } return finish(run, r, ctx, ev); }
 export function choose(run, how) {
   if (!run.wait) return []; const { roll: r, ctx } = run.wait, ev = []; run.wait = null;
   if (how === 'insp' && run.insp) { run.insp = false; ev.push({ t: 'insp', on: false }); again(run, r, ev); return offer(run, r, ctx, ev); }
@@ -68,9 +77,9 @@ export function choose(run, how) {
 function finish(run, r, ctx, ev) { if (ctx.k === 'big') { run.big = { total: r.total, nat: r.nat, tier: tier(run, r.total).id, dice: r.extra.length }; ev.push({ t: 'big', tier: run.big.tier }); return ev; } return settled(run, ctx.id, choices(run, ctx.id).find((c) => c.id === ctx.cid), r.ok, ev); }
 function settled(run, id, c, ok, ev) {
   const o = ok ? c.yes : c.no; run.done.push(id); run.last = { id, cid: c.id, ok }; run.said = { ...run.said, [id]: { cid: c.id, ok } }; if (o.help) helps(run, o.help); if (o.flag) run.flags[o.flag] = true; if (o.join) add(run.friends, o.join); const spot = book(run).SPOTS[id]; let whistle = false;
-  if (spot && run.chapter === 1) { if (!o.relight) run.lamps--; else run.flags.relit = true; } else if (run.chapter === 3) { if (spot) run.minutes--; if (c.truth) run.told.push(id); } else if (spot && !ok) { run.whistles++; whistle = true; if (run.whistles >= WHISTLES) run.flags.caught = true; }
+  if (spot && run.chapter === 1) { if (!o.relight) run.lamps--; else run.flags.relit = true; } else if (run.chapter === 3) { if (spot) run.minutes--; if (c.truth) run.told.push(id); } else if (run.chapter === 2 && spot && !ok) { run.whistles++; whistle = true; if (run.whistles >= WHISTLES) run.flags.caught = true; }
   if (o.hurt) { const dice = throwDice(run, o.hurt), hp = run.hp ?? sheetOf(run.hero).hp; run.hp = Math.max(1, hp - sum(dice)); ev.push({ t: 'dice', dice, plus: 0, label: 'Hit Points gone', foe: true }); }
-  if (id === 'dorrie') { add(run.friends, 'dorrie'); if (run.flags.warm) helps(run, 'dorrie'); } if (id === 'talkDorrie' || id === 'talkDorrie3') helps(run, 'dorrie'); if (id === 'talkInky') helps(run, 'inky');
+  if (id === 'dorrie') { add(run.friends, 'dorrie'); if (run.flags.warm) helps(run, 'dorrie'); } if (/^talkDorrie/.test(id)) helps(run, 'dorrie'); if (id === 'why') helps(run, 'keeper'); if (id === 'talkInky') helps(run, 'inky');
   ev.push({ t: 'told', ok, text: words(run, o.text)[0] || '', say: words(run, o.say)[0] || '', sayFirst: Object.keys(o).indexOf('say') < Object.keys(o).indexOf('text'), help: o.help || '', join: o.join || '', relight: !!o.relight, whistle, truth: !!c.truth }); return ev;
 }
 export function lift(run, id) {                                          // a flap in the market
@@ -78,8 +87,10 @@ export function lift(run, id) {                                          // a fl
 }
 
 // ---------------------------------------------------------------- the camp
-export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
-export function learn(run, id) { if (run.hero.learned.length >= run.chapter || !lessons(run).includes(id)) return false; run.hero.learned = [...run.hero.learned, id]; return true; }
+export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 3 ? c.fourth : []), ...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
+export function learn(run, id) { if (run.hero.learned.length >= run.chapter || !lessons(run).includes(id)) return false; if (run.chapter > 3) makeRoom(run.hero, id); run.hero.learned = [...run.hero.learned, id]; return true; }
+// Something you've only just remembered ought to be to hand, so an older one goes back in the bag. You can always swap them.
+function makeRoom(h, id) { if (roomy(id)) return; const list = readied(h).filter((m) => !roomy(m)); if (list.length < READY) { if (h.ready?.length) h.ready = [...list, id]; return; } const out = [...CLASSES[h.cls].spareMoves, ...h.learned].find((m) => list.includes(m)) || list.at(-1); h.ready = [...list.filter((m) => m !== out), id]; }
 export function takePath(run, id) { if (run.hero.path || PATHS[id]?.cls !== run.hero.cls) return false; run.hero.path = id; return true; }
 // Which moves are ready, when you know more than there's room for.
 export const crowded = (h) => known(h).filter((id) => !roomy(id)).length > READY;
@@ -88,6 +99,12 @@ export const cloaked = (run, id) => { run.hero.look = { ...run.hero.look, cloak:
 export function stand(run, id) { const c = book(run).STANDS?.choices.find((x) => x.id === id), ev = []; if (!c || run.stand) return ev; run.stand = id; vow(run, c.tags, ev); ev.push({ t: 'stand', id }); return ev; }
 // The door with a wheel in it. The right words open it. Three wrong ones do as well, but somebody hears.
 export function spin(run, id) { const f = run.flags; if (f.wheel) return f.wheel; if (id === book(run).WHEEL.right) { run.insp = true; return f.wheel = 'open'; } f.tries = [...(f.tries || []), id]; return f.tries.length > 2 ? (f.wheel = 'late') : 'no'; }
+// The lighthouse door. Two long and one short opens it, and after three wrong knocks somebody comes down to see who it is.
+export function rap(run, how) { const f = run.flags, K = book(run).KNOCK; if (f.knock) return f.knock; if (how === K.right) { run.insp = true; f.knocked = true; return f.knock = 'open'; } f.raps = (f.raps || 0) + 1; return f.raps > 2 ? (f.knock = 'late') : 'no'; }
+// Out on the sea bed there are three places with two boats each, and only time for one of them.
+export const fork = (run) => { const F = book(run).FORKS, i = F.findIndex((f) => !f.ids.some((id) => run.done.includes(id))); return i < 0 ? F.length : i; };
+export const callThem = (run, name) => { run.pal = name.replace(/\s+/g, ' ').trim().slice(0, 16); };          // your friend's name, which only you ever knew
+export function keepIt(run, id) { if (run.hero.kept || !book(run).KEPT[id]) return false; run.hero.kept = id; if (id === 'flask' && run.embers !== null) run.embers++; return true; }          // one of the things they'd saved for you
 // Evening clothes, and what the butler shouts.
 export function wear(run, id) { run.hero.wear = id; run.hero.plain = false; }
 export const titles = (run) => { const x = ask(run); return book(run).TITLES.filter((t) => t.if(x)).map((t) => ({ id: t.id, name: titleOf({ ...run.hero, title: t.id }) })); };
@@ -96,9 +113,11 @@ export const callIt = (run, name) => { run.hero.weapon = name.trim().slice(0, 22
 
 // ---------------------------------------------------------------- the Big Roll: everyone you helped puts a d4 in your hand
 export function helpers(run) { const x = ask(run), ids = [...run.help], HELP = book(run).HELP; if (run.vows) ids.push('vow'); return Object.keys(HELP).filter((id) => ids.includes(id)).map((id) => { const w = (v) => (typeof v === 'function' ? v(x) : v); return { id, name: w(HELP[id].name), icon: HELP[id].icon, line: w(HELP[id].line) }; }); }
-export const tier = (run, n) => book(run).BIG.tiers.find((t) => n >= t.from);
+// The later you get to a realm, the more people there are behind you, so the more it asks.
+export const tiers = (run) => { const B = book(run).BIG, more = (B.rise || 0) * Math.max(0, run.chapter - 4); return more ? B.tiers.map((t) => ({ ...t, from: t.from + more })) : B.tiers; };
+export const tier = (run, n) => tiers(run).find((t) => n >= t.from);
 export function bigRoll(run) {
   if (run.big || run.wait) return []; const BIG = book(run).BIG, ev = [], s = sheetOf(run.hero), a = CLASSES[run.hero.cls].attack;
-  const r = test(run, ev, { label: BIG.name, parts: [[ABILITIES[a], s.mod[a]], ['Training', s.prof]], target: BIG.tiers[0].from, extra: helpers(run).map((h) => ({ s: 4, n: die(run, 4), name: h.name })) }); r.what = 'big'; settle(r); return offer(run, r, { k: 'big' }, ev);
+  const r = test(run, ev, { label: BIG.name, parts: [[ABILITIES[a], s.mod[a]], ['Training', s.prof]], target: tiers(run)[0].from, extra: helpers(run).map((h) => ({ s: 4, n: die(run, 4), name: h.name })) }); r.what = 'big'; settle(r); return offer(run, r, { k: 'big' }, ev);
 }
-export function levelUp(run) { const a = sheetOf(run.hero); if (run.hero.level < run.chapter + 1) run.hero.level = run.chapter + 1; const b = sheetOf(run.hero), k = (run.hero.order || CLASSES[run.hero.cls].order)[0]; run.hp = b.hp; run.embers = b.embers; return { from: a, to: b, ability: ABILITIES[k], was: a.mod[k], now: b.mod[k] }; }
+export function levelUp(run) { const a = sheetOf(run.hero), order = run.hero.order || CLASSES[run.hero.cls].order; if (run.hero.level < run.chapter + 1) run.hero.level = run.chapter + 1; const b = sheetOf(run.hero), k = order.find((x) => b.mod[x] > a.mod[x]); run.hp = b.hp; run.embers = b.embers; return { from: a, to: b, ability: k ? ABILITIES[k] : 'Training', was: k ? a.mod[k] : a.prof, now: k ? b.mod[k] : b.prof }; }          // every other level it's your training that gets better

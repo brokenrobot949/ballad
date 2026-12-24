@@ -164,7 +164,7 @@ Each step ends with something to play and a reason to stop or go on.
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
-4. **Act II,** the standing map and all four realms.
+4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first realm, the Last Shore, built and put online December 23, 2026.** Three realms to go: A Thousand Steps, the Dragon's Stair and Aldermark.
 5. **Act III,** the endings, the last four classes and the shelf.
 
 ## What step 1 has in it
@@ -308,7 +308,52 @@ Built December 23, 2026: the second half of step 3, and the end of Act I. Who an
 On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Balladeer bard hardest (84). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
 The Life cleric used to be the weakest specialty. Sacred Flame now does more damage for them, which took them from 86 to 97 at the Pageant.
 
-**Left for later:** the four last classes, a shelf for finished ballads, and what each of the four fires means for Act II.
+**Left for later:** the four last classes, and a shelf for finished ballads.
+
+## What Act II has in it so far
+
+Built December 23, 2026. Who and why are in the spoilers file.
+
+**How the four realms work**
+
+- **The map comes first.** Each chapter from Four to Seven opens on it. Tap a corner to read about it, then go. Corners that aren't written yet say so, and it lights the ones you've been to.
+- **Any order.** The number on the chapter is just when you got there. Whoever is waiting grows with you: more Hit Points, a little more to hit, a little more damage. So the same realm is a fair fight as your fourth chapter or your seventh.
+- **The Big Roll asks for more** the later you come, because there are more people behind you.
+- **Promises from Act I are remembered:** what you said about bringing the sun back, and which fires answered yours.
+
+**The first realm: the Last Shore**
+
+| Page | What you do |
+| --- | --- |
+| The End of the Land | A harbor with no sea in it, and a ferryman wearing his boat |
+| Mrs. Whelk's House | A fight with a cottage |
+| The Bottom of the Sea | The tide's coming back. **Three forks, and time for one person at each** |
+| The Lighthouse | A door with no handle. **Knock the right knock,** which the light is showing you |
+| The Keeper | A fight with somebody who knows all your moves |
+| Two Chairs | Tea, a name only you can fill in, **one of three things from the old days to keep for good,** a long rest and a fourth old move |
+| Maud | The boss, at the top, with somebody beside you |
+| Everything That Floats | Decide what to do with a light, then **the Big Roll** |
+| The song | New verses, then level 5 |
+
+**New rules**
+
+- **A fourth old move** for every class, two to choose from.
+- **Something to keep:** a flask (one more Ember), gloves (2 more damage on attacks that cost nothing) or a scarf (once a fight, stay up on 1 Hit Point). They come out even: within a win or three in a hundred of each other.
+- **Shutting the door.** One foe can go indoors and take half damage until it's knocked down.
+- **A boss with a second half,** where the page itself changes.
+- **Big Roll:** 46 is everybody and 35 is most of them, as Chapter Four. Most heroes bring ten to thirteen friend dice.
+
+**Wins in a hundred** (`node tools/sim.mjs 1000 diff4`), as Chapter Four:
+
+| | The house | The Keeper | Maud |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 99+ | 93 | 98 |
+| Legend | 97 | 81 | 90 |
+
+On Hero the fights last about six rounds. The Keeper is the hardest: rogues and barbarians win nearly always, and the Circle of the Land druid (85) and Evoker wizard (87) find it hardest. As the fifth, sixth or seventh chapter it stays between 91 and 100. The Big Roll is everybody about two times in three, and falls flat about one time in sixteen.
+
+**Left for later:** each new realm needs two more old moves for every class, since the fourth uses up the ones there are.
 
 ## Practical notes
 

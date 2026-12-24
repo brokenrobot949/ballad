@@ -82,6 +82,16 @@ export const CAST = {
   clock: [['base/gnome_male', '#d9cfe8'], 'legs/pants_black', 'boots/middle_brown', ['body/coat_black', '#5a4a3a'], ['beard/long_white', '#e4e0ee']],
   guest1: [['base/elf_male', '#c4b9dc'], 'legs/pants_black', 'boots/middle_gray', 'body/vanhel_1', ['hair/long_white', '#4a4270']], guest2: [['base/human_female', '#d9cfe8'], ['body/dress_white', '#5a7ab0'], ['hair/fem_white', '#e4e0ee']],
   guest3: [['base/dwarf_male', '#cbbede'], 'legs/pants_black', ['body/coat_black', '#6a4a78'], ['beard/long_white', '#8a80a8']], guest4: ['cloak/magenta', ['base/orc_female', '#a9b4c0'], ['body/dress_white', '#8a5a88'], ['hair/pigtail_red', '#2a2440'], 'own/tusks'],
+  // The Last Shore
+  ferry: [['base/human_male', '#c98a5e'], 'legs/pants_black', 'boots/middle_brown_3', ['body/shirt_white_3', '#c9c2b0'], ['beard/short_white', '#d9d4c8'], 'own/hull', 'head/cap_black_1'],
+  crab: ['monster/animals/fire_crab', 'own/cottage'], crabBare: [['monster/animals/fire_crab', '#e9a08a']], crabBoat: ['monster/animals/fire_crab', 'own/boat-hat'],
+  whelk: [['base/halfling_female', '#f2b58f'], ['body/dress_white', '#c98ab0'], ['hair/knot_red', '#d9d4dc']],
+  skipper: [['base/dwarf_female', '#a06a45'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/coat_black', '#d9a52a'], ['hair/pigtails_brown', '#c96a2a'], 'own/souwester'],
+  nessa: ['monster/mermaid_water'], post: ['monster/undead/missing_ghost', 'own/post'],
+  wrecker: ['cloak/black', ['base/human_male', '#d99a6c'], 'legs/pants_black', 'boots/middle_brown_3', ['body/jacket_2', '#5a6a5a'], ['beard/pj', '#2c2622'], 'head/bandana_ybrown', 'hand_right/misc/lantern'],
+  keeper: ['cloak/yellow', ['base/human_male', '#d9a888'], 'legs/pants_black', 'boots/middle_brown_3', ['body/coat_black', '#d9a52a'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2'], 'own/muffler', 'own/souwester', 'own/mop'],
+  old: ['cloak/gray', ['base/human_male', '#d9a888'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/shirt_check', '#6a8aa0'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2']],
+  maud: [['monster/aquatic/kraken_head_old', '#9a74a4'], 'own/maud-eyes'],
   guest5: [['base/halfling_male', '#d5c8e6'], 'legs/pants_black', 'boots/middle_brown', 'body/robe_blue_white', ['hair/short_white', '#5a4a78']], guest6: [['base/demonspawn_red_female', '#a9a0d0'], 'body/robe_black_gold', ['hair/arwen', '#e4e0ee'], 'own/horns'],
 };
 // How some of them are drawn: pale (their color's gone) or ink (cut out of black paper).

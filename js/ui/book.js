@@ -11,6 +11,8 @@ import { fight, pull, untag } from './fight.js';
 import { torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
 import { door, road, market, cell, ward, wings, bow, end2 } from './tale2.js';
 import { coach, court, dinner, study, under, tower, map, end3 } from './tale3.js';
+import { choose } from './act2.js';
+import { quay, flats, knock, hearth, lamp, endShore } from './shore.js';
 import { NUMBER } from '../../data/chapters.js';
 
 // The chapter, in order. Each page says where to go when it's done.
@@ -19,7 +21,7 @@ const STOPS = {
   tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
   square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
   lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
-  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3 }[data.run.chapter] || end)(),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3 }[data.run.chapter] || { shore: endShore }[data.run.realm] || end)(),
   // Chapter Two
   door: () => door(() => go('road')), road: () => road(() => go('bridge')), bridge: () => fight('bridge', (b) => { finish(b); breather(rest(data.run)); go('market'); }),
   market: () => market(() => go('cell')), cell: () => cell(() => go('ward')), ward: () => ward(() => go('hounds')), hounds: () => fight('hounds', (b) => { finish(b); rest(data.run, true); go('wings'); }),
@@ -28,17 +30,23 @@ const STOPS = {
   coach: () => coach(() => go('wood')), wood: () => fight('wood', (b) => { finish(b); breather(rest(data.run)); go('court'); }), court: () => court(() => go('dinner')), dinner: () => dinner(() => go('study')),
   study: () => study(() => go('butler')), butler: () => fight('butler', (b) => { finish(b); rest(data.run, true); go('under'); }), under: () => under(() => go('window')),
   window: () => fight('window', (b) => { finish(b); go('tower'); }), tower: () => tower(() => go('map')), map: () => map(() => go('end')),
+  // Act II: the map, and then whichever realm you've chosen
+  choose: () => choose(() => go(data.run.at)),
+  quay: () => quay(() => go('crab')), crab: () => fight('crab', (b) => { finish(b); breather(rest(data.run)); go('flats'); }), flats: () => flats(() => go('knock')), knock: () => knock(() => go('keeper')),
+  keeper: () => fight('keeper', (b) => { finish(b); rest(data.run, true); go('hearth'); }), hearth: () => hearth(() => go('maud')), maud: () => fight('maud', (b) => { finish(b); go('lamp'); }), lamp: () => lamp(() => go('end')),
 };
+const HOME = () => (data.run.chapter > 3 ? 'choose' : 'mountain');          // where to start if the page you were on has gone
 export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp',
   door: 'in front of two doors', road: 'on the South Road', bridge: 'on Highmarch Bridge', market: 'at the night market', cell: 'somewhere quiet', ward: 'at the House of the Dawn', hounds: 'at the far end of the ward', wings: 'backstage', stage: 'in the middle of the play', bow: 'at the end of the play',
-  coach: 'at the stage door', wood: 'in the Long Wood', court: 'at the Evening Court', dinner: 'at the long table', study: 'at the end of a corridor', butler: 'with the butler', under: 'under the table', window: 'at pudding', tower: 'on the roof', map: 'in front of a map' };
-export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES.mountain);
+  coach: 'at the stage door', wood: 'in the Long Wood', court: 'at the Evening Court', dinner: 'at the long table', study: 'at the end of a corridor', butler: 'with the butler', under: 'under the table', window: 'at pudding', tower: 'on the roof', map: 'in front of a map',
+  choose: 'choosing a corner of the map', quay: 'at the end of the land', crab: 'at Mrs. Whelk’s', flats: 'on the bottom of the sea', knock: 'at the lighthouse door', keeper: 'with the Keeper', hearth: 'by the stove', maud: 'at the top of the lighthouse', lamp: 'on the harbor steps' };
+export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES[HOME()]);
 function finish(b) { absorb(data.run, b); data.battle = null; }
 export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }
 // Open the book where it was left, or at the beginning for a hero who hasn't been in it yet.
 export function openBook({ fresh = false } = {}) {
   if (fresh || !data.run) { data.run = newRun(data.hero, seed()); data.battle = null; }
-  document.body.classList.remove('titled'); return go(STOPS[data.run.at] ? data.run.at : 'mountain');
+  document.body.classList.remove('titled'); return go(STOPS[data.run.at] ? data.run.at : HOME());
 }
 export async function leave() { now.turn++; now.busy = false; closeSheet(); untag(); $('#hud').hidden = true; stage.light(0); aim('shut', 1300); await stage.close({ sound: snd }); }
 export async function turnTo(id, near) { aim(near, 900); if (stage.shut > 0.5) await stage.open(id, { sound: snd }); else await stage.page(id, { sound: snd }); }
