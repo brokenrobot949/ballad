@@ -71,6 +71,18 @@ export const CAST = {
   tam: [['base/human_male', '#ffd9bd'], 'body/robe_white', ['hair/pj', '#d9622a'], 'own/mitten'], bed1: [['base/human_female', '#8c5631'], ['body/dress_white', '#c9d2dc'], ['hair/long_white', '#2c2622']], bed2: [['base/dwarf_male', '#f2b58f'], ['body/dress_white', '#c9d2dc'], ['beard/long_white', '#c96a2a']], bed3: [['base/orc_male', '#8fae5a'], ['body/dress_white', '#c9d2dc'], 'own/tusks'],
   dorrie: ['cloak/red', ['base/human_female', '#b87748'], 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', ['hair/fem_white', '#b9bbc0'], 'hand_left/shield_kite_3'], aldous: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/chin', 'head/crown_gold_1', 'hand_left/shield_kite_3', 'hand_right/great_sword'],
   cutter: ['cloak/black', ['base/human_male', '#3a3448'], 'legs/pants_black', 'boots/middle_gray', ['body/coat_black', '#3d3654'], 'head/hat_black', 'own/eyes', 'own/scissors'],
+  // Chapter Three. People from the Evening Court have never been out in the sun, and look it.
+  coachman: ['cloak/black', ['base/human_male', '#cdbfe0'], 'legs/pants_black', 'boots/middle_gray', ['body/coat_black', '#5a4a78'], 'own/muffler', 'own/spectacles', 'head/hat_black'],
+  steed: [['monster/animals/ghost_moth_new', '#e4e2f6']], snail: ['monster/animals/giant_snail'], bear: [['monster/animals/grizzly_bear', '#a8764a']],
+  knight: ['monster/holy/paladin'], latch: ['monster/unique/iron_giant', 'own/bow-tie'],
+  gloam: ['cloak/black', ['base/elf_female', '#d9cfe8'], 'body/arwen', ['hair/fem_white', '#8a84b4'], 'own/spectacles', 'own/crown-moon'],
+  gardener: [['base/dwarf_female', '#c4b9dc'], ['body/dress_white', '#6a8a78'], ['hair/knot_red', '#e4e0ee'], 'head/straw'],
+  inky: [['base/halfling_female', '#d5c8e6'], ['body/dress_white', '#4a4668'], ['hair/pigtails_brown', '#2a2440'], 'own/saucepan'],
+  cook: [['base/human_male', '#cbbede'], 'legs/pants_black', 'body/shirt_white_3', ['beard/pj', '#3a3050'], 'head/taiso_white', 'own/ladle'],
+  clock: [['base/gnome_male', '#d9cfe8'], 'legs/pants_black', 'boots/middle_brown', ['body/coat_black', '#5a4a3a'], ['beard/long_white', '#e4e0ee']],
+  guest1: [['base/elf_male', '#c4b9dc'], 'legs/pants_black', 'boots/middle_gray', 'body/vanhel_1', ['hair/long_white', '#4a4270']], guest2: [['base/human_female', '#d9cfe8'], ['body/dress_white', '#5a7ab0'], ['hair/fem_white', '#e4e0ee']],
+  guest3: [['base/dwarf_male', '#cbbede'], 'legs/pants_black', ['body/coat_black', '#6a4a78'], ['beard/long_white', '#8a80a8']], guest4: ['cloak/magenta', ['base/orc_female', '#a9b4c0'], ['body/dress_white', '#8a5a88'], ['hair/pigtail_red', '#2a2440'], 'own/tusks'],
+  guest5: [['base/halfling_male', '#d5c8e6'], 'legs/pants_black', 'boots/middle_brown', 'body/robe_blue_white', ['hair/short_white', '#5a4a78']], guest6: [['base/demonspawn_red_female', '#a9a0d0'], 'body/robe_black_gold', ['hair/arwen', '#e4e0ee'], 'own/horns'],
 };
 // How some of them are drawn: pale (their color's gone) or ink (cut out of black paper).
 export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink' };

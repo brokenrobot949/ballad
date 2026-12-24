@@ -3,6 +3,7 @@ import { $, ic, toast, snd } from './dom.js';
 import { stage } from '../stage/stage.js';
 import { wait, clock } from '../stage/anim.js';
 import { audio } from '../audio.js';
+import { MOVES } from '../../data/moves.js';
 
 export const now = { busy: false, turn: 0, rolled: '', lines: [] };          // turn goes up whenever the page changes, so anything still waiting knows to stop
 export const num = (n) => (n < 0 ? `− ${-n}` : `+ ${n}`);
@@ -38,4 +39,5 @@ export async function play(ev, acts) {
   clock.speed = 1; now.busy = false; $('#sheet .page')?.classList.remove('busy'); $('#over').classList.remove('busy'); return true;
 }
 // The question that comes up when a roll could still be better.
-export const second = (r, w = ['insp']) => `${read()}<div class="stack">${w.includes('shield') ? `<button class="btn blue" data-act="pick" data-k="shield">${ic('bolt-shield')} Cast Shield: +5 to defend <span class="cost">${ic('small-fire')}</span></button>` : ''}${w.includes('uncanny') ? `<button class="btn blue" data-act="pick" data-k="uncanny">${ic('running-ninja')} Uncanny Dodge: half the damage <span class="cost">${ic('small-fire')}</span></button>` : ''}${w.includes('insp') ? `<button class="btn gold" data-act="pick" data-k="insp">${ic('round-star')} Use Inspiration: roll it again</button>` : ''}<button class="btn quiet" data-act="pick" data-k="keep">Leave it at ${r.what === 'death' ? r.nat : r.total}</button></div>`;
+const EXTRA = { muse: (m) => `${m.name}: add 1d8`, shield: () => 'Cast Shield: +5 to defend', uncanny: () => 'Uncanny Dodge: half the damage', deflect: (m) => `${m.name}: 2d8 less, and more`, cutting: (m) => `${m.name}: 2d8 less, and more`, parry: (m) => `${m.name}: 2d8 less, and more` };
+export const second = (r, w = ['insp'], free = false) => `${read()}<div class="stack">${w.filter((k) => EXTRA[k]).map((k) => `<button class="btn blue" data-act="pick" data-k="${k}">${ic(MOVES[k].icon)} ${EXTRA[k](MOVES[k])} <span class="cost">${k === 'muse' && free ? 'free' : ic('small-fire')}</span></button>`).join('')}${w.includes('insp') ? `<button class="btn gold" data-act="pick" data-k="insp">${ic('round-star')} Use Inspiration: roll it again</button>` : ''}<button class="btn quiet" data-act="pick" data-k="keep">Leave it at ${r.what === 'death' ? r.nat : r.total}</button></div>`;

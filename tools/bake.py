@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js and data/paths.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js and data/chapter3.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -51,8 +51,16 @@ OWN['own/daisies'] = draw([' w         w ', 'wywv     vwyw', ' w  w v w  w ', ' 
 OWN['own/dog-crown'] = draw(['k k k k', 'ykyky k', 'kyyyyyk', ' kkkkk '], 3, 4, INK)
 OWN['own/mitten'] = draw([' kkk', 'krrk', 'krrk', ' kk '], 9, 15, INK)
 OWN['own/chin'] = draw(['k    k', 'kffffk', 'kffffk', ' kkkk '], 13, 8, INK)
+OWN['own/lute'] = draw(['       kkk', '      kyok', '      kok ', '     kbk  ', '    kbk   ', '  kkkbk   ', ' koookk   ', 'kooyooook ', 'kookkoook ', 'kookkoook ', 'kooooook  ', ' koyyook  ', '  kkkkk   '], 20, 7, INK)
+OWN['own/bow-tie'] = draw(['kk   kk', 'kwk kwk', 'kwwkwwk', 'kwk kwk', 'kk   kk'], 11, 10, INK)
+OWN['own/saucepan'] = draw(['  kkkk  ', ' kssssk ', 'kswssggk', 'kssbbsgk', 'kssbbsgk', 'ksssssgk', ' kggggk ', '  kkkk  '], 18, 13, INK)
+OWN['own/spectacles'] = draw(['kkkkkk', 'kvkkvk', ' k  k '], 13, 5, {'k': (0, 0, 0), 'v': (70, 60, 110)})
+OWN['own/muffler'] = draw(['krrrrk', 'krdrrk', ' kkrk ', '  krk ', '  kdk ', '   k  '], 13, 8, {'k': (0, 0, 0), 'r': (150, 90, 170), 'd': (104, 56, 124)})
+OWN['own/ladle'] = draw(['   kk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', '  ksk', 'kkksk', 'kgssk', 'kggk ', ' kk  '][::-1], 1, 5, INK)
+OWN['own/moon'] = draw([' yy ', 'y   ', 'y   ', ' yy '], 14, 0, {'y': (238, 226, 160)})
+OWN['own/crown-moon'] = draw(['k      k', 'yk    ky', 'wyk  kyw', 'kwyyyywk', ' kkkkkk '], 12, 0, {'k': (0, 0, 0), 'y': (214, 206, 232), 'w': (255, 250, 214), 's': (238, 226, 160)})
 names = []
-for f in ('peoples', 'classes', 'paths'):
+for f in ('peoples', 'classes', 'paths', 'chapter3'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

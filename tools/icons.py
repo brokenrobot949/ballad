@@ -17,7 +17,8 @@ def grow(d, k, c=(128, 128)):          # bigger, and moved to the middle: absolu
     out = []
     for cmd, args in re.findall(r'([A-Za-z])([^A-Za-z]*)', d):
         v = [float(x) for x in re.findall(r'-?\d*\.?\d+', args)]; big = cmd.isupper()
-        if cmd in 'aA': sys.exit('grow() does not do arcs')
+        if cmd in 'aA':          # an arc: two radii, three things that don't change, and where it ends
+            out.append(cmd + ' '.join(f"{x * k + ((256 - c[i % 7 - 5] * k) if big and i % 7 > 4 else 0):.1f}" if i % 7 in (0, 1, 5, 6) else f'{x:g}' for i, x in enumerate(v))); continue
         one = {'H': 0, 'V': 1}.get(cmd.upper())
         out.append(cmd + ' '.join(f"{x * k + ((256 - c[one if one is not None else i % 2] * k) if big else 0):.1f}" for i, x in enumerate(v)))
     return ''.join(out)

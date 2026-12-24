@@ -2,6 +2,7 @@
 //   T = await import('/tools/robot.js')
 //   T.at('square', { cls: 'wizard' })          open the book at any page, with any hero
 //   T.at('market', { cls: 'rogue' }, (run) => { run.friends.push('pockets'); })          a page from Chapter Two starts with a hero who has finished Chapter One
+//   T.at('court', { cls: 'bard' }, null)       and one from Chapter Three with a hero who has finished Chapter Two
 //   T.fast(6); T.play('end')                   click through by itself until that page, choosing at random
 //   T.report()                                 which pages it saw, anything that went wrong, and any button too small to tap
 // Page names are the ones in js/ui/book.js. It writes over the save on this computer, so don't use it where you're playing for real.
@@ -10,6 +11,7 @@ import { blank } from '../js/engine/hero.js';
 import { newRun, turnChapter } from '../js/engine/story.js';
 import { pathsFor } from '../data/paths.js';
 import { CLASSES } from '../data/classes.js';
+import { VERSES as SUNG } from '../data/chapter2.js';
 import { openBook } from '../js/ui/book.js';
 import { stage } from '../js/stage/stage.js';
 import { clock } from '../js/stage/anim.js';
@@ -17,11 +19,12 @@ import { now } from '../js/ui/rolls.js';
 export { data, stage, now, clock };
 export const seen = [], wrong = [], small = new Set(), wide = new Set();
 addEventListener('error', (e) => wrong.push(`${e.message} ${(e.error?.stack || '').slice(0, 300)}`)); addEventListener('unhandledrejection', (e) => wrong.push(String(e.reason?.stack || e.reason).slice(0, 400)));
+const BED = Object.fromEntries(Object.entries(SUNG.ward).filter(([k]) => k !== 'end'));
 const ready = async () => { while (!stage.cam || document.querySelector('#loading')) await new Promise((r) => setTimeout(r, 100)); };
-const TWO = ['door', 'road', 'bridge', 'market', 'cell', 'ward', 'hounds', 'wings', 'stage', 'bow'];
+const TWO = ['door', 'road', 'bridge', 'market', 'cell', 'ward', 'hounds', 'wings', 'stage', 'bow'], THREE = ['coach', 'wood', 'court', 'dinner', 'study', 'butler', 'under', 'window', 'tower', 'map'];
 export async function at(page, o = {}, more = () => {}) {
-  const then = o.then || (() => {}); o = { ...o }; delete o.then; more ||= () => {}; await ready(); stop(); const hero = { ...blank(7), people: 'elf', cls: 'fighter', past: 'baker', vow: 'small', name: 'Wren Ashdown', pro: 'they', ...o }, one = newRun(hero, 42 + Math.floor(Math.random() * 1e6)), two = TWO.includes(page); let run = one;
-  if (two) { Object.assign(one, { at: 'end', friends: ['bram'], help: ['posy', 'bram'], big: { tier: 'day', total: 31 }, tale: { hill: { end: 'mercy' }, tomb: { end: 'beat' } } }); one.hero.level = 2; one.hero.learned = [CLASSES[hero.cls].learn[0]]; more(one); run = turnChapter(one); if (page !== 'door') run.hero.path = o.path || pathsFor(hero.cls)[0].id; } run.at = page; if (!two) more(run); else then(run);
+  const then = o.then || (() => {}); o = { ...o }; delete o.then; more ||= () => {}; await ready(); stop(); const hero = { ...blank(7), people: 'elf', cls: 'fighter', past: 'baker', vow: 'small', name: 'Wren Ashdown', pro: 'they', ...o }, one = newRun(hero, 42 + Math.floor(Math.random() * 1e6)), three = THREE.includes(page), two = three || TWO.includes(page); let run = one;
+  if (two) { Object.assign(one, { at: 'end', friends: ['bram'], help: ['posy', 'bram'], big: { tier: 'day', total: 31 }, done: ['inn'], tale: { tomb: { approach: 'claim', end: 'beat', props: [] }, lamps: { approach: 'shine', end: 'beat', props: ['lamp'] }, hill: { approach: 'ask', end: 'mercy', props: [] } } }); one.big.dice = 4; one.hero.level = 2; one.hero.learned = [CLASSES[hero.cls].learn[0]]; more(one); run = turnChapter(one); if (page !== 'door') run.hero.path = o.path || pathsFor(hero.cls)[0].id; if (three) { const c = CLASSES[hero.cls]; Object.assign(run, { at: 'end', friends: [...new Set([...run.friends, 'dorrie'])], help: [...run.help, 'ward', 'nib', 'nine'], big: { tier: 'glow', total: 40 }, stand: o.stand || ['true', 'both', 'hers'][Math.floor(Math.random() * 3)], tale: { bridge: { approach: 'pay', end: 'paid' }, hounds: { approach: 'beds', end: 'mercy' }, stage: { approach: 'ask', end: 'beat' } }, done: ['nine', 'escape', 'tam'], said: { nine: { cid: 'yes', ok: true }, nib: { cid: 'x', ok: true }, escape: { cid: 'nib', ok: true }, tam: { cid: Object.keys(BED)[0], ok: true } } }); run.hero.level = 3; run.hero.learned = [c.learn[0], c.later[0]]; run = turnChapter(run); if (page !== 'coach') { run.hero.wear = 'dusk'; run.flags.dressed = true; } if (!['coach', 'wood', 'court'].includes(page)) { run.hero.title = 'late'; run.flags.in = true; } if (['butler', 'under', 'window', 'tower', 'map'].includes(page)) run.flags.letters = true; } } run.at = page; if (!two) more(run); else then(run);
   Object.assign(data, { hero, run, battle: null, draft: null, step: 0 }); data.settings = { music: 0, sfx: 0, still: false, diff: 'hero' }; save(); document.querySelector('#title').hidden = true; openBook(); return page;
 }
 export const tap = (q) => { const e = document.querySelector('#sheet ' + q); if (!e) return 'nothing there: ' + q; e.click(); return e.innerText.slice(0, 60); };
@@ -29,11 +32,11 @@ export const fast = (n) => Object.defineProperty(clock, 'speed', { configurable:
 let timer = 0; export const stop = () => clearInterval(timer);
 function look() { for (const e of document.querySelectorAll('button:not(:disabled)')) { const r = e.getBoundingClientRect(); if (r.width && (r.height < 43.5 || r.width < 43.5)) small.add(`${e.dataset.act}: ${e.innerText.slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)}`); } const p = document.querySelector('#sheet .page'); if (p && p.scrollWidth > p.clientWidth + 1) wide.add(data.run.at + ' ' + (data.battle?.phase || '')); }
 export function play(until = 'end', { walk = 0.25, avoid = [] } = {}) {
-  stop(); let quiet = 0; const skip = ['skip', 'no', 'back', 'inn', 'name', 'team', 'again', 'home', 'new', 'song', ...(Math.random() < 0.5 ? [] : ['trunk', 'six']), ...avoid], rnd = (l) => l[Math.floor(Math.random() * l.length)];
+  stop(); let quiet = 0; const skip = ['skip', 'no', 'back', 'inn', 'name', 'team', 'again', 'home', 'new', 'song', 'keep', ...(Math.random() < 0.5 ? [] : ['trunk', 'six']), ...avoid], rnd = (l) => l[Math.floor(Math.random() * l.length)];
   timer = setInterval(() => {
     const r = data.run; if (seen.at(-1) !== r.at) seen.push(r.at); if (r.at === until && !now.busy) { stop(); seen.push('there'); return; } if (now.busy) return; const s = document.querySelector('#sheet'); if (s.hidden) { if (++quiet === 140) seen.push('stuck at ' + r.at); return; } quiet = 0; look();
     const flap = [...document.querySelectorAll('#over .lift')]; if (flap.length && s.querySelector('[data-act=spot]') && Math.random() < 0.3) { rnd(flap).click(); return; }
-    const all = [...s.querySelectorAll('[data-act]:not(:disabled)')].filter((e) => !skip.includes(e.dataset.act)), by = (a) => all.filter((e) => e.dataset.act === a);
+    const all = [...s.querySelectorAll('[data-act]:not(:disabled)')].filter((e) => !skip.includes(e.dataset.act) && !(e.dataset.act === 'in' && r.at === 'court')), by = (a) => all.filter((e) => e.dataset.act === a);
     const e = rnd(by('def')) || rnd(by('hold')) || rnd(by('pick')) || (Math.random() < 0.5 && rnd(by('mate'))) || (Math.random() < walk && rnd(by('walk'))) || rnd(by('do').filter((x) => x.dataset.id !== 'dodge')) || rnd(by('endt')) || rnd(all); if (e) e.click();
   }, 70); return 'off it goes';
 }

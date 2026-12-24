@@ -2,6 +2,7 @@
 // turns: what it does, in order, round and round. The first one is also what you get if you turn your back. heavy ones are announced a turn early.
 // each, count: a crowd that attacks as one. It gets weaker as it gets smaller, so its attacks say per (one die for every two of them, or for every one if it says every).
 // fades: takes your color. copy: does whatever you did last, with your dice. regen: Hit Points back at the start of its turn, unless it's burning or fire or light has just hit it.
+// later: what it does once it's Bloodied, in place of turns.
 // reach 'far': it can do that from across the page. Otherwise it has to come to you, and a heavy one is wasted if you've stepped away.
 export const FOES = {
   goblin: { name: 'Grave Robber', kind: 'Goblin', it: 'it', spr: 'goblin', size: 0.92, color: '#5a3a30', hp: 36, ac: 13, reflex: 16, will: 13, atk: 5, first: 2,
@@ -44,6 +45,29 @@ export const FOES = {
       { name: 'Scissors', dmg: '1d10', plus: 3, icon: 'scissors' },
       { name: 'Your own shadow', copy: true, plus: 0, reach: 'far', icon: 'shadow-follower' },
       { name: 'Cut along the line', dmg: '3d6', plus: 4, heavy: true, icon: 'scissors' },
+    ] },
+  order: { name: 'Knights', kind: 'The Knights', it: 'them', many: true, spr: 'knight', size: 1.12, color: '#a8842e', each: 20, count: 4, ac: 15, reflex: 13, will: 13, atk: 13, first: 1,
+    turns: [
+      { name: 'Very careful hands', per: 'd8', plus: 5, icon: 'grab' },
+      { name: 'A hymn, all of it', per: 'd6', plus: 5, reach: 'far', icon: 'musical-notes' },
+      { name: 'Into the box', per: 'd10', plus: 7, catches: true, heavy: true, icon: 'open-chest' },
+    ] },
+  butler: { name: 'Latch', kind: 'Latch', it: 'him', he: true, spr: 'latch', size: 1.75, color: '#4a4652', hp: 84, ac: 15, reflex: 11, will: 14, atk: 13, first: -1,
+    turns: [
+      { name: 'A white glove', dmg: '1d12', plus: 7, icon: 'mailed-fist' },
+      { name: 'The silver tray, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'meal' },
+      { name: 'Both arms, coming down', dmg: '4d8', plus: 6, prone: true, heavy: true, icon: 'stomp' },
+    ] },
+  gloam: { name: 'Lady Gloam', kind: 'Lady Gloam', it: 'her', she: true, spr: 'gloam', size: 1.32, color: '#3c4058', hp: 100, ac: 15, reflex: 14, will: 15, atk: 12, first: 3,
+    turns: [
+      { name: 'A very long spoon', dmg: '1d12', plus: 4, icon: 'spoon' },
+      { name: 'The jar, with the lid off', dmg: '1d10', plus: 3, eats: true, reach: 'far', icon: 'mason-jar' },
+      { name: 'Every lamp in the room', dmg: '3d8', plus: 5, heavy: true, icon: 'unlit-candelabra' },
+    ],
+    later: [
+      { name: 'The Dark, at the window', dmg: '1d12', plus: 4, fades: true, reach: 'far', icon: 'night-sky' },
+      { name: 'A very long spoon', dmg: '1d12', plus: 5, icon: 'spoon' },
+      { name: 'Every lamp in the room', dmg: '4d8', plus: 5, eats: true, heavy: true, icon: 'unlit-candelabra' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

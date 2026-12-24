@@ -193,7 +193,7 @@ class Stage {
   }
 
   // The same page, changed where it stands: somebody lit the lamp.
-  async repaint(id, at) { const art = paint(id); this.id = id; this.burst(at, 'spark', 60, { up: 6, out: 9, size: 0.42, life: 1700, g: 2 }); this.shake(0.3); this.setTex(this.ground.material, art.ground); this.setTex(this.sky.material, art.sky); for (const [k] of ROWS) this.setTex(this.rows[k].material, art[k]); await this.mood(id, 1500); }
+  async repaint(id, at, bits = 'spark') { const art = paint(id); this.id = id; this.burst(at, bits, 60, { up: 6, out: 9, size: 0.42, life: 1700, g: 2 }); this.shake(0.3); this.setTex(this.ground.material, art.ground); this.setTex(this.sky.material, art.sky); for (const [k] of ROWS) this.setTex(this.rows[k].material, art[k]); await this.mood(id, 1500); }
   prepare(id) { setTimeout(() => { if (this.id !== id) paint(id); }, 900); }          // draw the next page while this one's being read
 
   // ---------------------------------------------------------------- who is on the page

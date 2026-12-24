@@ -1,6 +1,8 @@
 // Everything a hero can do in a fight.
 // use: action, bonus, free, or auto (offered when it would help). cost: Embers. vs: the foe's number to beat (ac, reflex, will). dmg: dice. add: ability bonus goes on the damage.
 // near: only reaches a foe that's close. push: sends it back out of reach. {m} in a text is the ability bonus.
+// reckless: advantage now, and it has advantage on you. rage: half damage, and 2 more on every swing. shape: you're a bear, with Hit Points of its own. shift: only while you're one. leap: gets you there. deflect: that much less damage.
+// rattle: disadvantage on its next attack. tangle, glow, hearten: how many turns. drink: you heal this as well. heals: exactly this much. gain: Embers back. tally: 1d8 more for each time it's hit you. chorus: 1d6 more for each friend.
 export const MOVES = {
   longsword: { near: true, name: 'Longsword', short: '1d8 + {m}', icon: 'broadsword', use: 'action', vs: 'ac', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {m} damage.' },
   sweep: { near: true, name: 'Low sweep', short: '1d6, knocks it down', icon: 'sword-spin', use: 'action', vs: 'ac', dmg: '1d6', prone: true, look: 'cut', text: '1d6 damage and it falls Prone.' },
@@ -33,6 +35,54 @@ export const MOVES = {
   thunder: { name: 'Thunderwave', short: '2d8, shoves it back', icon: 'thunder-struck', use: 'action', cost: 1, vs: 'reflex', dmg: '2d8', half: true, push: true, look: 'thunder', text: '2d8 thunder damage, and it ends up Far. Half if you miss.' },
   misty: { name: 'Misty Step', short: 'Away, and hard to hit', icon: 'teleport', use: 'bonus', cost: 1, misty: true, look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
 
+  // ---- the barbarian
+  greataxe: { near: true, name: 'Greataxe', short: '1d12 + {m}', icon: 'battle-axe', use: 'action', vs: 'ac', dmg: '1d12', add: true, look: 'cut', text: '1d12 + {m} damage.' },
+  reckless: { near: true, name: 'Reckless Attack', short: '1d12, both ways', icon: 'crossed-axes', use: 'action', vs: 'ac', dmg: '1d12', adv: 'Reckless', reckless: true, look: 'cut', text: 'Attack with advantage: 1d12 damage. You defend with disadvantage until your next turn.' },
+  handAxe: { name: 'Hand axe', short: '1d6 + {m}, from anywhere', icon: 'wood-axe', use: 'action', vs: 'ac', dmg: '1d6', add: true, look: 'throw', text: '1d6 + {m} damage, Near or Far.' },
+  rage: { name: 'Rage', short: 'Three turns, half damage', icon: 'enrage', use: 'bonus', cost: 2, rage: 3, look: 'surge', text: 'For three turns, counting this one, hits do half damage to you, and your axes do 2 more.' },
+  brutal: { near: true, name: 'Brutal Strike', short: '2d12 + {m}, shoves it', icon: 'axe-in-stump', use: 'action', cost: 1, vs: 'ac', dmg: '2d12', add: true, push: true, look: 'cut', text: '2d12 + {m} damage, and it ends up Far.' },
+  leap: { name: 'Come down on it', short: '2d6 + {m}, from Far', icon: 'boot-stomp', use: 'action', cost: 1, vs: 'ac', dmg: '2d6', add: true, prone: true, leap: true, look: 'cut', text: 'Jump. You’re Near, it takes 2d6 + {m} damage, and it falls Prone.' },
+  presence: { name: 'Shout at it', short: 'It’s Frightened, 2 turns', icon: 'carnivore-mouth', use: 'bonus', cost: 1, vs: 'will', fear: 2, look: 'bell', text: 'It’s Frightened for its next two turns, so you defend with advantage.' },
+  stamp: { name: 'Stamp', short: '2d8, knocks it down', icon: 'quake-stomp', use: 'action', cost: 1, vs: 'reflex', dmg: '2d8', half: true, prone: true, look: 'thunder', text: '2d8 damage and it falls Prone. Half if you miss.' },
+  howl: { near: true, name: 'Again! Again!', short: '1d12 + {m}, bonus action', icon: 'axe-swing', use: 'bonus', cost: 1, vs: 'ac', dmg: '1d12', add: true, look: 'cut', text: 'Another swing, straightaway: 1d12 + {m} damage.' },
+  settleUp: { near: true, name: 'Settle up', short: '1d12 + {m}, and all you’re owed', icon: 'tally-mark-5', use: 'action', cost: 1, vs: 'ac', dmg: '1d12', add: true, tally: 5, look: 'cut', text: '1d12 + {m} damage, and 1d8 more for every time it’s hurt you in this fight, up to five.' },
+  // ---- the bard
+  mockery: { name: 'Vicious Mockery', short: '1d6, puts it off', icon: 'imp-laugh', use: 'action', vs: 'will', dmg: '1d6', add: true, rattle: true, look: 'song', text: '1d6 + {m} psychic damage, and it has disadvantage on its next attack.' },
+  rapier: { near: true, name: 'Rapier', short: '1d8 + {d}', icon: 'plain-dagger', use: 'action', vs: 'ac', by: 'dex', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {d} damage.' },
+  whispers: { name: 'Dissonant Whispers', short: '3d6, and it backs off', icon: 'snake-tongue', use: 'action', cost: 1, vs: 'will', dmg: '3d6', half: true, push: true, look: 'song', text: '3d6 psychic damage, and it ends up Far. Half if you miss.' },
+  muse: { name: 'Bardic Inspiration', short: 'Offered when it helps', icon: 'musical-score', use: 'auto', cost: 1, look: 'bless', text: 'When you’ve just missed, or you’re about to be hit: add 1d8 to the roll.' },
+  laughter: { name: 'Hideous Laughter', short: 'It loses a turn', icon: 'jester-hat', use: 'action', cost: 2, vs: 'will', stun: true, look: 'song', text: 'It loses its next turn, and you attack with advantage until then.' },
+  heroism: { name: 'Heroism', short: 'Heal {m} a turn, all fight', icon: 'heart-beats', use: 'bonus', cost: 1, hearten: 9, look: 'bless', text: 'Get back {m} Hit Points at the start of each of your turns, for the rest of the fight.' },
+  faerie: { name: 'Faerie Fire', short: 'Advantage, 3 turns', icon: 'fairy-wand', use: 'bonus', cost: 1, vs: 'reflex', glow: 3, look: 'arcane', text: 'It glows. Your attacks have advantage for three turns, counting this one.' },
+  shatter: { name: 'Shatter', short: '4d8, half if you miss', icon: 'sonic-boom', use: 'action', cost: 2, vs: 'reflex', dmg: '4d8', half: true, look: 'thunder', text: '4d8 thunder damage. Half if you miss.' },
+  cutting: { name: 'Cutting Words', short: 'Offered when it helps', icon: 'tongue', use: 'auto', cost: 1, deflect: '2d8', look: 'song', text: 'When you’re hit: you say something so rude that it takes 2d8 + {m} off the damage.' },
+  chorus: { name: 'Everybody join in', short: '2d6, +1d6 for each friend', icon: 'trumpet', use: 'bonus', cost: 1, dmg: '2d6', flat: 0, chorus: true, look: 'song', text: '2d6 damage, and 1d6 more for everybody who’s with you. It never misses.' },
+  // ---- the druid
+  shillelagh: { near: true, name: 'Shillelagh', short: '1d8 + {m}', icon: 'tree-branch', use: 'action', vs: 'ac', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {m} damage.' },
+  produceFlame: { name: 'Produce Flame', short: '1d8, Near or Far', icon: 'fire-spell-cast', use: 'action', vs: 'ac', dmg: '1d8', look: 'fire', text: '1d8 fire damage.' },
+  goodberry: { name: 'Goodberry', short: 'Heal 10. Always 10', icon: 'berries-bowl', use: 'bonus', cost: 1, heals: 10, look: 'heal', text: 'Eat a handful. Get back exactly 10 Hit Points.' },
+  wildShape: { name: 'Wild Shape', short: 'Be a bear', icon: 'bear-face', use: 'bonus', cost: 2, shape: true, look: 'surge', text: 'You’re a bear, with {b} Hit Points on top of your own, until they run out. Bears can’t cast spells.' },
+  claws: { near: true, shift: true, name: 'Claws', short: '2d6 + {m}', icon: 'claws', use: 'action', vs: 'ac', dmg: '2d6', add: true, look: 'cut', text: '2d6 + {m} damage.' },
+  sitOn: { near: true, shift: true, name: 'Sit on it', short: '1d8, knocks it down', icon: 'polar-bear', use: 'bonus', vs: 'ac', dmg: '1d8', prone: true, look: 'cut', text: '1d8 damage and it falls Prone.' },
+  unshape: { shift: true, name: 'Stop being a bear', short: 'Free', icon: 'return-arrow', use: 'free', unshape: true, look: 'surge', text: 'You’re you again.' },
+  entangle: { name: 'Entangle', short: 'Restrained, 2 turns', icon: 'curling-vines', use: 'bonus', cost: 1, vs: 'reflex', tangle: 2, look: 'vine', text: 'Your attacks on it have advantage, and its attacks have disadvantage, for its next two turns.' },
+  moonbeam: { name: 'Moonbeam', short: '2d10, half if you miss', icon: 'moon', use: 'action', cost: 1, vs: 'reflex', dmg: '2d10', half: true, look: 'holy', text: '2d10 radiant damage. Half if you miss.' },
+  gust: { name: 'Gust of Wind', short: '1d6, blows it back', icon: 'wind-slap', use: 'bonus', vs: 'reflex', dmg: '1d6', push: true, look: 'thunder', text: '1d6 damage, and it ends up Far.' },
+  callLightning: { name: 'Call Lightning', short: '5d8, half if you miss', icon: 'lightning-tree', use: 'action', cost: 2, vs: 'reflex', dmg: '5d8', half: true, look: 'thunder', text: '5d8 lightning damage. Half if you miss.' },
+  landsAid: { name: 'Land’s Aid', short: '3d6, and heal 1d8 + 2', icon: 'plant-roots', use: 'action', cost: 1, vs: 'reflex', dmg: '3d6', half: true, drink: '1d8', look: 'vine', text: '3d6 damage, half if you miss, and you get back 1d8 + 2 Hit Points either way.' },
+  birds: { name: 'Be several birds', short: 'Away, and hard to hit', icon: 'swallow', use: 'bonus', cost: 1, misty: 'birds', look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
+  // ---- the monk
+  quarterstaff: { near: true, name: 'Quarterstaff', short: '1d8 + {m}', icon: 'bo', use: 'action', vs: 'ac', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {m} damage.' },
+  martial: { near: true, name: 'Martial Arts', short: '1d6 more, every turn', icon: 'high-punch', use: 'bonus', vs: 'ac', dmg: '1d6', look: 'cut', text: '1d6 damage, on top of your action. It’s free.' },
+  flurry: { near: true, name: 'Flurry of Blows', short: '2d6 + 1', icon: 'punch-blast', use: 'bonus', cost: 1, vs: 'ac', dmg: '2d6', plus: 1, look: 'cut', text: '2d6 + 1 damage, on top of your action.' },
+  deflect: { name: 'Deflect Attacks', short: 'Offered when it helps', icon: 'palm', use: 'auto', cost: 1, deflect: '2d8', look: 'hide', text: 'When you’re hit: take 2d8 + {m} less damage.' },
+  stunning: { near: true, name: 'Stunning Strike', short: '1d8 + {m}, it loses a turn', icon: 'magic-palm', use: 'action', cost: 2, vs: 'will', dmg: '1d8', add: true, stun: true, look: 'cut', text: '1d8 + {m} damage, and it loses its next turn.' },
+  patience: { name: 'Patient Defense', short: 'Defend with advantage', icon: 'lotus', use: 'bonus', cost: 1, dodge: true, look: 'hide', text: 'Defend with advantage until your next turn, and still have your action.' },
+  kick: { name: 'Flying kick', short: '2d8 + {m}, from Far', icon: 'high-kick', use: 'action', cost: 1, vs: 'ac', dmg: '2d8', add: true, leap: true, look: 'cut', text: 'You’re Near, and it takes 2d8 + {m} damage.' },
+  thousand: { near: true, name: 'All at once', short: '6d6 + {m}', icon: 'fulguro-punch', use: 'action', cost: 2, vs: 'ac', dmg: '6d6', add: true, look: 'cut', text: '6d6 + {m} damage. Nobody can count them.' },
+  wholeness: { name: 'Wholeness of Body', short: 'Heal 1d8 + 4', icon: 'heart-armor', use: 'bonus', cost: 1, heal: '1d8', plus: 4, look: 'heal', text: 'Get back 1d8 + 4 Hit Points.' },
+  waitForIt: { name: 'Wait for it', short: '+3 to defend, hit back', icon: 'yin-yang', use: 'bonus', cost: 1, line: 3, look: 'hide', text: '+3 to defend until your next turn. If it misses you up close, you hit it for 1d8 + {m}.' },
+
   // from behind the door you chose (data/paths.js)
   holdLine: { name: 'Hold the line', short: '+2 to defend, hit back', icon: 'shield-reflect', use: 'bonus', cost: 1, line: 2, riposte: '1d8', look: 'hide', text: '+2 to defend until your next turn. If it misses you up close, you hit it for 1d8 + {m}.' },
   lightFingers: { near: true, name: 'Light Fingers', short: 'Steal what it’s got', icon: 'hand', use: 'bonus', once: true, skill: 'stealth', target: 15, steal: true, look: 'hide', text: 'Stealth, Medium. Its next attack is bare-handed: half damage, and nothing else happens. Once a fight.' },
@@ -47,7 +97,22 @@ export const MOVES = {
   faith: { name: 'Shield of Faith', short: '+2 to defend, all fight', icon: 'aura', use: 'bonus', cost: 1, ward: 2, look: 'bless', text: '+2 to defend for the rest of the fight.' },
   mirror: { name: 'Mirror Image', short: 'It hits a copy instead', icon: 'mirror-mirror', use: 'bonus', cost: 1, double: true, look: 'arcane', text: 'There are two of you for a while. The next hit lands on the wrong one.' },
 
+  // and at the third
+  parry: { name: 'Parry', short: 'Offered when it helps', icon: 'sword-clash', use: 'auto', cost: 1, deflect: '2d8', look: 'cut', text: 'When you’re hit: take 2d8 + {m} less damage.' },
+  knives: { name: 'Throwing knives', short: '2d4 + {m}, from anywhere', icon: 'thrown-daggers', use: 'action', vs: 'ac', dmg: '2d4', add: true, sneak: true, look: 'throw', text: '2d4 + {m} damage, Near or Far. With advantage, 1d6 more.' },
+  command: { name: 'Command', short: 'One word. It falls Prone', icon: 'kneeling', use: 'bonus', cost: 1, vs: 'will', dmg: '1d6', prone: true, look: 'holy', text: '“*Down*.” It takes 1d6 damage and falls Prone.' },
+  fireball: { name: 'Fireball', short: '8d6, half if you miss', icon: 'bright-explosion', use: 'action', cost: 3, vs: 'reflex', dmg: '8d6', half: true, burn: true, look: 'meteor', text: '8d6 fire damage, and it burns. Half if you miss.' },
+
   // a hundred years ago, at the height of your powers
+  axe20: { near: true, name: 'Greataxe', short: '4d12 + 14', icon: 'battle-axe', use: 'action', vs: 'ac', dmg: '4d12', plus: 14, look: 'cut', text: '4d12 + 14 damage.' },
+  rage20: { name: 'Rage', short: 'Half damage, all fight', icon: 'enrage', use: 'bonus', cost: 1, rage: 99, look: 'surge', text: 'For the rest of the fight, hits do half damage to you, and your axes do 2 more.' },
+  mock20: { name: 'Vicious Mockery', short: '4d8 + 14, puts it off', icon: 'imp-laugh', use: 'action', vs: 'will', dmg: '4d8', plus: 14, rattle: true, look: 'song', text: '4d8 + 14 psychic damage, and it has disadvantage on its next attack.' },
+  word20: { name: 'Power Word Kill', short: '12d6 + 20, can’t miss', icon: 'sonic-shout', use: 'action', cost: 4, dmg: '12d6', flat: 20, look: 'song', text: 'You say it. 12d6 + 20 damage. It can’t miss.' },
+  produce20: { name: 'Produce Flame', short: '4d8 + 10', icon: 'fire-spell-cast', use: 'action', vs: 'ac', dmg: '4d8', plus: 10, look: 'fire', text: '4d8 + 10 fire damage.' },
+  sunburst20: { name: 'Sunburst', short: '12d6 + 15, half if you miss', icon: 'sunbeams', use: 'action', cost: 4, vs: 'reflex', dmg: '12d6', plus: 15, half: true, look: 'meteor', text: '12d6 + 15 radiant damage. Half if you miss.' },
+  fists20: { near: true, name: 'All your fists', short: '4d12 + 12', icon: 'punch-blast', use: 'action', vs: 'ac', dmg: '4d12', plus: 12, look: 'cut', text: '4d12 + 12 damage.' },
+  palm20: { near: true, name: 'Quivering Palm', short: '10d12, half if you miss', icon: 'magic-palm', use: 'action', cost: 4, vs: 'will', dmg: '10d12', half: true, look: 'arcane', text: '10d12 damage. Half if you miss.' },
+  whole20: { name: 'Wholeness of Body', short: 'Heal 2d12 + 20', icon: 'heart-armor', use: 'bonus', cost: 1, heal: '2d12', plus: 20, look: 'heal', text: 'Get back 2d12 + 20 Hit Points.' },
   cuts20: { near: true, name: 'Four cuts', short: '4d8 + 20', icon: 'sword-spin', use: 'action', vs: 'ac', dmg: '4d8', plus: 20, look: 'cut', text: '4d8 + 20 damage.' },
   all20: { near: true, name: 'Everything you have', short: '8d8 + 20', icon: 'crossed-swords', use: 'action', cost: 4, vs: 'ac', dmg: '8d8', plus: 20, graze: true, look: 'cut', text: '8d8 + 20 damage.' },
   wind20: { name: 'Second Wind', short: 'Heal 1d10 + 20', icon: 'healing', use: 'bonus', cost: 1, heal: '1d10', plus: 20, look: 'heal', text: 'Get back 1d10 + 20 Hit Points.' },
@@ -69,6 +134,11 @@ export const MOVES = {
   trolley: { name: 'Shove the tea trolley', short: '2d6, knocks them down', icon: 'coffee-cup', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d6 damage and they fall Prone.' },
   trapdoor: { name: 'Pull the trapdoor', short: '2d6, knocks it down', icon: 'lever', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d6 damage and it falls Prone.' },
   limelight: { name: 'Swing the limelight', short: 'You won’t have a shadow', icon: 'light-projector', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, noShadow: true, look: 'holy', text: 'Athletics or Acrobatics, Easy. It can’t use your shadow for the rest of the fight.' },
+  lid: { name: 'Slam the lid', short: '2d8, knocks them down', icon: 'open-chest', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d8', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d8 damage and they fall Prone.' },
+  shelves: { name: 'Tip the bookcase', short: '3d6, knocks him down', icon: 'book-pile', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and he falls Prone.' },
+  key: { near: true, name: 'Turn the key back', short: 'He loses a turn', icon: 'clockwork', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 15, dmg: '1d8', stun: true, look: 'cut', text: 'Athletics or Acrobatics, Medium. 1d8 damage and he’s Stunned.' },
+  cloth: { name: 'Whip the cloth out', short: '3d6, knocks her down', icon: 'table', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and she falls Prone. The glasses stay where they are.' },
+  gong: { name: 'Bang the gong', short: 'She’s Frightened, 2 turns', icon: 'gong', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', fear: 2, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d8 thunder damage and she’s Frightened for two turns.' },
   potion: { name: 'Potion of Healing', short: 'Heal 2d4 + 2', icon: 'health-potion', use: 'bonus', once: true, heal: '2d4', plus: 2, look: 'heal', text: 'Get back 2d4 + 2 Hit Points. You’ve got one.' },
   warm: { name: 'Warm yourself up', short: 'Your color comes back', icon: 'candle-light', use: 'bonus', warm: true, look: 'heal', text: 'You stop being Faded.' },
   breakFree: { name: 'Break free', short: 'Get out from under it', icon: 'breaking-chain', use: 'bonus', skill: 'nimble', target: 10, free: true, look: 'cut', text: 'Athletics or Acrobatics, Easy.' },
@@ -83,6 +153,11 @@ export const CONDITIONS = {
   faded: { name: 'Faded', icon: 'ghost', text: '', you: 'Your color’s gone. You attack with disadvantage until you heal, warm yourself up, or hit something with fire or light.' },
   bare: { name: 'Empty-handed', icon: 'hand', text: 'You’ve got its weapon. Its next attack does half damage, and nothing else.' },
   small: { name: 'Small', icon: 'quill-ink', text: 'Its attacks do half damage.' },
+  rattled: { name: 'Put off', icon: 'imp-laugh', text: 'Its next attack has disadvantage, so you defend with advantage.' },
+  tangled: { name: 'Restrained', icon: 'curling-vines', text: 'Attacks against it have advantage, and its own have disadvantage.' },
+  glow: { name: 'Glowing', icon: 'fairy-wand', text: 'Attacks against it have advantage.' },
+  rage: { name: 'Raging', icon: 'enrage', text: '', you: 'Hits do half damage to you, and your axes do 2 more.' },
+  open: { name: 'Reckless', icon: 'crossed-axes', text: '', you: 'You defend with disadvantage until your next turn.' },
 };
 // Walking about. It's free, once a turn.
 export const STEPS = {

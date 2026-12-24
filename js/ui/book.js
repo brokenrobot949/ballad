@@ -10,6 +10,7 @@ import { title, settings } from './title.js';
 import { fight, pull, untag } from './fight.js';
 import { torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
 import { door, road, market, cell, ward, wings, bow, end2 } from './tale2.js';
+import { coach, court, dinner, study, under, tower, map, end3 } from './tale3.js';
 import { NUMBER } from '../../data/chapters.js';
 
 // The chapter, in order. Each page says where to go when it's done.
@@ -18,14 +19,19 @@ const STOPS = {
   tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
   square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
   lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
-  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => (data.run.chapter === 2 ? end2() : end()),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3 }[data.run.chapter] || end)(),
   // Chapter Two
   door: () => door(() => go('road')), road: () => road(() => go('bridge')), bridge: () => fight('bridge', (b) => { finish(b); breather(rest(data.run)); go('market'); }),
   market: () => market(() => go('cell')), cell: () => cell(() => go('ward')), ward: () => ward(() => go('hounds')), hounds: () => fight('hounds', (b) => { finish(b); rest(data.run, true); go('wings'); }),
   wings: () => wings(() => go('stage')), stage: () => fight('stage', (b) => { finish(b); go('bow'); }), bow: () => bow(() => go('end')),
+  // Chapter Three
+  coach: () => coach(() => go('wood')), wood: () => fight('wood', (b) => { finish(b); breather(rest(data.run)); go('court'); }), court: () => court(() => go('dinner')), dinner: () => dinner(() => go('study')),
+  study: () => study(() => go('butler')), butler: () => fight('butler', (b) => { finish(b); rest(data.run, true); go('under'); }), under: () => under(() => go('window')),
+  window: () => fight('window', (b) => { finish(b); go('tower'); }), tower: () => tower(() => go('map')), map: () => map(() => go('end')),
 };
 export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp',
-  door: 'in front of two doors', road: 'on the South Road', bridge: 'on Highmarch Bridge', market: 'at the night market', cell: 'somewhere quiet', ward: 'at the House of the Dawn', hounds: 'at the far end of the ward', wings: 'backstage', stage: 'in the middle of the play', bow: 'at the end of the play' };
+  door: 'in front of two doors', road: 'on the South Road', bridge: 'on Highmarch Bridge', market: 'at the night market', cell: 'somewhere quiet', ward: 'at the House of the Dawn', hounds: 'at the far end of the ward', wings: 'backstage', stage: 'in the middle of the play', bow: 'at the end of the play',
+  coach: 'at the stage door', wood: 'in the Long Wood', court: 'at the Evening Court', dinner: 'at the long table', study: 'at the end of a corridor', butler: 'with the butler', under: 'under the table', window: 'at pudding', tower: 'on the roof', map: 'in front of a map' };
 export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES.mountain);
 function finish(b) { absorb(data.run, b); data.battle = null; }
 export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }

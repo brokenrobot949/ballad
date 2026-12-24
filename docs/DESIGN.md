@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 3, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 and 2 of the build order are made and Chapter Two is built: two chapters are playable from start to finish. The title and all names are still working ones.
+Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I, are playable from start to finish. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -163,7 +163,7 @@ Each step ends with something to play and a reason to stop or go on.
 
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
-3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. Chapter Three and the four classes are next.
+3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms.
 5. **Act III,** the endings, the last four classes and the shelf.
 
@@ -261,7 +261,54 @@ Built December 23, 2026: the first half of step 3. Only the shape is here; who a
 
 On Hero the fights last about five to six and a half rounds. The thief finds the Pageant easiest (99+), and the Life cleric, Standard-Bearer and Evoker hardest (89). Life clerics also take the longest, at about eight rounds. The Big Roll is a sunrise a bit under six times in ten and falls flat about one time in ten.
 
-**Left for Chapter Three:** four more classes, saving the song as a picture, titles, and more gear to find.
+## What Chapter Three has in it
+
+Built December 23, 2026: the second half of step 3, and the end of Act I. Who and why are in the spoilers file.
+
+| Page | What you do |
+| --- | --- |
+| Carriages at Nightfall | Help a coachman, **choose what to wear**, and answer a question on the way |
+| The Long Wood | Four knights in the road. Talk, look, excuse yourself or go round |
+| The Evening Court | **Choose what the butler shouts** (titles you've earned), then mingle: time for five talks before the gong, three flaps to lift, and **three true things to spend** |
+| The Long Table | Dinner, and an offer. No dice |
+| The Door with a Wheel | A question only you would know the answer to |
+| The Butler | A fight in a library |
+| Under the Table | A long rest, a third old move, your six, and who comes with you |
+| Pudding | The boss |
+| The Cold Beacon | A promise, then **the Big Roll** |
+| The Founder's Map | It stands up. Four places, for Act II |
+| The song | New verses, level 4, and **the whole ballad so far as a picture to keep** |
+
+**Four more classes,** in every chapter, each with two specialties:
+
+| Class | What it's like | Specialties |
+| --- | --- | --- |
+| Barbarian | Rage: hit harder, take half | Berserker, Keeper of Grudges |
+| Bard | Insult things until they fall over; change a roll after you've seen it | College of Lore, Balladeer |
+| Druid | Fire in one hand, berries in the other, sometimes a bear | Circle of the Land, Many-Shapes |
+| Monk | Two hits a turn, and catches things meant to hurt | Way of the Open Hand, Still Water |
+
+**New rules**
+
+- **Everyday attacks roll one more die from level 3.** It stops the fights getting longer as everybody gets tougher.
+- **Clothes** give advantage on two skills. You can change back into your own for looks and keep the advantage.
+- **Truths** always work, with no roll, and up to three can be spent. They're written down, and that matters later.
+- **Titles** come from what you did in Chapters One and Two. The one you choose goes on your sheet and on the picture of your ballad.
+- **Pull tabs** move out of the way of the name tags by themselves.
+- **Big Roll:** 48 is four fires and 37 is two. Most heroes bring eleven to fourteen friend dice.
+
+**Wins in a hundred** (`node tools/sim.mjs 1000 diff3`):
+
+| | Wood | Butler | Pudding |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 99 | 99 | 95 |
+| Legend | 95 | 88 | 79 |
+
+On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Balladeer bard hardest (84). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
+The Life cleric used to be the weakest specialty. Sacred Flame now does more damage for them, which took them from 86 to 97 at the Pageant.
+
+**Left for later:** the four last classes, a shelf for finished ballads, and what each of the four fires means for Act II.
 
 ## Practical notes
 

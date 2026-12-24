@@ -117,3 +117,10 @@ h4 { font: 800 13px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppe
 .whistles .on { color: var(--red); filter: none; } .kept.blown { background: #efcdb8; } .kept.blown .ic { width: 28px; height: 28px; color: var(--red); } .kept > .ic { width: 28px; height: 28px; flex: none; color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .lift b { animation: none; } }
 .way span > small { display: block; margin-top: 1px; }
+/* Chapter Three: somebody's handwriting, evening clothes, and two rows of little lights */
+.letter { position: relative; margin-bottom: 4px; padding: 14px 16px 34px; border-radius: 3px; background: linear-gradient(#fdf8ea, #f3e6c6); box-shadow: 0 1px 0 #fff inset, 0 2px 9px #0004; transform: rotate(-.5deg); } .letter small { display: block; margin-bottom: 6px; font: 800 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #a5772a; } .letter p { margin: 0 0 9px; font: italic 500 18px/1.4 var(--serif); color: #39305a; } .letter p b { font-style: normal; font-weight: 600; }
+.letter .burn { position: absolute; right: 18px; bottom: 9px; width: 46px; height: 24px; border-radius: 48% 52% 55% 45%; background: radial-gradient(#1d120a 35%, #5a3316 62%, #b9803a99 78%, #0000 92%); }
+.low .letter p { font-size: 16.5px; line-height: 1.32; margin-bottom: 7px; } .low .letter { padding: 10px 13px 30px; }
+.lampline.court { justify-content: space-between; } .lampline .grp { display: flex; gap: 2px; } .lampline.court .ic { width: 25px; height: 25px; } .lampline .ink .on { color: #4a3a9a; filter: none; }
+.boxes .way { padding: 5px 8px; } .boxes .mini { width: 46px; height: 46px; flex: none; }
+.keepsake { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: 10px 0 12px; } .titled { font: italic 500 16.5px/1.25 var(--serif); }

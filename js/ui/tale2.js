@@ -9,26 +9,27 @@ import { save } from '../save.js';
 import { words, spots, lift, lessons, takePath, stand, helpers, crowded, swapReady, cloaked, WHISTLES } from '../engine/story.js';
 import { figure, known, roomy, readied, READY, callName } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
-import { PAGES, SCENES, SPOTS, LIFTS, STANDS, BIG, TOLD, HOOK, TRUNK } from '../../data/chapter2.js';
+import { PAGES, SCENES, SPOTS, STANDS, BIG, TOLD, HOOK, TRUNK } from '../../data/chapter2.js';
 import { CAST, CLOAKS } from '../../data/peoples.js';
 import { CLASSES } from '../../data/classes.js';
 import { MOVES } from '../../data/moves.js';
 import { pathsFor, PATHS } from '../../data/paths.js';
+import { book } from '../../data/chapters.js';
 import { fillMove, useName } from './card.js';
 import { ways } from './fight.js';
 import { turnTo, hud } from './book.js';
 import { cast, clear, run, story, head, button, said, folk, heroAt, arrive, stale, talk, remember, christen, count, finale, WIDE, ROOM } from './tale.js';
 
 const open = async (id, near, tune) => { const P = PAGES[id]; audio.music(tune); closeSheet(); hud(P.chapter, P.title); clear(); await turnTo(id === 'bow' ? 'stage' : id, near); return P; };
-const kept = (icon, html) => `<p class="kept">${ic(icon)}<span>${html}</span></p>`;
+export const kept = (icon, html) => `<p class="kept">${ic(icon)}<span>${html}</span></p>`;
 
 // ---------------------------------------------------------------- two doors, and the specialty behind each
 export async function door(next) {
   const gone = stale(), r = run(), h = r.hero, P = await open('door', ROOM, 'title'); if (gone()) return; const list = pathsFor(h.cls), leaf = {}, X = [-1.8, 1.8], Z = -0.8;
   list.forEach((p, i) => { stage.put('frame', X[i], Z, { s: 1 }).enter(80 + i * 160); (leaf[p.id] = stage.put('leaf:' + p.icon, X[i] - 0.845, Z + 0.06, { s: 1, hinge: 'left' })).enter(80 + i * 160); }); await arrive([heroAt(0, 1.1)]); if (gone()) return; stage.prepare('road');
-  const out = () => { const p = PATHS[h.path]; sheet(`${story(P.out)}${kept(p.icon, `<b>You’re a ${p.name}.</b> ${p.does}${p.move ? ` And you can do this again: <b>${MOVES[p.move].name}</b>.` : ''}`)}${button('Set off')}`, { on: next }, { near: ROOM }); };
+  const out = () => { const p = PATHS[h.path]; sheet(`${story(P.out)}${kept(p.icon, `<b>You’re a ${p.name}.</b> ${fillMove(h, p.does)}${p.move ? ` And you can do this again: <b>${MOVES[p.move].name}</b>.` : ''}`)}${button('Set off')}`, { on: next }, { near: ROOM }); };
   if (h.path) { out(); return; }
-  const choose = (sel = '') => { const o = (p) => { const m = p.move && MOVES[p.move]; return `<button class="way tall ${sel === p.id ? 'sel' : ''}" data-act="peek" data-id="${p.id}">${ic(p.icon)}<span><b>${p.name}</b><em class="i">${p.door}</em>${sel === p.id ? `<em>${p.does}</em>${m ? `<em><b>${m.name}.</b> ${fillMove(h, m.text)} <small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small></em>` : ''}` : `<small>${p.pitch}</small>`}</span></button>`; };
+  const choose = (sel = '') => { const o = (p) => { const m = p.move && MOVES[p.move]; return `<button class="way tall ${sel === p.id ? 'sel' : ''}" data-act="peek" data-id="${p.id}">${ic(p.icon)}<span><b>${p.name}</b><em class="i">${p.door}</em>${sel === p.id ? `<em>${fillMove(h, p.does)}</em>${m ? `<em><b>${m.name}.</b> ${fillMove(h, m.text, p.move)} <small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small></em>` : ''}` : `<small>${p.pitch}</small>`}</span></button>`; };
     sheet(`<p class="story">${P.pick}</p><div class="ways">${list.map(o).join('')}</div><div class="row"><button class="btn go" data-act="in" ${sel ? '' : 'disabled'}>${sel ? 'Go through' : 'Try a door'}</button></div>`, { peek: ({ id }) => { if (id === sel) return; snd('creak'); list.forEach((p, i) => { leaf[p.id].open(p.id === id ? 0.42 : 0, 600); if (p.id === id) cast.hero.walk(X[i] * 0.55, 0.45); }); choose(id); }, in: () => through(sel) }, { near: ROOM, sound: sel ? '' : 'slide' }); };
   const through = async (id) => { if (!takePath(r, id)) return; save(); closeSheet(); const i = list.findIndex((p) => p.id === id), m = cast.hero; snd('creak'); await leaf[id].open(1, 600); await m.walk(X[i], Z + 0.35); if (gone()) return; stage.burst(m.chest(), 'holy', 40, { up: 4, out: 4, g: 1, life: 1300 }); audio.grand(); await wait(260); m.hide(); await leaf[id].open(0, 500); snd('stamp'); await wait(500); if (gone()) return;
     m.dress(figure(h)); m.place(0, 1.1); m.at = [0, 1.1]; await Promise.all([m.enter(0), folk('bram', 1.25, 0.7).enter(200)]); snd('land'); if (!gone()) { m.hop(0.5); out(); } };
@@ -48,28 +49,28 @@ export async function road(next) {
 const STALL = { kettle2: ['kettle', -3.1, -0.3], captain: ['captain', -1.55, -1.2], contest: ['flitch', 0.05, -1.4], marlo2: ['marlo', 1.2, -0.95], queue: ['tallow', 3.15, -0.35], nib: ['nib', 2.35, 0.85], pockets2: ['pockets', -2.6, 1.05] };
 const BY = { kettle2: [-2.05, 0.35], captain: [-0.75, -0.45], contest: [0.7, -0.6], marlo2: [0.45, -0.1], queue: [2.1, 0.15], nib: [1.35, 1.1], pockets2: [-1.55, 1.2] };
 const FLAPS = { notice: ['notice', 'under', -2.5, -1.42, 1.62, 0.7], shutter: ['shutter', 'cat', 2.35, -1.42, 1.66, 0.85], barrel: ['cask', 'ember', 3.55, 1.25, 1.28, 0.83] };          // the flap, what's under it, where, how high it hangs, how big
-let flap = {};
 export async function market(next) {
-  const gone = stale(), r = run(), P = await open('market', WIDE, 'market'); if (gone()) return; flap = {};
-  stage.put('board', -2.5, -1.5, { s: 0.8 }).enter(40); stage.put('shopfront', 2.35, -1.5, { s: 0.85 }).enter(100); for (const [id, [top, under, x, z, y, s]] of Object.entries(FLAPS)) { stage.put(under, x, z - 0.03, { y, s, hang: true }).enter(200); const f = flap[id] = stage.put(top, x, z + 0.02, { y, s, hinge: 'top' }); if (r.lifts.includes(id)) f.open(1, 0); else f.enter(220); }
+  const gone = stale(), r = run(), P = await open('market', WIDE, 'market'); if (gone()) return;
+  stage.put('board', -2.5, -1.5, { s: 0.8 }).enter(40); stage.put('shopfront', 2.35, -1.5, { s: 0.85 }).enter(100); hang(FLAPS);
   const list = [heroAt(0.1, 1.15), folk('bram', -0.95, 0.85)]; for (const [id, [who, x, z]] of Object.entries(STALL)) if (who !== 'pockets') list.push(folk(who, x, z)); if (r.friends.includes('pockets')) list.push(folk('pockets', 1.05, 1.45)); else list.push(folk('pockets', ...STALL.pockets2.slice(1)));
   await arrive(list, 60); if (gone()) return; stage.light(30); stage.prepare('cell');
   if (r.flags.caught) { caught(next); return; } if (!r.done.some((id) => SPOTS[id]) && !r.lifts.length) sheet(`${head(P)}${story(words(r, P.text))}${button(P.go)}`, { on: () => street(next) }, { near: WIDE }); else street(next);
 }
 function street(next) {
   const r = run(), list = spots(r), n = r.whistles; if (r.flags.caught) { caught(next); return; } wipe(); stage.clearDice(); cast.hero.walk(0.1, 1.15); hud(PAGES.market.chapter, PAGES.market.title);
-  sheet(`<div class="lampline whistles">${Array.from({ length: WHISTLES }, (_, i) => `<i class="${i < n ? 'on' : ''}">${ic('whistle')}</i>`).join('')}<span>${['Nobody’s noticed you yet. There are flaps to lift, too.', 'One whistle. Three, and they come for you.', 'Two whistles. The next one’s the last.'][n]}</span></div><div class="ways pair">${list.map((s) => `<button class="way" data-act="spot" data-id="${s.id}" ${s.been ? 'disabled' : ''}>${ic(s.been ? 'check-mark' : s.icon)}<span><b>${s.name}</b></span></button>`).join('')}</div><div class="row"><button class="btn go" data-act="up">${ic('round-star')} Go up to the hospital</button></div>`, { spot: ({ id }) => visit(id, next), up: () => asks(next) }, { near: WIDE }); lids(true);
-  Object.assign(globals, { lift: ({ id }) => peel(id, next) });
+  sheet(`<div class="lampline whistles">${Array.from({ length: WHISTLES }, (_, i) => `<i class="${i < n ? 'on' : ''}">${ic('whistle')}</i>`).join('')}<span>${['Nobody’s noticed you yet. There are flaps to lift, too.', 'One whistle. Three, and they come for you.', 'Two whistles. The next one’s the last.'][n]}</span></div><div class="ways pair">${list.map((s) => `<button class="way" data-act="spot" data-id="${s.id}" ${s.been ? 'disabled' : ''}>${ic(s.been ? 'check-mark' : s.icon)}<span><b>${s.name}</b></span></button>`).join('')}</div><div class="row"><button class="btn go" data-act="up">${ic('round-star')} Go up to the hospital</button></div>`, { spot: ({ id }) => visit(id, next), up: () => asks(next) }, { near: WIDE }); lids(true, (id) => peel(id, () => street(next)));
 }
-// Little tabs that hang off anything with something behind it.
-function lids(on) {
-  const o = $('#over'), left = Object.keys(LIFTS).filter((id) => !run().lifts.includes(id)); if (!on || !left.length) { o.hidden = true; o.innerHTML = ''; stage.onFrame = null; return; }
-  o.hidden = false; o.innerHTML = left.map((id) => `<button class="lift" data-act="lift" data-id="${id}" aria-label="${LIFTS[id].title}"><b>LIFT</b></button>`).join('');
+// Flaps, with something behind each, and the little tabs that hang off them.
+let flap = {};
+export function hang(list) { flap = {}; for (const [id, [top, under, x, z, y, s]] of Object.entries(list)) { stage.put(under, x, z - 0.03, { y, s, hang: true }).enter(200); const f = flap[id] = stage.put(top, x, z + 0.02, { y, s, hinge: 'top' }); if (run().lifts.includes(id)) f.open(1, 0); else f.enter(220); } }
+export function lids(on, lifted = () => {}) {
+  const LIFTS = book(run()).LIFTS, o = $('#over'), left = Object.keys(LIFTS).filter((id) => !run().lifts.includes(id)); if (!on || !left.length) { o.hidden = true; o.innerHTML = ''; stage.onFrame = null; return; }
+  Object.assign(globals, { lift: ({ id }) => lifted(id) }); o.hidden = false; o.innerHTML = left.map((id) => `<button class="lift" data-act="lift" data-id="${id}" aria-label="${LIFTS[id].title}"><b>LIFT</b></button>`).join('');
   stage.onFrame = () => { for (const e of o.querySelectorAll('.lift')) { const f = flap[e.dataset.id], v = f.home.clone(); v.y -= f.h * 0.86; const p = stage.toScreen(v), w = innerWidth - (stage.safe.right || 0); e.style.transform = `translate(${Math.round(Math.max(26, Math.min(w - 26, p.x)))}px,${Math.round(Math.max(80, p.y))}px) translate(-50%,-50%)`; } };
 }
-async function peel(id, next) {
-  if (now.busy) return; const r = run(), gone = stale(), L = lift(r, id); if (!L) return; save(); lids(false); closeSheet(); const f = flap[id], near = { x: Math.max(-1.6, Math.min(1.6, f.at[0] * 0.6)), half: 2.7, top: 3, front: 3, back: -1.9 }; aim(near, 600); snd('flip'); await f.open(1, 620); if (gone()) return; stage.burst(f.home.clone(), 'paper', 6, { up: 1.6, out: 1.4, size: 0.14 }); if (L.item || L.ember) { audio.good(); stage.burst(f.home.clone(), 'spark', 12, { up: 2, out: 1.6 }); }
-  sheet(`<h2>${L.title}</h2>${story(L.text)}${L.got ? kept(L.ember ? 'small-fire' : 'health-potion', `<b>${L.got}</b>`) : ''}${button('Leave it as you found it')}`, { on: () => street(next) }, { near });
+export async function peel(id, back) {
+  if (now.busy) return; const r = run(), gone = stale(), L = lift(r, id); if (!L) return; save(); lids(false); closeSheet(); const f = flap[id], near = { x: Math.max(-1.6, Math.min(1.6, f.at[0] * 0.6)), half: 2.7, top: Math.max(3, f.home.y + 0.5), front: 3, back: -1.9 }; aim(near, 600); snd('flip'); await f.open(1, 620); if (gone()) return; stage.burst(f.home.clone(), 'paper', 6, { up: 1.6, out: 1.4, size: 0.14 }); if (L.item || L.ember) { audio.good(); stage.burst(f.home.clone(), 'spark', 12, { up: 2, out: 1.6 }); }
+  sheet(`<h2>${L.title}</h2>${story(words(r, L.text))}${L.got ? kept(L.ember ? 'small-fire' : 'health-potion', `<b>${L.got}</b>`) : ''}${button('Leave it as you found it')}`, { on: back }, { near });
 }
 async function visit(id, next) {
   const gone = stale(), [who, x] = STALL[id], near = { x: Math.max(-1.5, Math.min(1.5, x * 0.55)), half: 2.75, top: 3.1, front: 3.2, back: -1.7 }; lids(false); closeSheet(); aim(near, 700); await cast.hero.walk(...BY[id]); if (gone()) return; cast[who]?.hop(0.25);
@@ -107,17 +108,23 @@ export async function wings(next) {
   const start = () => backstage(next, old); if (!r.done.some((id) => id.startsWith('talk')) && r.hero.learned.length < 2) sheet(`${head(P)}${story(words(r, P.text))}${button(P.go)}`, { on: () => { audio.heal(); stage.burst(cast.hero.chest(), 'heart', 8, { up: 2.4, out: 1.4, g: 1 }); start(); } }, { near: ROOM }); else start();
 }
 function backstage(next, old) {
-  const r = run(), h = r.hero, done = (id) => r.done.includes(id), ready = h.learned.length >= r.chapter || !lessons(r).length, again = () => backstage(next, old), pal = r.friends.includes('pockets');
+  const h = run().hero, again = () => backstage(next, old), pal = run().friends.includes('pockets');
+  pause(next, { hint: 'You’ve had a proper sleep, on a painted cloud. Everything’s come back.', again, go: 'Go on stage', team: 'On stage with you and Dorrie', extra: [['trunk', 'knapsack', h.charm ? 'Your old cloak' : 'Look in the trunk', h.charm ? 'Change the color' : '']], acts: { trunk: () => trunk(again) },
+    chats: [['talkDorrie', 'theater-curtains', 'Talk to Dorrie'], ['talkBram2', 'conversation', 'Talk to Bram'], ...(pal ? [['talkPockets2', 'swap-bag', 'Talk to Pockets']] : []), ...(old ? [['talkSnuffer', 'candle-holder', 'The coat on the end']] : [])] });
+}
+// A long rest: remember a move, talk to whoever's there, choose your six, and say who's coming with you.
+export function pause(next, { hint, chats, again, go, team, extra = [], acts = {} }) {
+  const r = run(), h = r.hero, done = (id) => r.done.includes(id), ready = h.learned.length >= r.chapter || !lessons(r).length, pal = r.friends.includes('pockets');
   const way = (act, icon, name, small = '', off = false, id = '') => `<button class="way" data-act="${act}" data-id="${id}" ${off ? 'disabled' : ''}>${ic(off ? 'check-mark' : icon)}<span><b>${name}</b>${small ? `<small>${small}</small>` : ''}</span></button>`, chat = (id, icon, name) => way('chat', icon, name, '', done(id), id);
-  sheet(`<p class="hint top">You’ve had a proper sleep, on a painted cloud. Everything’s come back.</p><div class="ways pair">${way('learn', 'sparkles', ready ? `You remember ${MOVES[h.learned.at(-1)]?.name}` : 'Remember another old move', '', ready)}${way('trunk', 'knapsack', h.charm ? 'Your old cloak' : 'Look in the trunk', h.charm ? 'Change the color' : '')}${chat('talkDorrie', 'theater-curtains', 'Talk to Dorrie')}${chat('talkBram2', 'conversation', 'Talk to Bram')}${pal ? chat('talkPockets2', 'swap-bag', 'Talk to Pockets') : ''}${old ? chat('talkSnuffer', 'candle-holder', 'The coat on the end') : ''}${crowded(h) ? way('six', 'hand', 'Choose your six moves', 'You know more than you can use') : ''}${way('name', 'quill', h.weapon ? 'Rename your ' + CLASSES[h.cls].weapon : `Name your ${CLASSES[h.cls].weapon}`)}</div>${pal ? `<div class="set"><b>On stage with you and Dorrie</b><span class="seg">${['bram', 'pockets'].map((t) => `<button data-act="team" data-id="${t}" class="${r.team === t ? 'sel' : ''}">${t === 'bram' ? 'Bram' : 'Pockets'}</button>`).join('')}</span></div>` : ''}<div class="row"><button class="btn go" data-act="on" ${ready ? '' : 'disabled'}>${ready ? 'Go on stage' : 'Remember something first'}</button></div>`,
-    { learn: () => remember(next, again), trunk: () => trunk(again), chat: ({ id }) => talk(id, ROOM, again), six: () => six(again), name: () => christen(next, again), team: ({ id }) => { r.team = id; save(); cast[id]?.hop(0.4); again(); }, on: next }, { near: ROOM, sound: '' });
+  sheet(`<p class="hint top">${hint}</p><div class="ways pair">${way('learn', 'sparkles', ready ? `You remember ${MOVES[h.learned.at(-1)]?.name}` : 'Remember another old move', '', ready)}${extra.map((e) => way(...e)).join('')}${chats.map((c) => chat(...c)).join('')}${crowded(h) ? way('six', 'hand', 'Choose your six moves', 'You know more than you can use') : ''}${way('name', 'quill', h.weapon ? 'Rename your ' + CLASSES[h.cls].weapon : `Name your ${CLASSES[h.cls].weapon}`)}</div>${pal ? `<div class="set"><b>${team}</b><span class="seg">${['bram', 'pockets'].map((t) => `<button data-act="team" data-id="${t}" class="${r.team === t ? 'sel' : ''}">${t === 'bram' ? 'Bram' : 'Pockets'}</button>`).join('')}</span></div>` : ''}<div class="row"><button class="btn go" data-act="on" ${ready ? '' : 'disabled'}>${ready ? go : 'Remember something first'}</button></div>`,
+    { learn: () => remember(next, again), ...acts, chat: ({ id }) => talk(id, ROOM, again), six: () => six(again), name: () => christen(next, again), team: ({ id }) => { r.team = id; save(); cast[id]?.hop(0.4); again(); }, on: next }, { near: ROOM, sound: '' });
 }
 function trunk(back) {
   const r = run(), h = r.hero, first = !h.charm; let pick = CLOAKS[h.look.cloak] ? h.look.cloak : 'red'; const put = () => cast.hero.dress(figure({ ...h, look: { ...h.look, cloak: pick } })), draw = (snap) => sheet(`<h2>${TRUNK.title}</h2>${story(first ? TRUNK.text : [TRUNK.again])}<div class="strip">${Object.keys(CLOAKS).filter((k) => CLOAKS[k]).map((k) => `<button class="th ${k === pick ? 'sel' : ''}" data-act="dye" data-id="${k}" aria-label="${k}">${img(figure({ ...h, look: { ...h.look, cloak: k } }))}</button>`).join('')}</div>${kept('shield', TRUNK.got)}${button('Put it on')}`, { dye: ({ id }) => { const x = $('#sheet .strip').scrollLeft; pick = id; put(); cast.hero.puff(); draw(true); $('#sheet .strip').scrollLeft = x; }, on: () => { cloaked(r, pick); save(); if (first) { audio.grand(); stage.burst(cast.hero.chest(), 'spark', 24, { up: 4, out: 3 }); } cast.hero.hop(0.5); back(); } }, { near: ROOM, sound: snap ? '' : 'flip' });
   put(); draw();
 }
 function six(back) {
-  const r = run(), h = r.hero, draw = (snap) => { const on = readied(h).filter((id) => !roomy(id)); sheet(`<h2>Your six</h2><p class="story">There’s only room in your hands for ${READY} at a time. Tap to swap them about. <b>${on.length} of ${READY}</b> ready.</p><div class="ways pair">${known(h).filter((id) => !roomy(id)).map((id) => { const m = MOVES[id], is = on.includes(id); return `<button class="way ${is ? 'sel' : 'dim'}" data-act="flip" data-id="${id}" aria-pressed="${is}">${ic(is ? 'check-mark' : m.icon)}<span><b>${callName(h, id)}</b><small>${fillMove(h, m.short)}</small></span></button>`; }).join('')}</div>${button('That’ll do')}`, { flip: ({ id }) => { if (swapReady(h, id)) { save(); snd('place'); draw(true); } else { snd('no'); toast(on.includes(id) ? 'You’ll want at least one.' : 'You’re full. Put one down first.', 1800); } }, on: back }, { near: ROOM, sound: snap ? '' : 'slide' }); }; draw();
+  const r = run(), h = r.hero, draw = (snap) => { const on = readied(h).filter((id) => !roomy(id)); sheet(`<h2>Your six</h2><p class="story">There’s only room in your hands for ${READY} at a time. Tap to swap them about. <b>${on.length} of ${READY}</b> ready.</p><div class="ways pair">${known(h).filter((id) => !roomy(id)).map((id) => { const m = MOVES[id], is = on.includes(id); return `<button class="way ${is ? 'sel' : 'dim'}" data-act="flip" data-id="${id}" aria-pressed="${is}">${ic(is ? 'check-mark' : m.icon)}<span><b>${callName(h, id)}</b><small>${fillMove(h, m.short, id)}</small></span></button>`; }).join('')}</div>${button('That’ll do')}`, { flip: ({ id }) => { if (swapReady(h, id)) { save(); snd('place'); draw(true); } else { snd('no'); toast(on.includes(id) ? 'You’ll want at least one.' : 'You’re full. Put one down first.', 1800); } }, on: back }, { near: ROOM, sound: snap ? '' : 'slide' }); }; draw();
 }
 
 // ---------------------------------------------------------------- the end of the play: what you tell them, and everybody on the rope
