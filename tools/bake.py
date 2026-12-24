@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js and data/shore.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js and data/steps.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -69,8 +69,39 @@ OWN['own/flask'] = draw([' kk ', 'ksgk', 'kgok', 'ksgk', 'kssk', ' kk '], 18, 16
 OWN['own/scarf'] = draw([' kkkkkkk ', 'krryrryrk', 'kryrryrrk', ' kkkkkrrk', '     kyyk', '     krrk', '     krrk', '     kyyk', '     krrk', '     krrk', '     kyyk', '     k kk'], 11, 8, INK)
 OWN['own/hull'] = draw(['          r    r          ', '          r    r          ', '          r    r          ', '          r    r          ', '          r    r          ', 'kk        r    r        kk', 'kbkkkkkkkkkkkkkkkkkkkkkkbk', 'kwwwwwwwwwwwwwwwwwwwwwwwwk', ' kvvvvvvvvvvvvvvvvvvvvvvk ', ' kvvdvvvvvvvvvvvvvvvvdvvk ', '  kvvvvvvvvvvvvvvvvvvvvk  ', '  kdvvvvvvvvvvvvvvvvvvdk  ', '   kkkkkkkkkkkkkkkkkkkk   '], 3, 10, {**INK, 'v': (62, 116, 150), 'd': (38, 78, 108)})
 OWN['own/post'] = draw(['    kkkkkk    ', '   kbbbbbbk   ', '  kbbbyybbbk  ', '  kkkkkkkkkkk ', '   kddddddddk ', '    kkkkkkkk  ', '              ', '              ', '              ', '              ', '              ', '              ', '              ', '     kkkkkkk  ', '     koooook  ', '     kowwwok  ', '     kowkwok  ', '     koooook  ', '     kkkkkkk  '], 10, 0, {**INK, 'b': (58, 84, 140), 'd': (34, 50, 92), 'o': (150, 100, 60)})
+# A Thousand Steps
+OWN['own/jug-ears'] = draw([' kk        kk ', 'kwwk      kwwk', 'kwfk      kfwk', 'kwwk      kwwk', ' kk        kk '], 9, 4, {'k': (0, 0, 0), 'w': (255, 255, 255), 'f': (214, 170, 160)})
+GOOSE = ['   kkk         ', '  kwwwk        ', 'kkwkwwk        ', 'ooowwwk        ', 'kkkwwwk        ', '  krrrk        ', '  kryrkkkkk    ', '  krrkwwwwwkk k', '  kwkwwwwwwwwkk', ' kwwwwwwswwwwwk', ' kwwwwwsswwwwk ', ' kwwwwwwsswwwk ', '  kwwwwwwwwwk  ', '   kkwwwwwkk   ', '     koko      ', '     oook      ']
+OWN['own/goose'] = draw(GOOSE, 8, 15, {**INK, 'w': (252, 252, 248), 'o': (240, 150, 40)})
+OWN['own/goose-held'] = draw([r[:15] for r in GOOSE[:14]], 2, 11, {**INK, 'w': (252, 252, 248), 'o': (240, 150, 40)})
+OWN['own/bonnet'] = draw(['  kkkkkk  ', ' kpppppqk ', 'kpppppppqk', 'kwwwwwwwwk', 'kw      wk', ' w      w ', ' k      k ', ' kq    qk ', '  kqqqqk  '], 11, 1, {'k': (0, 0, 0), 'p': (150, 110, 170), 'q': (112, 76, 134), 'w': (250, 244, 232)})
+OWN['own/broom'] = draw(['   k   '] + ['  kbk  '] * 20 + [' krrrk ', 'kyoyoyk', 'kyoyoyk', 'kyoyoyk', 'koyoyok', 'k k k k'], 22, 3, INK)
+OWN['own/duster'] = draw(['  kkkk  ', ' kpqpqk ', 'kpqpqppk', 'kqpppqpk', 'kpqpqpqk', ' kpqpqk ', '  kkkk  ', '   kbk  ', '   kbk  ', '   kbk  ', '   kbk  ', '   kbk  ', '   kbk  ', '    k   '], 21, 4, {**INK, 'p': (236, 150, 176), 'q': (196, 96, 130)})
+OWN['own/mallet'] = draw([' kkkkkk ', 'kbbbbbok', 'kbbbbbok', 'kbbbbbok', ' kkkkkk ', '  kbk   ', '  kbk   ', '  kbk   ', '  kbk   ', '  kbk   ', '  kbk   ', '   k    '], 20, 11, {**INK, 'b': (150, 104, 60), 'o': (110, 72, 38)})
+OWN['own/tags'] = draw(['         w         ', '  kkk         kkk  ', '  kwk         kwk  ', '                   ', '        kkkk       ', '       kwwwwwk     ', '       kwrrrwk     ', '       kwwwwwk     ', '        kkkkk      ', '                   ', '   kkk       kkk   ', '   kwk       kwk   '], 6, 10, INK)
+OWN['own/spare-hand'] = draw(['kk k k', 'kwkwkw', 'kwwwwk', ' kwwk ', ' kwk  ', ' kwk  ', 'kwk   ', 'kwk   ', ' kk   '], 1, 19, {'k': (0, 0, 0), 'w': (226, 218, 196)})
+OWN['own/big-chin'] = draw(['k      k', 'kffffffk', 'kffkkffk', 'kffffffk', ' kffffk ', '  kkkk  '], 12, 8, INK)
+OWN['own/snow'] = draw(['        wwww        ', '      wwwwwwww      ', '     www ww www     ', '                    ', '                    ', '                    ', '                    ', '                    ', '                    ', '  wwww        wwww  ', ' wwwwww      wwwwww ', ' ww  w        w  ww '], 6, 0, {'w': (255, 255, 255)})
+def pane(lost=0):       # the knight in the window: a tall thin sheet of colored glass, with lead round every piece. It loses the gold, and then the blue
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); lead = (24, 20, 40, 255)
+    sky, sky2, red, red2, gold, gold2, skin, steel, steel2, green = [(a, b, c, 255) for a, b, c in ((66, 120, 206), (110, 170, 232), (206, 52, 48), (150, 28, 40), (250, 206, 74), (232, 160, 40), (244, 212, 176), (206, 216, 232), (160, 174, 200), (70, 150, 100))]
+    if lost < 2:
+        d.polygon([(7, 31), (7, 9), (10, 4), (16, 0), (21, 4), (24, 9), (24, 31)], fill=sky, outline=lead)
+        for a, b, c in ((8, 12, sky2), (21, 10, sky2), (8, 24, green), (21, 24, green), (20, 17, sky2), (8, 18, sky2)): d.rectangle((a, b, a + 2, b + 4), fill=c)
+        for a in ((7, 11, 11, 13), (7, 17, 11, 16), (20, 13, 24, 11), (20, 17, 24, 18), (7, 23, 10, 23), (21, 23, 24, 23), (11, 4, 13, 7), (20, 4, 18, 7)): d.line(a, fill=lead)
+    d.polygon([(10, 31), (9, 18), (12, 12), (19, 12), (22, 18), (21, 31)], fill=red, outline=lead); d.polygon([(10, 30), (10, 20), (12, 20), (12, 30)], fill=red2); d.polygon([(19, 30), (19, 20), (21, 20), (21, 30)], fill=red2)
+    d.rectangle((13, 14, 18, 22), fill=steel, outline=lead); d.rectangle((14, 17, 17, 17), fill=steel2); d.rectangle((13, 23, 15, 31), fill=steel2, outline=lead); d.rectangle((16, 23, 18, 31), fill=steel, outline=lead)
+    d.ellipse((12, 5, 19, 12), fill=skin, outline=lead); d.point([(14, 8), (17, 8)], fill=lead); d.line((15, 10, 16, 10), fill=lead)
+    if lost < 1:
+        d.ellipse((10, 0, 21, 8), outline=gold); d.arc((11, 3, 20, 14), 180, 360, fill=gold2)
+        d.ellipse((2, 11, 11, 20), fill=gold, outline=lead); d.ellipse((5, 14, 8, 17), fill=(255, 244, 190, 255)); d.line((3, 13, 5, 15), fill=gold2); d.line((9, 17, 10, 19), fill=gold2)
+    for y in range(3, 20): im.putpixel((26, y), lead); im.putpixel((27, y), red if y % 4 else red2); im.putpixel((28, y), lead)
+    im.putpixel((27, 2), lead); d.rectangle((24, 19, 30, 20), fill=lead); d.rectangle((26, 21, 28, 24), fill=steel2, outline=lead); d.line((20, 17, 25, 21), fill=lead); d.line((20, 18, 25, 22), fill=red); d.line((20, 19, 25, 23), fill=lead)
+    return im
+for i, n in enumerate(('pane', 'pane-less', 'pane-least')): OWN['own/' + n] = pane(i)
 names = []
-for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore'):
+for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

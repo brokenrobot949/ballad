@@ -11,7 +11,7 @@ import { int, pick } from './rng.js';
 export const titleOf = (h) => (TITLES.find((t) => t.id === h.title)?.how || '{n}').replace('{n}', h.name.trim());          // what the butler called you
 export const SPREAD = [3, 2, 1, 1, 0, -1];
 // A level here is worth two in the full rules, so level 10 is as high as anyone goes.
-const upTo = (h) => { const l = h.level || 1; return { l, full: l * 2, prof: 2 + Math.floor((l * 2 - 1) / 4), best: Math.min(2, Math.floor(l / 2)), next: Math.max(0, Math.min(3, l - 7)) }; };
+const upTo = (h) => { const l = h.level || 1; return { l, full: l * 2, prof: 2 + Math.floor((l * 2 - 1) / 4), best: Math.min(2, Math.floor(l / 2)), next: Math.max(0, Math.min(3, Math.floor(l / 2) - 2)) }; };          // so there's always something: your best ability at 2 and 4, your next best at 6, 8 and 10, and your training in between
 // From level 3, the attacks that cost nothing roll one more die.
 export const practiced = (h, m) => { const l = h.level || 1; return l >= 3 && l < 10 && m.use === 'action' && !!m.dmg && !m.cost && !m.once && !m.prop; };
 export const diceFor = (h, m) => (practiced(h, m) ? m.dmg.replace(/^\d+/, (n) => +n + 1) : m.dmg);
@@ -36,7 +36,7 @@ export function sheetOf(h) {
   order.forEach((a, i) => { mod[a] = SPREAD[i] + (i === 0 ? best : i === 1 ? next : 0); });
   const skills = [];
   for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
-  const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0);
+  const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0) + (h.prayer === 'strong' ? l : 0);
   const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
   const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
   return { mod, skills, hp, ac, prof, embers: 2 + l + (h.kept === 'flask' ? 1 : 0), moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };

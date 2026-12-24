@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I, are playable from start to finish. The title and all names are still working ones.
+Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. Two of the four realms of Act II (step 4) are made as well. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -164,7 +164,7 @@ Each step ends with something to play and a reason to stop or go on.
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
-4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first realm, the Last Shore, built and put online December 23, 2026.** Three realms to go: A Thousand Steps, the Dragon's Stair and Aldermark.
+4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first two realms, the Last Shore and A Thousand Steps, built and put online December 23, 2026.** Two realms to go: the Dragon's Stair and Aldermark.
 5. **Act III,** the endings, the last four classes and the shelf.
 
 ## What step 1 has in it
@@ -353,7 +353,39 @@ Built December 23, 2026. Who and why are in the spoilers file.
 
 On Hero the fights last about six rounds. The Keeper is the hardest: rogues and barbarians win nearly always, and the Circle of the Land druid (85) and Evoker wizard (87) find it hardest. As the fifth, sixth or seventh chapter it stays between 91 and 100. The Big Roll is everybody about two times in three, and falls flat about one time in sixteen.
 
-**Left for later:** each new realm needs two more old moves for every class, since the fourth uses up the ones there are.
+**The second realm: A Thousand Steps**
+
+| Page | What you do |
+| --- | --- |
+| The Bottom Step | Buy a ticket to see your own holy mountain, from somebody you've met before |
+| The Genuine Relics | A fight with a shop's worth of bones, all sold as yours |
+| What They Came For | **Three landings, two people on each.** You can stop for everybody, but every light you give away is an Ember you won't have at the top |
+| The Knight in the Window | A fight with a stained-glass window, which loses its colors as it breaks |
+| A Place All Ready | **Put four strips of paper in order,** find out what they say, keep one of three prayers for good, and sleep. A fifth old move |
+| Sir Aldous | The boss: the stone face off the front of the cathedral. He mends for as long as people are singing to him |
+| Four Hundred in the Dark | Decide what goes where the face was, then **the Big Roll,** a light passed from hand to hand |
+| The song | New verses, and **a gap in Chapter One's song gets filled in** |
+
+**New rules**
+
+- **A fifth old move** for every class: Indomitable, Knock Out, Spirit Guardians, Polymorph, Shrug It Off, Irresistible Dance, Call the Wolves and Deep Breath. Whichever realm comes second has it.
+- **A prayer to keep:** one more Hit Point a level, or a braver first attack in every fight, or half damage from the first hit in every fight. They come out within three wins in a hundred of each other.
+- **Giving lights away.** Three or more Embers given on the stairs earns Inspiration.
+- **A foe that mends** until you stop the singing. Once somebody's been down to half they'll go on listening to you, even if they mend.
+- **Something new every level.** Your second-best ability now goes up at levels 6, 8 and 10 (it was 8, 9 and 10), so no level is without a better number.
+- **Big Roll:** 54 is all thousand and 42 is half of the way, as Chapter Four. There are more people to help here, so it asks for more than the shore.
+
+**Wins in a hundred** (`node tools/sim.mjs 1000 diffS`), as Chapter Four:
+
+| | The bones | The window | Sir Aldous |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 98 | 95 | 96 |
+| Legend | 94 | 78 | 84 |
+
+On Hero the fights last between five and six rounds, and about seven as the last realm of the four. The Dawnkeeper cleric (85) and Chorus bard (86) find Sir Aldous hardest, and the Evoker wizard (87) and Circle of Shapes druid (87) the window. As the fifth, sixth or seventh chapter it stays between 94 and 100. The Big Roll is all thousand about half the time, and falls flat about one time in ten.
+
+**Left for later:** each new realm needs two more old moves for every class (`fourth` and `fifth` in `classes.js` are used up by the first two realms).
 
 ## Practical notes
 

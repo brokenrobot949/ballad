@@ -92,9 +92,23 @@ export const CAST = {
   keeper: ['cloak/yellow', ['base/human_male', '#d9a888'], 'legs/pants_black', 'boots/middle_brown_3', ['body/coat_black', '#d9a52a'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2'], 'own/muffler', 'own/souwester', 'own/mop'],
   old: ['cloak/gray', ['base/human_male', '#d9a888'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/shirt_check', '#6a8aa0'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2']],
   maud: [['monster/aquatic/kraken_head_old', '#9a74a4'], 'own/maud-eyes'],
+  // A Thousand Steps
+  jory: ['cloak/yellow', ['base/human_male', '#f2c8a4'], ['own/jug-ears', '#f2c8a4'], ['legs/leg_armor_1', '#d9b04a'], 'boots/middle_gray', ['body/plate', '#e0b84e'], ['hair/short_yellow', '#8a5427']],
+  joryVest: [['base/human_male', '#f2c8a4'], ['own/jug-ears', '#f2c8a4'], 'legs/pants_brown', 'boots/middle_gray', ['body/shirt_white_3', '#f0e8d8'], ['hair/short_yellow', '#8a5427']],
+  marrow: [['base/human_male', '#d99a6c'], 'legs/pants_black', 'boots/middle_brown', ['body/coat_black', '#7a4a6a'], ['beard/pj', '#2c2622'], 'head/turban_brown'],
+  relics: ['own/spare-hand', ['monster/undead/skeletons/skeleton_humanoid_large_old', '#efe4c8'], 'own/tags'], biscuit: ['monster/animals/jackal_new'],
+  dunnock: [['base/human_male', '#e0a080'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/coat_black', '#6a7a4a'], ['beard/short_white', '#8a5427'], 'head/cap_black_1', 'own/goose-held'], goose: ['own/goose'],
+  ambrose: ['cloak/gray', ['base/human_female', '#e8b898'], ['body/dress_white', '#7a5a92'], ['hair/knot_red', '#ece8ee'], 'own/bonnet'],
+  twins: [['base/halfling_female', '#c98a5e'], ['body/dress_white', '#c8403a'], ['hair/pigtails_brown', '#2c2622'], 'own/mitten'], twin2: [['base/halfling_female', '#c98a5e'], ['body/dress_white', '#3a6ab8'], ['hair/pigtails_brown', '#2c2622']],
+  mason: [['base/human_female', '#8c5631'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/leather_heavy', '#a89a88'], ['hair/knot_red', '#8a8078'], 'own/mallet'],
+  tally: [['base/elf_male', '#e8c0a0'], 'legs/pants_black', 'boots/middle_brown', ['body/shirt_vest', '#5a7a8a'], ['hair/short_white', '#8a7a6a'], 'own/spectacles', 'hand_left/misc/book_white'],
+  orrin: ['cloak/yellow', ['base/human_female', '#d9a888'], ['legs/leg_armor_1', '#d9b04a'], 'boots/middle_gray', ['body/plate', '#e0b84e'], ['hair/fem_white', '#dcdce4'], 'own/broom'],
+  plinth: [['base/gnome_male', '#f2c8a8'], ['body/robe_brown', '#8a6a4a'], ['beard/long_white', '#f4f0ea'], 'own/duster'], monk: [['base/human_male', '#c98a5e'], ['body/robe_brown', '#7a5a40']],
+  pane: ['own/pane'], paneLess: ['own/pane-less'], paneLeast: ['own/pane-least'], sheep: [['monster/animals/sheep', '#fbf6ea']],
+  aldousStone: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/big-chin', 'head/crown_gold_1', 'own/snow'], aldousClean: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/big-chin', 'head/crown_gold_1'],
   guest5: [['base/halfling_male', '#d5c8e6'], 'legs/pants_black', 'boots/middle_brown', 'body/robe_blue_white', ['hair/short_white', '#5a4a78']], guest6: [['base/demonspawn_red_female', '#a9a0d0'], 'body/robe_black_gold', ['hair/arwen', '#e4e0ee'], 'own/horns'],
 };
-// How some of them are drawn: pale (their color's gone) or ink (cut out of black paper).
-export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink' };
+// How some of them are drawn: pale (their color's gone) ink (cut out of black paper) or carved (out of a cathedral).
+export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink', aldousStone: 'carved', aldousClean: 'carved' };
 // What a hero wears until there's a class to dress them.
 export const PLAIN = ['legs/pants_brown', 'body/pj'];

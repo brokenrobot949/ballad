@@ -1,4 +1,4 @@
-// The page every chapter of Act II begins on: the map, and which corner of it you'll go to. The words are in data/act2.js, and each realm has pages of its own (shore.js).
+// The page every chapter of Act II begins on: the map, and which corner of it you'll go to. The words are in data/act2.js, and each realm has pages of its own (shore.js, steps.js).
 import { sheet, closeSheet, ic, snd } from './dom.js';
 import { stage } from '../stage/stage.js';
 import { audio } from '../audio.js';

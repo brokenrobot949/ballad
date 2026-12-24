@@ -14,8 +14,8 @@ const cutout = (map, o = {}) => paper(map, { alphaTest: 0.5, alphaToCoverage: tr
 
 // ---------------------------------------------------------------- a paper figure on a round card base
 class Mini {
-  constructor(stage, layers, { size = 1, color = '#8a6a48', stone = false, burned = false, night = false, fly = 0, pale = false, ink = false } = {}) {
-    this.night = night; this.pale = pale; this.ink = ink; this.s = stage; this.size = size; this.stone = stone; this.burned = burned; this.fly = fly; this.home = V(0, 0, 0); this.g = new THREE.Group(); this.body = new THREE.Group(); this.g.add(this.body);
+  constructor(stage, layers, { size = 1, color = '#8a6a48', stone = false, burned = false, night = false, fly = 0, pale = false, ink = false, carved = false } = {}) {          // stone: a statue, on a block. carved: made of stone, and walking about
+    this.night = night; this.carved = carved; this.pale = pale; this.ink = ink; this.s = stage; this.size = size; this.stone = stone; this.burned = burned; this.fly = fly; this.home = V(0, 0, 0); this.g = new THREE.Group(); this.body = new THREE.Group(); this.g.add(this.body);
     this.sway = Math.random() * 7; this.off = 0; this.flat = false; this.lay = 0;
     this.dress(layers); const r = 0.58 * Math.min(1.25, size) * (stone ? 1.15 : 1), h = stone ? 0.5 : 0.11;
     this.baseMat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
@@ -23,7 +23,7 @@ class Mini {
     this.body.position.set(0, this.lift, stone ? 0 : 0.16); this.body.rotation.x = stone ? 0 : -0.14; stage.world.add(this.g);
   }
   dress(layers) {
-    const f = figure(layers, { stone: this.stone, night: this.night, pale: this.pale, ink: this.ink }), k = 2.15 * this.size / 256, S = f.S * k; this.h = (f.foot * f.S - f.box[1]) * k; this.w = f.box[2] * k;
+    const f = figure(layers, { stone: this.stone || this.carved, night: this.night, pale: this.pale, ink: this.ink }), k = 2.15 * this.size / 256, S = f.S * k; this.h = (f.foot * f.S - f.box[1]) * k; this.w = f.box[2] * k;
     for (const c of [...this.body.children]) { this.body.remove(c); c.geometry.dispose(); c.material.map.dispose(); c.material.dispose(); }
     const geo = new THREE.PlaneGeometry(S, S); geo.translate(0, S / 2 - S * (1 - f.foot) - 0.03, 0);
     this.mat = this.burned ? cutout(texOf(f.flat), { color: 0x33200f }) : cutout(texOf(f.c)); this.mat.emissiveMap = this.mat.map; this.glow(); const back = new THREE.Mesh(geo, cutout(texOf(f.flat), { color: 0xcdbb98 })), front = new THREE.Mesh(geo, this.mat);

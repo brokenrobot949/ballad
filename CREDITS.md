@@ -13,7 +13,7 @@ available at https://creativecommons.org/licenses/by/4.0/legalcode. The rules ha
 
 - **Heroes, townsfolk and creatures**: Dungeon Crawl Stone Soup tiles, by the Dungeon Crawl Stone Soup artists. Public domain (CC0).
   https://opengameart.org/content/dungeon-crawl-32x32-tiles. Layered, recolored and given a paper edge by `js/stage/tex.js`.
-  The elf's ears, the orc's tusks, the tiefling's horns, the Snuffer's pole, the false chin, the big scissors, the banner and the lute, the bow tie, the ladle, the house on the crab, the mop, the sou'wester, the boat hats, Maud's face and a few other small things were drawn for this game.
+  The elf's ears, the orc's tusks, the tiefling's horns, the Snuffer's pole, the false chin, the big scissors, the banner and the lute, the bow tie, the ladle, the house on the crab, the mop, the sou'wester, the boat hats, Maud's face, the goose, the knight in the window, the bonnet, the broom, the feather duster and a few other small things were drawn for this game.
 - **Icons**: https://game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Recolored. By Lorc, Delapouite, Skoll,
   sbed, Felbrigg, DarkZaitzev, John Colburn (Badges), John Redman, Zeromancer, Caro Asercion, Cathelineau, Faithtoken and Sparker. The plain shield was drawn for this game.
 - **Scenery, the book, the cover, the dice, the app icon and the sharing picture** were drawn for this game, most of them by its own code.

@@ -3,6 +3,7 @@
 // each, count: a crowd that attacks as one. It gets weaker as it gets smaller, so its attacks say per (one die for every two of them, or for every one if it says every).
 // fades: takes your color. copy: does whatever you did last, with your dice. regen: Hit Points back at the start of its turn, unless it's burning or fire or light has just hit it.
 // later: what it does once it's Bloodied, in place of turns. shut: it goes indoors, and everything does half damage until its next turn. wise: use the same attack twice running and it's seen it.
+// flops: it's Prone afterward, whether it hit you or not. panes: a third of the way down it loses its last trick, and at two thirds the one before, but what's left hits harder. hymn: it only gets Hit Points back while they're singing.
 // reach 'far': it can do that from across the page. Otherwise it has to come to you, and a heavy one is wasted if you've stepped away.
 export const FOES = {
   goblin: { name: 'Grave Robber', kind: 'Goblin', it: 'it', spr: 'goblin', size: 0.92, color: '#5a3a30', hp: 36, ac: 13, reflex: 16, will: 13, atk: 5, first: 2,
@@ -92,6 +93,29 @@ export const FOES = {
       { name: 'A faceful of ink', dmg: '1d12', plus: 7, eats: true, reach: 'far', icon: 'droplet-splash' },
       { name: 'One arm', dmg: '1d12', plus: 8, icon: 'kraken-tentacle' },
       { name: 'A great big hug', dmg: '4d8', plus: 8, catches: true, heavy: true, icon: 'tentacles-barrier' },
+    ] },
+  relics: { name: 'The Relics', kind: 'The Relics', it: 'it', spr: 'relics', size: 1.7, color: '#8a7d62', hp: 116, ac: 14, reflex: 13, will: 13, atk: 16, first: 2,
+    turns: [
+      { name: 'Three left hands', dmg: '1d12', plus: 7, icon: 'skeletal-hand' },
+      { name: 'Somebody’s kneecap, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'knee-cap' },
+      { name: 'Falls on you, all of it', dmg: '4d8', plus: 6, prone: true, heavy: true, flops: true, icon: 'crossed-bones' },
+    ] },
+  pane: { name: 'The Window', kind: 'The Knight', it: 'it', spr: 'pane', size: 2.05, color: '#3a4a7a', hp: 108, ac: 15, reflex: 13, will: 12, atk: 14, first: 3, panes: true,
+    turns: [
+      { name: 'The red sword', dmg: '1d12', plus: 6, icon: 'shard-sword' },
+      { name: 'A piece of the sky, thrown', dmg: '1d10', plus: 6, reach: 'far', icon: 'cracked-glass' },
+      { name: 'The sun, out of its own hands', dmg: '4d8', plus: 6, heavy: true, icon: 'sun' },
+    ] },
+  aldous: { name: 'Sir Aldous', kind: 'Sir Aldous', it: 'him', he: true, spr: 'aldousStone', size: 2.7, color: '#6d6a72', hp: 122, ac: 14, reflex: 12, will: 11, atk: 15, first: -1, regen: 4, hymn: true,
+    turns: [
+      { name: 'One finger', dmg: '1d12', plus: 7, icon: 'pointing' },
+      { name: 'A gargoyle, thrown', dmg: '1d12', plus: 6, reach: 'far', icon: 'gargoyle' },
+      { name: 'Both hands, coming together', dmg: '4d8', plus: 7, prone: true, heavy: true, icon: 'prayer' },
+    ],
+    later: [
+      { name: 'Every prayer there ever was', dmg: '1d12', plus: 8, reach: 'far', icon: 'sonic-shout' },
+      { name: 'One finger', dmg: '1d12', plus: 8, icon: 'pointing' },
+      { name: 'Picks you up, to keep', dmg: '4d8', plus: 7, catches: true, heavy: true, icon: 'grab' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

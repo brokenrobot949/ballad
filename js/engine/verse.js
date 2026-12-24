@@ -3,16 +3,18 @@ import { VERSES } from '../../data/chapter1.js';
 import { VERSES as SECOND } from '../../data/chapter2.js';
 import { VERSES as THIRD } from '../../data/chapter3.js';
 import { VERSES as SHORE } from '../../data/shore.js';
+import { VERSES as STEPS } from '../../data/steps.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
 const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
-const REALM = { shore };          // chapters Four to Seven are wherever you went
+const REALM = { shore, steps };          // chapters Four to Seven are wherever you went
 export const verses = (run) => (run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
-export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
+const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
+export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, found: found(run), stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
 function opening(run) {
-  const t = run.tale, V = VERSES, out = [V.mountain, V.gap, V.opening], had = (id) => run.help.includes(id);
+  const t = run.tale, V = VERSES, out = [V.mountain, run.found ? STEPS.found : V.gap, V.opening], had = (id) => run.help.includes(id);
   if (t.tomb) out.push([...V.tomb[t.tomb.approach], ...V.tomb[t.tomb.end === 'beat' && t.tomb.rose ? 'rose' : t.tomb.end]]);
   const met = ['posy', 'keep', 'bram', 'mayor', 'pockets'].find((id) => had(id) && !(id === 'pockets' && t.tomb?.end === 'mercy')); if (run.done.includes('inn')) out.push([...V.town[met || 'none'], ...V.town[had('marlo') ? 'marlo' : 'laughed']]);
   if (t.lamps) out.push([...V.lamps[t.lamps.approach], ...V.lamps[t.lamps.end === 'lost' ? 'lost' : t.lamps.props.includes('lamp') ? 'lamp' : 'beat']]);
@@ -50,5 +52,15 @@ function shore(run) {
   if (said.why) out.push(V.name);
   if (t.maud) out.push([...V.maud[t.maud.approach], ...V.maud[t.maud.end]]);
   if (run.big) out.push([...V.boats[run.stand || 'keep'], ...V.boats[run.big.tier]]);
+  return out;
+}
+function steps(run) {
+  const V = STEPS, t = run.tale, said = run.said || {}, f = run.flags, out = [V.stairs], stop = (l) => [l[0], l[1].replace(/;$/, '.')];
+  if (t.bones) out.push([...V.bones[t.bones.approach], ...V.bones[t.bones.end]]);
+  const here = ['goose', 'knees', 'twins', 'mason', 'tally', 'down'].filter((id) => said[id]), kind = here.filter((id) => said[id].ok); if (here.length) out.push([...V.climb[kind[0] || 'none'], ...(kind[1] ? stop(V.climb[kind.at(-1)]) : V.climb.end)]);
+  if (t.glass) out.push([...V.glass[t.glass.approach], ...V.glass[t.glass.end]]);
+  if (f.strips) out.push(V.strips);
+  if (t.face) out.push([...V.face[t.face.approach], ...V.face[t.face.end]]);
+  if (run.big) out.push([...V.lights[run.stand || 'open'], ...V.lights[run.big.tier]]);
   return out;
 }

@@ -4,6 +4,7 @@
 import { SECOND } from './fights2.js';
 import { THIRD } from './fights3.js';
 import { SHORE } from './shore-fights.js';
+import { STEPS } from './steps-fights.js';
 const TOMB_WAYS = {
   sneak: { name: 'Creep up behind it', icon: 'footsteps', skill: 'stealth', target: 10, tags: ['bold'],
     yes: 'A hundred years dead and you can still cross a room. It never looks up.', no: 'You find the offering bowl with your foot. It rings like a dinner gong, and goes on ringing.',
@@ -127,6 +128,7 @@ export const FIGHTS = {
   ...SECOND,
   ...THIRD,
   ...SHORE,
+  ...STEPS,
 };
 // For anything a fight doesn't have its own words for. {They}, {they}, {them}, {their} and {re} suit whoever it is; {s} and {es} go on the end of what they do.
 export const LINES = {
@@ -140,6 +142,7 @@ export const LINES = {
   saved: ['You’re pulled back up.'], foeIn: ['It comes to you.'], wasted: ['It lands on nobody.'], eat: ['One of your Embers goes out.'], heavy: ['That one hurts.'], duck: ['You’re somewhere else.'], crit: ['There you are. There’s the one from the song.'], one: ['Best not to put that in the ballad.'], windup: ['Something big is coming next.'], trip: ['It trips.'],
   rage: ['Everything goes red, and extremely simple.', 'You take a deep breath, and let it out as a *noise*.'], rageEnd: ['You calm down. You ache all over.'], muse: ['You hum the next bit under your breath, and it helps.', 'You think of the tune, and your feet know what to do.'], heroism: ['You start humming the chorus. It’s the one with your name in.'], hearten: ['You’re still humming.'], goodberry: ['They taste of summer. You’d forgotten about summer.'],
   deflect: ['You turn it aside with the flat of your hand.', 'You very nearly *catch* it.'], cutting: ['You say something so rude that the book won’t print it.', 'You ask who does {their} hair.'], parry: ['You knock it wide. Most of it, anyway.'], allOfIt: ['None of it gets through.'], patience: ['You breathe in. You’ve got all the time in the world.'], waitForIt: ['You stand extremely still.'], birds: ['You’re nine wrens. You’re over there. You’re *you*.'],
+  indomitable: ['No. You’ve decided that that didn’t happen.', 'You simply won’t have it.'], guardians: ['They come out of your light one at a time, and stand all round you. You know some of the faces.'], aura: ['{They}{re} standing much too near your friends.', 'Somebody small and golden steps out, and gives {them} a good hard shove.'], sheepYes: ['There’s a *pop*. There’s a sheep.'], baa: ['“*Baa*,” it says, with feeling.', 'It eats a bit of the page.', 'It looks at its feet. There are twice as many as it’s used to.'], sheepEnd: ['There’s another *pop*. {They}{re} back, and there’s some wool in {their} mouth.'], wolves: ['You put your head back, and howl. Something a long way off says *yes?*', 'They come out of the edge of the page, low down, and go straight for the ankles.'],
   unseen: ['You think about not being there, and then you aren’t.'], barkskin: ['Your arms go rough, and knobbly, and extremely hard. A bird has a look at you.'], stepWind: ['You run up the air as if it’s got stairs in it, and come down over there.'], shut: ['It goes in, and shuts the door.'], both: ['It goes right over the pair of you.'],
   shape: ['You drop onto all fours, and there’s a great deal more of you.'], unshape: ['You get up on your back legs, and you’re you.'], worn: ['The bear’s had enough. You’re you again, on your hands and knees.'], tangled: ['Something green comes up through the paper, and takes hold.'], glowing: ['{They} light{s} up like a birthday cake.'], rattled: ['That one got through. {They}{re} still thinking about it.', '{They}{re} going to lie awake over that.'],
 };

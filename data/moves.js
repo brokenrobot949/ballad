@@ -2,6 +2,7 @@
 // use: action, bonus, free, or auto (offered when it would help). cost: Embers. vs: the foe's number to beat (ac, reflex, will). dmg: dice. add: ability bonus goes on the damage.
 // near: only reaches a foe that's close. push: sends it back out of reach. {m} in a text is the ability bonus.
 // reckless: advantage now, and it has advantage on you. rage: half damage, and 2 more on every swing. shape: you're a bear, with Hit Points of its own. shift: only while you're one. leap: gets you there. deflect: that much less damage.
+// again: roll to defend again, once a fight, with your level on top. aura: it takes this at the end of every turn that it's Near. sheep: how many turns it's one for. hush: the hymn stops.
 // rattle: disadvantage on its next attack. tangle, glow, hearten: how many turns. drink: you heal this as well. heals: exactly this much. gain: Embers back. tally: 1d8 more for each time it's hit you. chorus: 1d6 more for each friend.
 export const MOVES = {
   longsword: { near: true, name: 'Longsword', short: '1d8 + {m}', icon: 'broadsword', use: 'action', vs: 'ac', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {m} damage.' },
@@ -111,6 +112,14 @@ export const MOVES = {
   pickUp: { near: true, name: 'Pick it up and throw it', short: '3d6 + {m}, and it’s down', icon: 'throwing-ball', use: 'action', cost: 1, vs: 'ac', dmg: '3d6', add: true, prone: true, push: true, look: 'cut', text: '3d6 + {m} damage. It ends up Far, and Prone.' },
   unseen: { name: 'Invisibility', short: 'You’re hidden. No roll', icon: 'invisible', use: 'bonus', cost: 1, dark: 'unseen', hide: true, look: 'hide', text: 'You’re hidden, without a roll. Your next attack has advantage, and it can’t see you.' },
   barkskin: { name: 'Barkskin', short: '+2 to defend, all fight', icon: 'holy-oak', use: 'bonus', cost: 1, ward: 2, look: 'bless', text: '+2 to defend for the rest of the fight. Birds may take an interest.' },
+  indomitable: { name: 'Indomitable', short: 'Offered when it helps', icon: 'shield-echoes', use: 'auto', once: true, again: true, look: 'bless', text: 'Once in each fight, when you’re about to be hit: roll again, and add your level.' },
+  knockOut: { near: true, name: 'Knock it out', short: '2d6 + {m}, it loses a turn', icon: 'punch-blast', use: 'action', cost: 2, vs: 'ac', dmg: '2d6', add: true, sneak: true, stun: true, look: 'cut', text: '2d6 + {m} damage, and it loses its next turn. With advantage, 1d6 more.' },
+  guardians: { name: 'Spirit Guardians', short: '1d10 a turn, while it’s Near', icon: 'angel-outfit', use: 'action', cost: 2, aura: '1d10', look: 'bless', text: 'For the rest of the fight, it takes 1d10 radiant damage at the end of every turn that it’s Near you. They never miss.' },
+  polymorph: { name: 'Polymorph', short: 'It’s a sheep for 2 turns', icon: 'sheep', use: 'action', cost: 3, vs: 'will', sheep: 2, look: 'arcane', text: 'It’s a sheep. It loses its next two turns, and your attacks have advantage until it’s itself again.' },
+  shrug: { name: 'Shrug it off', short: 'Heal 2d10 + {m}', icon: 'muscle-up', use: 'bonus', cost: 2, heal: '2d10', plus: 'mod', look: 'heal', text: 'Get back 2d10 + {m} Hit Points. It wasn’t that bad, really.' },
+  dance: { name: 'Irresistible Dance', short: 'Restrained, 3 turns', icon: 'ballerina-shoes', use: 'bonus', cost: 1, vs: 'will', tangle: 3, look: 'song', text: 'It can’t stop dancing. Your attacks on it have advantage, and its attacks have disadvantage, for its next three turns.' },
+  wolves: { name: 'Call the wolves', short: '2d8 a turn, three turns', icon: 'wolf-howl', use: 'action', cost: 2, spirit: '2d8', look: 'vine', text: 'They bite it for 2d8 at the end of your next three turns. They never miss, and they don’t mind if you’re a bear.' },
+  breathe: { name: 'One good breath', short: 'Heal 1d8 + {m}, +1 Ember', icon: 'lungs', use: 'bonus', once: true, gain: 1, heal: '1d8', plus: 'mod', look: 'heal', text: 'Once in each fight: get back 1d8 + {m} Hit Points, and an Ember.' },
   stepWind: { name: 'Step of the Wind', short: 'Away, and hard to hit', icon: 'wingfoot', use: 'bonus', cost: 1, misty: 'stepWind', look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
 
   // a hundred years ago, at the height of your powers
@@ -154,6 +163,12 @@ export const MOVES = {
   bucket: { name: 'Kick the bucket', short: '3d6, and they slip', icon: 'empty-wood-bucket', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and they fall Prone.' },
   net: { name: 'Drop the net', short: 'They’re tangled, 2 turns', icon: 'fishing-net', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', tangle: 2, look: 'cut', text: 'Athletics or Acrobatics, Easy. 1d8 damage and they’re Restrained for two turns.' },
   horn: { name: 'Sound the foghorn', short: 'She loses a turn', icon: 'hunting-horn', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', stun: true, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d8 thunder damage and she’s Stunned, listening.' },
+  dog: { name: 'Whistle for the dog', short: 'It loses a leg, and a turn', icon: 'sniffing-dog', use: 'bonus', once: true, prop: true, skill: 'best', target: 10, dmg: '1d8', stun: true, look: 'cut', text: 'Persuasion or Intimidation, Easy. He’ll do anything for a bone. 1d8 damage and it’s Stunned.' },
+  stall: { name: 'Pull down the stall', short: '3d6, knocks it down', icon: 'price-tag', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and it falls Prone.' },
+  bigbell: { name: 'Swing on the bell rope', short: 'It hums, and loses a turn', icon: 'ringing-bell', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', stun: true, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d8 thunder damage and it’s Stunned.' },
+  pews: { name: 'Push over the pews', short: '3d6, knocks it down', icon: 'domino-tiles', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. All of them. 3d6 damage and it falls Prone.' },
+  choir: { name: 'Stop them singing', short: 'He stops mending', icon: 'sing', use: 'bonus', once: true, prop: true, skill: 'best', target: 10, hush: true, look: 'song', text: 'Persuasion or Intimidation, Easy. He doesn’t get any more Hit Points back.' },
+  icicles: { name: 'Kick the gutter', short: '4d6, all icicles', icon: 'icicles-fence', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '4d6', look: 'cut', text: 'Athletics or Acrobatics, Easy. 4d6 damage.' },
   lens: { name: 'Swing the light round', short: '4d6, right in the eye', icon: 'light-projector', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '4d6', look: 'holy', text: 'Athletics or Acrobatics, Easy. 4d6 radiant damage.' },
   potion: { name: 'Potion of Healing', short: 'Heal 2d4 + 2', icon: 'health-potion', use: 'bonus', once: true, heal: '2d4', plus: 2, look: 'heal', text: 'Get back 2d4 + 2 Hit Points. You’ve got one.' },
   warm: { name: 'Warm yourself up', short: 'Your color comes back', icon: 'candle-light', use: 'bonus', warm: true, look: 'heal', text: 'You stop being Faded.' },
@@ -173,6 +188,7 @@ export const CONDITIONS = {
   tangled: { name: 'Restrained', icon: 'curling-vines', text: 'Attacks against it have advantage, and its own have disadvantage.' },
   glow: { name: 'Glowing', icon: 'fairy-wand', text: 'Attacks against it have advantage.' },
   shut: { name: 'Shut in', icon: 'locked-door', text: 'It’s gone in, and shut the door. Everything does half damage until its next turn. Knocking it down opens the door.' },
+  sheep: { name: 'A sheep', icon: 'sheep', text: 'It loses its turns, and attacks against it have advantage.' },
   rage: { name: 'Raging', icon: 'enrage', text: '', you: 'Hits do half damage to you, and your axes do 2 more.' },
   open: { name: 'Reckless', icon: 'crossed-axes', text: '', you: 'You defend with disadvantage until your next turn.' },
 };
@@ -190,7 +206,9 @@ export const CARDS = {
   ankles: { who: 'pockets', name: 'Trip it', short: 'It falls Prone', icon: 'falling', prone: true, once: true },
   flourish: { who: 'dorrie', name: 'Flourish', short: '+1d4 to hit, next attack', icon: 'theater-curtains', flourish: true },
   sideBySide: { who: 'keeper', name: 'Shoulder to shoulder', short: 'Advantage, next attack', icon: 'three-friends', aim: 'Shoulder to shoulder' },
+  whichWay: { who: 'jory', name: 'Ask Jory', short: 'Advantage, next attack', icon: 'magnifying-glass', aim: 'Jory told you' },
+  bonk: { who: 'jory', name: 'Head down, and run', short: '1d6, knocks it down', icon: 'visored-helm', dmg: '1d6', prone: true, once: true },
   mindOut: { who: 'keeper', name: '“Mind out!”', short: 'The next hit misses you both', icon: 'dodge', cover: true, once: true },
   voice: { who: 'dorrie', name: 'The Voice', short: 'It’s Frightened, 2 turns', icon: 'shouting', fear: 2, once: true },
 };
-export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] }, keeper: { name: 'Your friend', cards: ['sideBySide', 'mindOut'] } };
+export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] }, keeper: { name: 'Your friend', cards: ['sideBySide', 'mindOut'] }, jory: { name: 'Jory', cards: ['whichWay', 'bonk'] } };

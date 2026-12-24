@@ -1,7 +1,8 @@
 // Act II: four realms, one in each corner of the map, in whatever order you like. Each is a chapter of its own (Four to Seven, by when you get to it), with a file of its own.
 // To add one: write its file the way shore.js is written, put it in REALM here, its fights in fights.js and its pages in js/ui/book.js. The map finds out by itself.
 import * as SHORE from './shore.js';
-export const REALM = { shore: SHORE };          // the ones that are written so far
+import * as STEPS from './steps.js';
+export const REALM = { shore: SHORE, steps: STEPS };          // the ones that are written so far
 export const CORNERS = ['shore', 'steps', 'stair', 'crown'];
 // The page every chapter in Act II begins on.
 export const PAGES = {
@@ -12,4 +13,5 @@ export const MAP = { hint: 'Tap a corner to see it. You can go to them in any or
 // Setting off.
 export const GOING = {
   shore: (x) => ['“That’s the one that knocked,” you say, and you put your finger on it. It’s warm.', `“I’ll *drive*,” says Dorrie, before anybody else can. Bram’s already packing sandwiches. They’re mushroom.${x.friend('pockets') ? ' Pockets has packed as well. It’s mostly spoons.' : ''} And Inky brings you the saucepan lid. “It’s a *lend*,” she says.`, 'The moths take you over the hills, and down the other side, and as far as the last tree. Then they stop. They can smell salt. They look at you, very sorry, and shake their heads.'],
+  steps: (x) => ['“There’s a *face* on it,” says Bram, with his nose nearly touching the paper. “Is that meant to be…?” Nobody answers him. Dorrie’s put a hand up to her own chin.', x.left.length > 3 ? '“They’ll be very *kind* to you,” says Lady Gloam. “I’d watch out for that.” Inky’s brought you the saucepan lid. “It’s a *lend*,” she says.' : '“They’ll be ever so *kind*,” says Dorrie. “That’s what worries me.”', 'It’s three days south, and it’s uphill for all of them. The moths don’t mind the cold. What they don’t like is the *singing*. You can hear it from the bottom of the mountain. It’s about you, and it’s got a horse in it.'],
 };
