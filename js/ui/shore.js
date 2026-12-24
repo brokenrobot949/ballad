@@ -6,7 +6,7 @@ import { stage } from '../stage/stage.js';
 import { wait, tween, ease } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { save, seed } from '../save.js';
-import { words, stand, helpers, fork, rap, callThem, keepIt, onward } from '../engine/story.js';
+import { words, stand, helpers, fork, rap, callThem, keepIt, left } from '../engine/story.js';
 import { figure } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
 import { PAGES, SPOTS, FORKS, KNOCK, NAMING, TRUTH, LETTER, KEPT, BOX, REST, STANDS, BIG, TOLD, HOOK } from '../../data/shore.js';
@@ -114,7 +114,7 @@ async function shine(next) {
   if (!gone()) verdict(next);
 }
 function verdict(next) { const r = run(), t = BIG.tiers.find((x) => x.id === r.big.tier); sheet(`<p class="chapter">You rolled ${r.big.total}</p><h2>${t.name}</h2>${story(t.text)}${button('Go on')}`, { on: () => { cast.old.hop(0.2); sheet(`${story(words(r, TOLD[r.stand || 'keep'][t.id]))}${button('Go on')}`, { on: () => round(next) }, { near: OUT, cls: 'end' }); } }, { near: OUT, cls: 'end' }); }
-async function round(next) { const gone = stale(); closeSheet(); for (const n of [50, 14, 50]) { if (gone()) return; stage.light(n); snd('slide'); await wait(520); } if (gone()) return; stage.light(24); sheet(`<h2>${HOOK.title}</h2>${story(words(run(), HOOK.text))}${button(`${ic('compass')} ${onward(run()) ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: OUT, cls: 'end' }); }
+async function round(next) { const gone = stale(); closeSheet(); for (const n of [50, 14, 50]) { if (gone()) return; stage.light(n); snd('slide'); await wait(520); } if (gone()) return; stage.light(24); sheet(`<h2>${HOOK.title}</h2>${story(words(run(), HOOK.text))}${button(`${ic('compass')} ${left(run()).length ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: OUT, cls: 'end' }); }
 export async function endShore() {
   const gone = stale(), t = run().big?.tier || 'most'; if (!stage.fleet?.length || stage.shut > 0.5 || !stage.fleet.every((b) => stage.cast.includes(b))) { closeSheet(); clear(); audio.music(t === 'one' ? 'tavern' : 'ending'); await turnTo(scenery(t), WIDE); if (gone()) return; await shoreline(t); if (gone()) return; } else audio.music(t === 'one' ? 'tavern' : 'ending');
   finale();

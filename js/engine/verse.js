@@ -6,12 +6,13 @@ import { VERSES as SHORE } from '../../data/shore.js';
 import { VERSES as STEPS } from '../../data/steps.js';
 import { VERSES as STAIR } from '../../data/stair.js';
 import { VERSES as CROWN } from '../../data/crown.js';
+import { VERSES as EIGHTH } from '../../data/chapter8.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
-const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
+const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('*', '').replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
 const REALM = { shore, steps, stair, crown };          // chapters Four to Seven are wherever you went
-export const verses = (run) => (run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
+export const verses = (run) => (run.chapter === 8 ? eighth : run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
 const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
 export const ballad = (run) => Array.from({ length: run.chapter }, (_, i) => i + 1).map((n) => verses(n === run.chapter ? run : { ...run, found: found(run), stand: '', said: {}, told: [], realm: '', ...run.past[n], chapter: n }));
@@ -43,6 +44,17 @@ function third(run) {
   if (t.butler) out.push([...V.butler[t.butler.approach], ...V.butler[t.butler.end]]);
   if (t.window) out.push([...V.window[t.window.approach], ...V.window[t.window.end]]);
   if (run.big) out.push([...V.fire[run.stand || 'tell'], ...V.fire[run.big.tier]]);
+  return out;
+}
+function eighth(run) {
+  const V = EIGHTH, t = run.tale, said = run.said || {}, f = run.flags, out = [V.last];
+  if (t.coat) out.push([...V.coat[t.coat.approach], ...V.coat[t.coat.end]]);
+  if (said.mat) out.push(V.mat[said.mat.ok ? 'ok' : 'no']);
+  if (f.table) out.push(V.table[f.table]);
+  if (said.business) out.push(V.asked[said.business.ok ? 'ok' : 'no']);
+  if (t.wool) out.push([...V.wool[t.wool.approach], ...V.wool[t.wool.end]]);
+  if (t.mare) out.push([...V.mare[t.mare.approach], ...V.mare[t.mare.end]]);
+  if (run.big) out.push([...V.over[run.stand || 'stay'], ...V.over[run.big.tier]]);
   return out;
 }
 function shore(run) {

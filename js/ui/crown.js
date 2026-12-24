@@ -6,7 +6,7 @@ import { stage } from '../stage/stage.js';
 import { wait, tween } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { save } from '../save.js';
-import { words, stand, helpers, pocket, robe, plead, borrow, panes, nextTo, rapAt, shutAll, shoutOut, onward } from '../engine/story.js';
+import { words, stand, helpers, pocket, robe, plead, borrow, panes, nextTo, rapAt, shutAll, shoutOut, left } from '../engine/story.js';
 import { sheetOf } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
 import { CAST } from '../../data/peoples.js';
@@ -149,7 +149,7 @@ function verdict(next) { const r = run(), t = BIG.tiers.find((x) => x.id === r.b
 // Back up on the roof afterwards, with nobody else about.
 async function view(next) {
   const gone = stale(), r = run(); closeSheet(); clear(); await turnTo('highroof', WIDE); if (gone()) return; things([['spyglass', 1.25, -1.15, { s: 0.92 }], ['tibbox', -1.1, -0.95, { s: 0.72 }]]); const h = heroAt(-1.1, -0.85), t = folk('tib', -0.1, 0.05); h.home.y += 0.46; await arrive([h, t]); if (gone()) return; const d = stage.put('duckie:lit', -0.75, 0.35, { s: 0.5 }); d.enter(0); d.bright(0.7); stage.light(18);
-  sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${onward(run()) ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: WIDE, cls: 'end' });
+  sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${left(run()).length ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: WIDE, cls: 'end' });
 }
 export async function endCrown() {
   const gone = stale(), t = run().big?.tier || 'nextdoor'; audio.music('ending'); if (stage.id !== t || stage.shut > 0.5 || !cast.ada || !stage.cast.includes(cast.ada)) { closeSheet(); clear(); await turnTo(t, WIDE); if (gone()) return; await nest(t); if (gone()) return; } finale();

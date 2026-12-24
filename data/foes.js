@@ -164,6 +164,30 @@ export const FOES = {
       { name: 'Adds it up, twice', dmg: '2d8', plus: 4, icon: 'abacus' },
       { name: 'It all comes due', dmg: '4d8', plus: 5, prone: true, heavy: true, icon: 'scroll-unfurled' },
     ] },
+  // Chapter Eight. mends: it gets this many Hit Points back instead of hitting you, unless it's Prone or Restrained. holes: 1 less Armor, until the end of the fight. as: whatever she's come as
+  coat: { name: 'The Coat', kind: 'The Coat', it: 'it', spr: 'coat', size: 2.7, color: '#8d8a94', hp: 136, ac: 13, reflex: 12, will: 12, atk: 11, first: 0,
+    turns: [
+      { name: 'A sleeve, with nobody’s arm in it', dmg: '4d12', plus: 32, reach: 'far', icon: 'wool' },
+      { name: 'Gets up', mends: 12, icon: 'sunrise' },
+      { name: 'Lies down on everything', dmg: '8d8', plus: 42, catches: true, flops: true, heavy: true, icon: 'night-sleep' },
+    ] },
+  wool: { name: 'Clothes Moths', kind: 'Clothes Moths', it: 'them', many: true, spr: 'woolmoth', size: 1.05, color: '#a8a2b4', fly: 0.55, hp: 0, each: 34, count: 4, ac: 14, reflex: 13, will: 11, atk: 11, first: 2,
+    turns: [
+      { name: 'Munch', per: 'd8', dmg: '2d8', plus: 24, holes: true, icon: 'shark-bite' },
+      { name: 'Wind you up in your own thread', per: 'd6', dmg: '2d6', plus: 20, catches: true, reach: 'far', icon: 'rope-coil' },
+      { name: 'All of them, on you, at once', dmg: '6d8', plus: 34, holes: true, heavy: true, icon: 'butterfly' },
+    ] },
+  mare: { name: 'The Night Mare', kind: 'The Night Mare', it: 'her', she: true, spr: 'mare', size: 2.3, color: '#2a2438', hp: 192, ac: 14, reflex: 13, will: 12, atk: 12, first: 3,
+    turns: [
+      { name: 'Hooves', dmg: '4d12', plus: 32, as: true, icon: 'horseshoe' },
+      { name: 'Teeth', dmg: '4d12', plus: 32, as: true, icon: 'horse-head' },
+      { name: 'Straight over the top of you', dmg: '8d8', plus: 42, prone: true, heavy: true, icon: 'horseshoe' },
+    ],
+    later: [
+      { name: 'It’s very close in here', dmg: '5d8', plus: 36, fades: true, reach: 'far', icon: 'coffin' },
+      { name: 'Hooves, in the dark', dmg: '4d12', plus: 34, reach: 'far', icon: 'horseshoe' },
+      { name: 'The lid comes down', dmg: '8d8', plus: 46, prone: true, heavy: true, icon: 'coffin' },
+    ] },
 };
 // How hard the fights are. It only changes the other side.
 export const DIFF = { story: { name: 'Story', hp: 0.7, atk: -2, text: 'Foes are weaker. For the tale.' }, hero: { name: 'Hero', hp: 1, atk: 0, text: 'You’ll win most of the time, and feel it.' }, legend: { name: 'Legend', hp: 1.25, atk: 2, text: 'For people who like the word “lost”.' } };

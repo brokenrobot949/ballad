@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js, data/steps.js, data/stair.js and data/crown.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js, data/steps.js, data/stair.js, data/crown.js and data/chapter8.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -203,8 +203,54 @@ def interest(red=False, small=False):       # a hundred years of bills, with nou
     for x, y in ((8, 5), (12, 4), (22, 6), (4, 21), (27, 20), (5, 28), (26, 28)): d.point([(x, y), (x + 1, y), (x + 2, y + 1)], fill=mark)
     return im
 OWN['own/interest'] = interest(); OWN['own/interest-red'] = interest(True); OWN['own/interest-small'] = interest(small=True)
+def mare():       # the Night Mare: a big black horse, with the sky in her, and somebody's very bad plaits
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, hide, lit, deep, mane, pale, star = C(12, 9, 28), C(46, 42, 82), C(78, 72, 130), C(30, 26, 56), C(140, 128, 208), C(196, 188, 240), C(255, 246, 208)
+    d.polygon([(26, 11), (29, 13), (31, 20), (30, 28), (27, 25), (27, 18)], fill=mane, outline=ln); d.line((28, 15, 29, 24), fill=pale)          # her tail
+    for x, k in ((13, deep), (23, deep)): d.polygon([(x, 19), (x + 4, 19), (x + 3, 30), (x, 30)], fill=k, outline=ln)
+    d.ellipse((8, 9, 28, 22), fill=hide, outline=ln); d.line((13, 10, 24, 10), fill=lit); d.line((11, 11, 13, 10), fill=lit)
+    for x in (9, 20): d.polygon([(x, 19), (x + 4, 19), (x + 3, 30), (x, 30)], fill=hide, outline=ln); d.line((x + 1, 21, x + 1, 27), fill=lit); d.rectangle((x, 29, x + 3, 31), fill=pale, outline=ln)
+    for x in (14, 24): d.rectangle((x, 29, x + 3, 31), fill=mane, outline=ln)
+    d.polygon([(8, 17), (6, 9), (8, 3), (13, 3), (17, 11), (13, 18)], fill=hide, outline=ln); d.polygon([(0, 10), (1, 7), (6, 3), (10, 2), (11, 7), (6, 10), (3, 12), (1, 12)], fill=hide, outline=ln)          # neck, and head
+    d.polygon([(8, 3), (8, 0), (11, 3)], fill=hide, outline=ln); d.line((2, 8, 6, 5), fill=lit); d.point([(1, 10), (2, 10)], fill=ln); d.rectangle((5, 5, 7, 7), fill=star); d.point((5, 6), fill=ln); d.point((6, 6), fill=ln)
+    for x, y in ((11, 2), (13, 5), (15, 8), (17, 11)): d.ellipse((x - 1, y - 1, x + 3, y + 3), fill=mane, outline=ln); d.point((x + 1, y), fill=pale)
+    for x, y in ((13, 14), (18, 13), (22, 16), (16, 18), (25, 14), (10, 9), (20, 20), (12, 21)): d.point((x, y), fill=star)
+    d.point([(17, 13), (19, 13), (18, 12), (18, 14)], fill=pale); return im
+OWN['own/mare'] = mare()
+def coat():       # the sun's coat, with nobody in it
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, wool, lit, dim, gold, pale, brass = C(38, 34, 48), C(148, 144, 158), C(186, 182, 194), C(110, 106, 124), C(240, 188, 72), C(255, 226, 136), C(250, 206, 90)
+    for m in (0, 1):
+        f = lambda pts: [(31 - x, y) if m else (x, y) for x, y in pts]
+        d.polygon(f([(9, 5), (5, 8), (0, 18), (4, 22), (7, 18), (10, 13)]), fill=wool, outline=ln); d.polygon(f([(0, 18), (4, 22), (3, 24), (0, 21)]), fill=gold, outline=ln); d.line(f([(4, 11), (2, 16)]), fill=lit)          # a sleeve, and nobody's arm in it
+        d.point(f([(5, 14), (6, 14), (5, 15), (6, 15), (4, 14)]), fill=gold); d.point(f([(5, 13), (4, 15), (6, 16)]), fill=ln)
+    d.polygon([(9, 4), (22, 4), (25, 14), (27, 30), (24, 29), (21, 31), (18, 29), (15, 31), (12, 29), (8, 31), (4, 30), (6, 14)], fill=wool, outline=ln)
+    d.polygon([(11, 3), (20, 3), (18, 9), (16, 17), (13, 9)], fill=gold, outline=ln); d.line((15, 5, 15, 12), fill=pale); d.line((17, 5, 16, 11), fill=pale)          # what's inside it
+    d.polygon([(10, 2), (8, 7), (11, 11), (15, 17), (13, 8), (12, 3)], fill=lit, outline=ln); d.polygon([(21, 2), (23, 7), (20, 11), (16, 17), (18, 8), (19, 3)], fill=lit, outline=ln)
+    d.line((16, 18, 16, 28), fill=ln); d.line((8, 15, 7, 26), fill=lit); d.line((23, 15, 24, 26), fill=dim); d.line((13, 20, 12, 27), fill=dim)
+    d.ellipse((12, 17, 17, 22), fill=brass, outline=ln); d.point([(14, 19), (15, 20)], fill=ln); d.point((13, 18), fill=pale)          # the one button
+    d.rectangle((7, 21, 11, 26), fill=C(122, 96, 116), outline=ln); d.rectangle((9, 23, 11, 25), fill=C(92, 116, 132)); d.point([(7, 20), (11, 27), (6, 24)], fill=pale)          # a patch, with a patch on it
+    d.rectangle((19, 22, 24, 23), fill=dim, outline=ln); d.polygon([(20, 22), (20, 18), (23, 17), (23, 22)], fill=C(250, 244, 226), outline=ln); d.point([(21, 19), (22, 20), (21, 21)], fill=C(120, 90, 90))          # and a list in the pocket
+    return im
+OWN['own/coat'] = coat()
+def woolmoth():       # a clothes moth, as big as a sheep, and about the same to stroke
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, fluff, lit, dim, wing, wing2, spot, white = C(44, 36, 56), C(222, 212, 200), C(248, 242, 232), C(176, 164, 160), C(150, 138, 164), C(190, 178, 196), C(96, 82, 116), C(255, 255, 255)
+    for m in (0, 1):
+        f = lambda pts: [(31 - x, y) if m else (x, y) for x, y in pts]; e = lambda x, y, w, h: ((31 - x - w, y, 31 - x, y + h) if m else (x, y, x + w, y + h))
+        d.polygon(f([(12, 13), (7, 3), (2, 1), (0, 5), (1, 12), (6, 17), (12, 18)]), fill=wing, outline=ln); d.polygon(f([(12, 18), (5, 18), (2, 22), (4, 27), (9, 26), (13, 22)]), fill=wing2, outline=ln)
+        d.ellipse(e(3, 5, 4, 5), fill=wing2, outline=spot); d.point(f([(5, 7), (5, 8), (6, 22), (7, 22)]), fill=spot); d.line(f([(9, 9), (11, 14)]), fill=wing2)
+        d.line(f([(13, 6), (11, 2), (9, 0)]), fill=ln); d.point(f([(10, 3), (12, 1), (8, 2)]), fill=ln)          # feelers
+        d.line(f([(13, 25), (12, 29)]), fill=ln)
+    for x, y, r in ((16, 22, 5), (13, 21, 3), (19, 21, 3), (16, 26, 3), (13, 17, 3), (19, 17, 3)): d.ellipse((x - r, y - r, x + r - 1, y + r - 1), fill=fluff, outline=ln)
+    d.ellipse((11, 15, 20, 28), fill=fluff); d.point([(13, 20), (17, 22), (15, 25), (18, 18), (13, 24)], fill=lit); d.point([(14, 22), (18, 25), (16, 19)], fill=dim)
+    d.ellipse((10, 5, 21, 16), fill=lit, outline=ln)
+    for x in (11, 16): d.ellipse((x, 7, x + 4, 12), fill=white, outline=ln); d.rectangle((x + 2, 9, x + 2, 10), fill=ln)
+    d.rectangle((14, 14, 17, 15), fill=ln); d.point([(14, 14), (17, 14)], fill=white); return im
+OWN['own/woolmoth'] = woolmoth()
+OWN['own/suitcase'] = draw(['    kkk    ', '   k   k   ', 'kkkkkkkkkkk', 'kobbbobbbok', 'kobwwobrbok', 'kobwwobrbok', 'kobbbobbbok', 'kobbbobbbok', 'kkkkkkkkkkk'], 20, 21, INK)
 names = []
-for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair', 'crown'):
+for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair', 'crown', 'chapter8'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

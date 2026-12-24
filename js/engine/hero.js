@@ -6,6 +6,7 @@ import { MOVES } from '../../data/moves.js';
 import { PATHS } from '../../data/paths.js';
 import { BOXES, TITLES } from '../../data/chapter3.js';
 import { KEPT } from '../../data/shore.js';
+import { SHAPES } from '../../data/chapter8.js';
 import { int, pick } from './rng.js';
 
 export const titleOf = (h) => (TITLES.find((t) => t.id === h.title)?.how || '{n}').replace('{n}', h.name.trim());          // what the butler called you
@@ -65,7 +66,7 @@ export function figure(h) {
   if (c && p.hair && L.hat >= 0) out.push(c.hats[L.hat]);
   if (p.plain) out.push(...p.plain);
   if (c && KEPT[h.kept]?.wear) out.push(...KEPT[h.kept].wear);          // something a friend saved for you
-  if (c) out.push(...(path.hold || c.hold));
+  if (c) out.push(...(path.hold || c.hold).map((l) => (SHAPES[h.shape] ? [Array.isArray(l) ? l[0] : l, SHAPES[h.shape].tint] : l)));          // whatever you carry changes color, once it's made up its mind
   return out;
 }
 

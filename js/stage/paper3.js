@@ -135,6 +135,7 @@ export const PAGES3 = {
   },
 };
 PAGES3.dinner = PAGES3.window;
+export { toad, lily, arch, panels, drape };          // paper8.js goes back to the same house
 
 // ---------------------------------------------------------------- things that stand up by themselves
 const table = (s, bare) => { if (bare) { s.rect(6, 42, 648, 20, '#8a5e36', { edge: 2 }); for (const x of [30, 214, 430, 612]) s.rect(x, 60, 17, 92, '#7a5030', { edge: 1.4 }); } else { s.cut((g) => { g.moveTo(4, 44); g.lineTo(656, 44); g.lineTo(650, 150); for (let i = 0; i < 13; i++) g.quadraticCurveTo(650 - i * 49 - 24, i % 2 ? 158 : 142, 650 - (i + 1) * 49, 150); g.closePath(); }, '#fbf4e4', { edge: 2 }); for (let i = 1; i < 13; i++) s.line([[i * 50, 50], [i * 50 - 4, 142]], 'rgba(120,100,90,.18)', 4); }

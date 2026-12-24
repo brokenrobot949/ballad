@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. The title and all names are still working ones.
+Design draft 5, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 has begun: Chapter Eight, the first of Act III. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -165,7 +165,7 @@ Each step ends with something to play and a reason to stop or go on.
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
-5. **Act III,** the endings, the last four classes and the shelf.
+5. **Act III,** the endings, the last four classes and the shelf. **Chapter Eight built and put online December 24, 2026.**
 
 ## What step 1 has in it
 
@@ -456,7 +456,46 @@ On Hero the fights last between five and a half and six rounds, and up to eight 
 
 **All four, in any order:** in eight different orders, every fight stays between 97 and 100 on Hero.
 
-**Left for later:** Act III. Chapters Eight to Ten, the endings, the last four classes, and a shelf for finished ballads.
+## What Act III has in it so far
+
+**Chapter Eight,** for a hero who has been to all four realms. It carries straight on from whichever came last.
+
+- **Three fights,** each with four ways in, two pull tabs and three endings.
+- **A dinner party.** Six guests, one from every place you've been, and nobody will start until they're sitting in the right order. Tap two people and they swap. Ten of the 720 orders are right, and after three tries somebody sorts it out for you. Then there are four courses and six people, so you can't talk to them all.
+- **A long night's rest,** with everybody to say good night to, an eighth old move, and a look at your weapon.
+- **A choice** with no roll, and a Big Roll with more dice than ever: between 13 and 26.
+
+**New rules**
+
+- **An eighth old move** for every class: Survivor, Thief’s Reflexes, Sunburst, Power Word Stun, Persistent Rage, Prismatic Spray, Earthquake, Quivering Palm.
+- **What your weapon's become.** It depends on how you've ended your fights, all the way through the book. *Keen:* the attacks that cost nothing do 3 more damage. *Kind:* you have advantage when you talk somebody round in a fight. *Mended:* once in each fight, when you drop to half, you get 20 Hit Points back. It changes color on the figure, and it's on the character sheet.
+- **It gets back up.** One foe mends itself on some turns instead of hitting you. Knock it down or tangle it up first, and it can't.
+- **Holes.** Some hits cost you 1 Armor until the end of the fight, up to 3.
+- **Something you've met before.** The boss borrows from the bosses you've already faced. If you made friends with one, you can say so, with no roll. If you beat it, it's an easy roll, and if it beat you, a harder one.
+
+**Wins in a hundred,** for heroes who've been to all four realms:
+
+| | First fight | Second fight | The boss |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 100 | 99 | 98 |
+| Legend | 97 | 93 | 87 |
+
+On Hero the fights last between five and just over six rounds. The Shapes druid has the hardest time: 88 in the second and third fights on Hero, and about 58 on Legend. The Big Roll comes out best a bit less than half the time, in the middle a third of the time, and worst one time in five.
+
+**Dodging works again.** Armor hardly grows as you go up levels, but the foes' aim had been getting better every chapter. So the roll to defend, which ought to be half the fun, had nearly stopped mattering. In Chapter Eight the foes miss more and hurt more. How many blows a sensible player dodges on Hero:
+
+| Chapter | Dodged |
+| --- | --- |
+| One | 55 to 60 in a hundred |
+| Two | 41 to 47 |
+| Three | 17 to 23 |
+| Four to Seven | 8 to 22 |
+| Eight | 33 to 49 |
+
+Chapters Three to Seven are still as they were. Putting them right means new numbers for fifteen fights, and it's Rob's choice.
+
+**Left for later:** Chapters Nine and Ten, the endings, the last four classes, and a shelf for finished ballads.
 
 ## Practical notes
 

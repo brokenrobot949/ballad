@@ -6,7 +6,7 @@ import { stage } from '../stage/stage.js';
 import { wait } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { save } from '../save.js';
-import { words, stand, helpers, gifts, carry, setOff, treasure, onward } from '../engine/story.js';
+import { words, stand, helpers, gifts, carry, setOff, treasure, left } from '../engine/story.js';
 import { sheetOf } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
 import { PAGES, SPOTS, ITEMS, TOWN, TREASURE, GIFT, REST, YEARS, TRUTH, STANDS, BIG, TOLD, HOOK } from '../../data/stair.js';
@@ -108,7 +108,7 @@ async function lull(next) {
   stage.light(t === 'sound' ? 16 : 24); await wait(900); if (!gone()) verdict(next);
 }
 function verdict(next) { const r = run(), t = BIG.tiers.find((x) => x.id === r.big.tier); sheet(`<p class="chapter">You rolled ${r.big.total}</p><h2>${t.name}</h2>${story(t.text)}${button('Go on')}`, { on: () => { cast.hero.walk(0.5, 0.35); sheet(`${story(words(r, TOLD[r.stand || 'turns'][t.id]))}${button('Go on')}`, { on: () => view(next) }, { near: { x: 1.2, half: 2.7, top: 3.6, front: 3.2, back: -2 }, cls: 'end' }); } }, { near: TOP, cls: 'end' }); }
-function view(next) { const r = run(); snd('slide'); sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${onward(run()) ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: WIDE, cls: 'end' }); }
+function view(next) { const r = run(); snd('slide'); sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${left(run()).length ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: WIDE, cls: 'end' }); }
 export async function endStair() {
   const gone = stale(), t = run().big?.tier || 'winks'; audio.music('ending'); if (stage.id !== t || stage.shut > 0.5 || !cast.harriet || !stage.cast.includes(cast.harriet)) { closeSheet(); clear(); await turnTo(t, TOP); if (gone()) return; await nest(t); if (gone()) return; } finale();
 }
