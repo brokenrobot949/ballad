@@ -20,8 +20,10 @@ export function turnChapter(run) {
   if (n === 1) { if (h.includes('posy')) helps(start, 'posy'); if (h.includes('mayor') || h.includes('town') || was.big?.tier === 'day') helps(start, 'restwell'); }
   if (n === 2) { for (const id of ['restwell', 'troll', 'ward', 'nine']) if (h.includes(id)) helps(start, id); if (was.big?.tier === 'blaze') helps(start, 'highmarch'); }
   if (n >= 3) { for (const id of [...LONG, ...Object.values(REALM).flatMap((R) => R.CARRY || [])]) if (h.includes(id)) helps(start, id); if (h.includes('gloam')) helps(start, 'court'); }
+  if (n === 8) for (const id of ['mare', 'inky', 'both', 'farmer', 'moths8']) if (h.includes(id)) helps(start, id);
   start.start = structuredClone(start); return start;
 }
+const LATE = { feet: 'foothill', doubts: 'doubts9', wind: 'wind9' };          // who you can make friends with, going up
 const LONG = ['restwell', 'highmarch', 'court'];          // whole towns, which stay on your side for good
 // Which realms you've been to, which are left, and which of those are written.
 export const been = (run) => [...Object.values(run.past || {}).map((p) => p.realm), run.realm].filter(Boolean);
@@ -62,6 +64,7 @@ export function absorb(run, b) {
   if (b.id === 'slayer' && b.end !== 'lost') { helps(run, 'harriet'); if (b.end === 'mercy') helps(run, 'gerald'); } if (b.id === 'ingle' && b.end === 'mercy') helps(run, 'ingle');
   if (b.id === 'arm' && b.end !== 'lost') { helps(run, 'ada'); if (b.end === 'mercy') helps(run, 'arm'); } if (b.id === 'justice' && b.end !== 'lost') { helps(run, 'penny'); if (b.end === 'mercy') helps(run, 'justice'); } if (b.id === 'interest' && b.end === 'mercy') helps(run, 'interest');
   if (b.id === 'coat' && b.end !== 'lost') { helps(run, 'farmer'); if (b.end === 'mercy') helps(run, 'coat'); } if (b.id === 'wool' && b.end === 'mercy') helps(run, 'moths8'); if (b.id === 'mare' && b.end === 'mercy') helps(run, 'mare');
+  if (b.end === 'mercy' && LATE[b.id]) helps(run, LATE[b.id]);
   if (b.id === 'hill') { if (b.end !== 'lost') helps(run, 'hill'); if (t.props.includes('bell')) helps(run, 'bell'); }
 }
 
@@ -97,7 +100,7 @@ export function lift(run, id) {                                          // a fl
 }
 
 // ---------------------------------------------------------------- the camp
-export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 7 ? c.eighth : []), ...(run.chapter > 6 ? c.seventh : []), ...(run.chapter > 5 ? c.sixth : []), ...(run.chapter > 4 ? c.fifth : []), ...(run.chapter > 3 ? c.fourth : []), ...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
+export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 8 ? c.ninth : []), ...(run.chapter > 7 ? c.eighth : []), ...(run.chapter > 6 ? c.seventh : []), ...(run.chapter > 5 ? c.sixth : []), ...(run.chapter > 4 ? c.fifth : []), ...(run.chapter > 3 ? c.fourth : []), ...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
 export function learn(run, id) { if (run.hero.learned.length >= run.chapter || !lessons(run).includes(id)) return false; if (run.chapter > 3) makeRoom(run.hero, id); run.hero.learned = [...run.hero.learned, id]; return true; }
 // Something you've only just remembered ought to be to hand, so an older one goes back in the bag. You can always swap them.
 function makeRoom(h, id) { if (roomy(id)) return; const list = readied(h).filter((m) => !roomy(m)); if (list.length < READY) { if (h.ready?.length) h.ready = [...list, id]; return; } const out = [...CLASSES[h.cls].spareMoves, ...h.learned].find((m) => list.includes(m)) || list.at(-1); h.ready = [...list.filter((m) => m !== out), id]; }
@@ -141,6 +144,10 @@ export function shutAll(run) { if (!run.flags.square) run.flags.panes = 0; }
 export function shoutOut(run) { const f = run.flags; if (!f.square) { f.square = 'shout'; f.panes = 511; } return f.square; }
 // Dinner. Six people in a row, and each of them would rather. rule: whoever's cross about it. After three tries your friend comes round and does it.
 export function seat(run, row) { const f = run.flags, T = book(run).TABLE; if (f.table) return { how: f.table }; const cross = T.rules.find((r) => r.bad(row)); run.row = [...row]; if (!cross) { run.insp = true; return { how: f.table = 'open' }; } f.seated = (f.seated || 0) + 1; if (f.seated > 2) return { how: f.table = 'late', rule: cross }; return { how: 'no', rule: cross }; }
+// Going up in the pitch black, you're a lamp the better for everybody who tells you something.
+export const wicks = (run) => { const B = book(run).BLACK; return B ? B.first + Object.keys(book(run).SPOTS).filter((id) => run.said?.[id]?.ok).length : 4; };
+// What the pair of you said, a hundred years ago, and it's all come apart. Put each bit with its answer. After three wrong ones somebody does it from memory.
+export function echo(run, a, b) { const f = run.flags, E = book(run).ECHO; if (f.echoes) return f.echoes; if ((f.heard || []).includes(a)) return 'no'; if (a === b) { f.heard = [...(f.heard || []), a]; if (f.heard.length < E.pairs.length) return 'yes'; run.insp = true; return f.echoes = 'open'; } f.misheard = (f.misheard || 0) + 1; return f.misheard > 2 ? (f.echoes = 'late') : 'no'; }
 export const courses = (run) => Object.keys(book(run).SPOTS).filter((id) => run.done.includes(id)).length;          // one chat to a course
 // Whatever you've carried all this way has been watching how things end. Mostly kindly, mostly not, or with you flat on your back.
 export function forge(run) {

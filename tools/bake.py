@@ -248,6 +248,55 @@ def woolmoth():       # a clothes moth, as big as a sheep, and about the same to
     for x in (11, 16): d.ellipse((x, 7, x + 4, 12), fill=white, outline=ln); d.rectangle((x + 2, 9, x + 2, 10), fill=ln)
     d.rectangle((14, 14, 17, 15), fill=ln); d.point([(14, 14), (17, 14)], fill=white); return im
 OWN['own/woolmoth'] = woolmoth()
+def foothill():       # a hill, with its feet out from under the grass, and they're cold
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, grass, lit, dim, rock, skin, warm, blue, gorse, wool, white = C(30, 40, 34), C(104, 140, 84), C(146, 178, 104), C(78, 108, 74), C(134, 130, 126), C(222, 180, 164), C(240, 206, 188), C(140, 152, 204), C(238, 200, 74), C(244, 240, 230), C(255, 255, 255)
+    for x in (8, 19): d.rectangle((x, 20, x + 4, 28), fill=skin, outline=ln); d.line((x + 1, 21, x + 1, 26), fill=warm)          # shins
+    d.polygon([(1, 22), (2, 15), (6, 8), (11, 3), (16, 1), (21, 4), (26, 10), (29, 16), (31, 22), (26, 24), (22, 22), (17, 24), (12, 22), (7, 24)], fill=grass, outline=ln)
+    d.polygon([(6, 9), (11, 4), (16, 2), (18, 4), (12, 8), (7, 14), (4, 18), (3, 16)], fill=lit); d.polygon([(23, 9), (28, 17), (29, 21), (25, 22), (22, 20), (25, 16)], fill=dim)
+    d.polygon([(20, 6), (24, 9), (25, 12), (21, 10)], fill=rock, outline=ln)
+    for x, y in ((5, 19), (9, 21), (24, 20), (27, 20), (18, 21), (14, 21)): d.line((x, y, x, y + 1), fill=lit)
+    for x, y in ((10, 6), (22, 14), (26, 17), (4, 17)): d.point([(x, y), (x + 1, y), (x, y + 1)], fill=gorse); d.point((x + 1, y + 1), fill=dim)
+    for x in (8, 15): d.ellipse((x, 11, x + 5, 16), fill=white, outline=ln); d.rectangle((x + 1, 14, x + 2, 15), fill=ln)          # looking at its feet
+    d.line((8, 9, 11, 8), fill=ln); d.line((17, 8, 20, 9), fill=ln); d.line([(11, 20), (12, 19), (14, 19), (15, 20)], fill=ln)
+    d.ellipse((15, 0, 20, 3), fill=wool, outline=ln); d.point([(14, 1), (14, 2)], fill=ln)          # a sheep, up on the top
+    for x in (0, 16):          # the feet. They're blue at the ends
+        d.polygon([(x + 5, 24), (x + 12, 24), (x + 15, 28), (x + 15, 31), (x, 31), (x, 27)], fill=skin, outline=ln); d.line((x + 6, 25, x + 11, 25), fill=warm); d.line((x + 5, 26, x + 12, 26), fill=warm)
+        for a, z in ((1, 4), (6, 7), (9, 10), (12, 13)): d.rectangle((x + a, 28, x + z, 30), fill=blue); d.line((x + a, 28, x + z, 28), fill=warm); d.point((x + a, 29), fill=white)
+        for q in (5, 8, 11, 14): d.line((x + q, 28, x + q, 31), fill=ln)
+    return im
+def wind():       # the North Wind, out of the corner of an old map
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, face, lit, dim, blush, hair, hair2, puff, white = C(48, 62, 92), C(196, 214, 232), C(228, 238, 246), C(158, 180, 208), C(226, 164, 180), C(244, 246, 250), C(196, 206, 226), C(232, 242, 250), C(255, 255, 255)
+    for x, y, r in ((27, 7, 4), (29, 13, 3), (28, 19, 4), (26, 25, 4), (22, 4, 4), (16, 3, 4), (11, 5, 3), (21, 28, 3)): d.ellipse((x - r, y - r, x + r, y + r), fill=hair, outline=ln)          # a good deal of cloud
+    for x, y, r in ((26, 8, 3), (27, 19, 3), (25, 24, 3), (21, 5, 3), (16, 5, 3)): d.ellipse((x - r, y - r, x + r, y + r), fill=hair2)
+    d.ellipse((8, 5, 27, 27), fill=face, outline=ln); d.ellipse((11, 7, 22, 14), fill=lit)
+    d.ellipse((7, 14, 18, 26), fill=lit, outline=ln); d.ellipse((9, 17, 15, 23), fill=blush); d.point([(10, 18), (11, 17)], fill=white)          # the cheek that you can see best
+    d.ellipse((18, 15, 26, 25), fill=dim); d.ellipse((19, 16, 25, 23), fill=blush)
+    d.polygon([(4, 16), (8, 15), (9, 19), (8, 22), (4, 21), (3, 18)], fill=C(206, 128, 150), outline=ln); d.rectangle((3, 18, 4, 19), fill=ln)          # lips
+    d.polygon([(7, 9), (10, 10), (10, 15), (6, 14), (5, 12)], fill=lit, outline=ln)          # a nose that could open letters
+    for x in (11, 18): d.ellipse((x, 9, x + 4, 13), fill=white, outline=ln); d.rectangle((x + 1, 11, x + 2, 12), fill=ln)
+    d.line((10, 8, 14, 6), fill=ln); d.line((11, 7, 15, 6), fill=ln); d.line((18, 6, 23, 8), fill=ln); d.line((18, 7, 22, 8), fill=ln)
+    for y, a in ((16, 0), (19, 0), (22, 1)): d.line((a, y, 2, y), fill=puff)
+    d.point([(0, 13), (1, 14), (0, 25), (1, 24)], fill=white); return im
+def yeti():       # Mrs. Thaw, in her apron
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, fur, lit, dim, skin, apron, trim, spot, bun, white = C(58, 66, 92), C(226, 234, 242), C(250, 252, 255), C(178, 192, 214), C(140, 160, 196), C(196, 84, 88), C(250, 236, 214), C(236, 150, 140), C(204, 214, 228), C(255, 255, 255)
+    for x in (9, 17): d.polygon([(x, 24), (x + 6, 24), (x + 7, 31), (x - 1, 31)], fill=fur, outline=ln); d.line((x, 31, x + 6, 31), fill=skin)
+    for m in (0, 1):
+        f = lambda pts: [(31 - x, y) if m else (x, y) for x, y in pts]
+        d.polygon(f([(8, 11), (3, 14), (0, 21), (1, 26), (5, 26), (6, 21), (9, 17)]), fill=fur, outline=ln); d.line(f([(4, 15), (2, 21)]), fill=lit); d.polygon(f([(0, 24), (5, 24), (4, 28), (1, 28)]), fill=skin, outline=ln)
+        d.point(f([(2, 23), (4, 22), (3, 19)]), fill=dim)
+    d.polygon([(8, 10), (23, 10), (26, 18), (25, 27), (22, 28), (19, 27), (16, 29), (13, 27), (10, 28), (6, 27), (6, 18)], fill=fur, outline=ln)
+    d.polygon([(11, 13), (20, 13), (21, 18), (23, 27), (8, 27), (10, 18)], fill=apron, outline=ln); d.line((8, 26, 23, 26), fill=trim); d.line((10, 18, 21, 18), fill=trim); d.point([(12, 21), (16, 23), (20, 21), (13, 24), (19, 24), (13, 15), (18, 15)], fill=spot)
+    d.rectangle((13, 20, 18, 23), fill=trim, outline=ln)
+    d.ellipse((12, 0, 19, 5), fill=bun, outline=ln); d.line((11, 2, 20, 3), fill=ln)          # her hair's up, with a spoon through it
+    d.ellipse((8, 2, 23, 14), fill=fur, outline=ln); d.line((11, 4, 15, 3), fill=lit); d.ellipse((10, 5, 21, 13), fill=skin)
+    for x in (11, 17): d.ellipse((x, 6, x + 3, 9), fill=white); d.rectangle((x + 1, 7, x + 2, 8), fill=ln)
+    d.point([(15, 9), (16, 9)], fill=ln); d.line([(13, 11), (14, 12), (17, 12), (18, 11)], fill=ln); d.point([(14, 11), (17, 11)], fill=white); d.point([(11, 10), (20, 10)], fill=C(214, 160, 176))
+    for x, y in ((8, 14), (23, 14), (7, 20), (24, 20), (9, 5), (22, 5)): d.point((x, y), fill=dim)
+    return im
+OWN['own/foothill'] = foothill(); OWN['own/wind'] = wind(); OWN['own/yeti'] = yeti()
 OWN['own/suitcase'] = draw(['    kkk    ', '   k   k   ', 'kkkkkkkkkkk', 'kobbbobbbok', 'kobwwobrbok', 'kobwwobrbok', 'kobbbobbbok', 'kobbbobbbok', 'kkkkkkkkkkk'], 20, 21, INK)
 names = []
 for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair', 'crown', 'chapter8'):

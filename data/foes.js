@@ -188,6 +188,30 @@ export const FOES = {
       { name: 'Hooves, in the dark', dmg: '4d12', plus: 34, reach: 'far', icon: 'horseshoe' },
       { name: 'The lid comes down', dmg: '8d8', plus: 46, prone: true, heavy: true, icon: 'coffin' },
     ] },
+  // Chapter Nine. lifts: it's got one foot in the air, so knock it down now and it goes right over. doubts: a hit leaves one on your back. snuffs: a hit puts your lamp out. seeks: it's after your light, and it goes past you if there isn't one
+  foothill: { name: 'A Foothill', kind: 'The Foothill', it: 'it', spr: 'foothill', size: 3.1, color: '#6f8a5a', hp: 146, ac: 13, reflex: 11, will: 13, atk: 11, first: 0,
+    turns: [
+      { name: 'Stubs a toe on you', dmg: '4d12', plus: 50, reach: 'far', icon: 'barefoot' },
+      { name: 'Scrunches them up', dmg: '4d12', plus: 48, catches: true, icon: 'foot-trip' },
+      { name: 'Puts its foot down', dmg: '8d8', plus: 60, lifts: true, prone: true, heavy: true, icon: 'stomp' },
+    ] },
+  doubts: { name: 'Second Thoughts', kind: 'Second Thoughts', it: 'them', many: true, spr: 'doubt', size: 1, color: '#8d8f9a', hp: 0, each: 28, count: 5, ac: 13, reflex: 13, will: 12, atk: 11, first: 3,
+    turns: [
+      { name: '“Are you <i>sure?</i>”', per: 'd8', dmg: '3d8', plus: 48, doubts: true, reach: 'far', icon: 'conversation' },
+      { name: 'Climbs on your back', per: 'd8', dmg: '3d8', plus: 48, doubts: true, catches: true, icon: 'shadow-follower' },
+      { name: 'Everything you’ve ever done, in order', dmg: '7d8', plus: 58, doubts: true, heavy: true, icon: 'tally-mark-5' },
+    ] },
+  wind: { name: 'The North Wind', kind: 'The North Wind', it: 'it', spr: 'wind', size: 3, color: '#a9c4d8', fly: 0.6, hp: 188, ac: 14, reflex: 13, will: 12, atk: 12, first: 2,
+    turns: [
+      { name: 'A good hard puff', dmg: '4d12', plus: 50, snuffs: true, reach: 'far', icon: 'wind-slap' },
+      { name: 'Straight in the face', dmg: '4d12', plus: 52, shoves: true, icon: 'windsock' },
+      { name: 'Every candle on the cake', dmg: '8d8', plus: 62, seeks: true, snuffs: true, reach: 'far', heavy: true, icon: 'candles' },
+    ],
+    later: [
+      { name: 'The one it was saving', dmg: '8d8', plus: 66, seeks: true, snuffs: true, reach: 'far', heavy: true, icon: 'candles' },
+      { name: 'Down the back of your neck', dmg: '4d12', plus: 52, snuffs: true, reach: 'far', icon: 'wind-slap' },
+      { name: 'Blows you into a drift', dmg: '4d12', plus: 52, catches: true, reach: 'far', icon: 'snowflake-1' },
+    ] },
 };
 // How hard the fights are. It only changes the other side.
 export const DIFF = { story: { name: 'Story', hp: 0.7, atk: -2, text: 'Foes are weaker. For the tale.' }, hero: { name: 'Hero', hp: 1, atk: 0, text: 'You’ll win most of the time, and feel it.' }, legend: { name: 'Legend', hp: 1.25, atk: 2, text: 'For people who like the word “lost”.' } };

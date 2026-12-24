@@ -127,6 +127,7 @@ export const CAST = {
   bramWig: [['base/human_male', '#d99a6c'], 'legs/pants_brown', 'boots/middle_brown_3', 'body/sam', ['beard/short_white', '#c96a2a'], 'own/wig', 'hand_right/misc/lantern'], bramMop: [['base/human_male', '#d99a6c'], 'legs/pants_brown', 'boots/middle_brown_3', 'body/sam', ['beard/short_white', '#c96a2a'], 'own/mop', 'hand_right/misc/lantern'],
   enid: [['base/halfling_female', '#d9a07a'], ['body/dress_white', '#f0ece0'], ['hair/pigtails_brown', '#4a3020'], 'own/night-candle'],
   justice: [['cloak/white', '#f0ece4'], ['base/human_female', '#f2eee6'], ['body/dress_white', '#f6f3ec'], ['hair/fem_white', '#dcd8d0'], 'own/blindfold', ['hand_right/great_sword', '#e6e8ee'], 'own/balance'], justiceSees: [['cloak/white', '#f0ece4'], ['base/human_female', '#f2eee6'], ['body/dress_white', '#f6f3ec'], ['hair/fem_white', '#dcd8d0'], ['hand_right/great_sword', '#e6e8ee'], 'own/balance'],
+  foothill: ['own/foothill'], wind: ['own/wind'], thaw: ['own/yeti'], doubt: [['base/human_male', '#9a9ca6'], ['legs/pants_black', '#8a8c96'], ['body/coat_black', '#a4a6b0'], ['hair/long_white', '#b0b2bc']],
   coat: ['own/coat'], woolmoth: ['own/woolmoth'], mare: ['own/mare'], farmer: [['base/human_male', '#e0a080'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/shirt_white_3', '#b8574a'], ['beard/short_white', '#d9b070'], 'head/straw'],
   keeperIn: ['cloak/yellow', ['base/human_male', '#d9a888'], 'legs/pants_black', 'boots/middle_brown_3', ['body/coat_black', '#d9a52a'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2'], 'own/muffler'],
   keeperHome: ['cloak/yellow', ['base/human_male', '#d9a888'], 'legs/pants_black', 'boots/middle_brown_3', ['body/coat_black', '#d9a52a'], 'gloves/glove_brown', ['hair/long_white', '#eeeae2'], 'own/muffler', 'own/souwester', 'own/suitcase'],
@@ -135,6 +136,6 @@ export const CAST = {
   guest5: [['base/halfling_male', '#d5c8e6'], 'legs/pants_black', 'boots/middle_brown', 'body/robe_blue_white', ['hair/short_white', '#5a4a78']], guest6: [['base/demonspawn_red_female', '#a9a0d0'], 'body/robe_black_gold', ['hair/arwen', '#e4e0ee'], 'own/horns'],
 };
 // How some of them are drawn: pale (their color's gone) ink (cut out of black paper) or carved (out of a cathedral).
-export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink', aldousStone: 'carved', aldousClean: 'carved' };
+export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink', doubt: 'carved', aldousStone: 'carved', aldousClean: 'carved' };
 // What a hero wears until there's a class to dress them.
 export const PLAIN = ['legs/pants_brown', 'body/pj'];

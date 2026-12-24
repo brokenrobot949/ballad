@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 5, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 has begun: Chapter Eight, the first of Act III. The title and all names are still working ones.
+Design draft 6, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 has begun: Chapters Eight and Nine, the first two of Act III. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -165,7 +165,7 @@ Each step ends with something to play and a reason to stop or go on.
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
-5. **Act III,** the endings, the last four classes and the shelf. **Chapter Eight built and put online December 24, 2026.**
+5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight and Nine built and put online December 24, 2026.**
 
 ## What step 1 has in it
 
@@ -492,10 +492,35 @@ On Hero the fights last between five and just over six rounds. The Shapes druid 
 | Three | 42 to 46 | 18 to 24 |
 | Four to Seven | 39 to 60 | 7 to 24 |
 | Eight | 33 to 49 | the same |
+| Nine | 36 to 48 | built this way |
 
 Those fifteen are about as hard to win as they were on Hero, tried on the same heroes with the old numbers and the new. Foes hit about half as hard again when they do hit. The Shapes druid loses a little by it (about 94 wins in a hundred, from 97), and Legend is a few wins in a hundred harder in the later realms.
 
-**Left for later:** Chapters Nine and Ten, the endings, the last four classes, and a shelf for finished ballads.
+**Chapter Nine,** for a hero who has finished Eight. It's the climb back up the mountain, in the dark.
+
+- **Three fights,** each with four ways in, two pull tabs and three endings. One of them has five foes at once.
+- **A walk with four lamps.** Each lamp shows you one person's face, and there are five or six people there, so you can't talk to them all. Everybody who tells you something is one more lamp for the last fight.
+- **An old conversation that's come apart.** Match five things you said with five answers. After three wrong goes somebody does it from memory.
+- **A long night's rest,** with a ninth old move and everybody to talk to.
+- **A choice** with no roll, and a Big Roll with between 12 and 26 dice.
+
+**New rules in Nine**
+
+- **A ninth old move** for every class: Heroic Warrior, Stroke of Luck, Holy Aura, Foresight, Indomitable Might, Power Word Heal, Storm of Vengeance, Heightened Focus.
+- **On one leg.** One foe lifts a foot before its biggest attack. Knock it down then, and it goes right over: that attack never comes, and it loses its next turn as well.
+- **On your back.** Some hits leave something clinging to you, which takes 1 off your attacks, up to 3. Shaking them off takes your bonus action.
+- **A lamp to look after.** The boss blows it out, and in the dark you attack with disadvantage. Lighting another is free while you have one. But its biggest attacks go for the light, so you can pinch it out yourself and let them go past.
+
+**Wins in a hundred,** for heroes who've finished Chapter Eight:
+
+| | First fight | Second fight | The boss |
+| --- | --- | --- | --- |
+| Hero | 96 | 95 | 95 |
+| Legend | 86 | 83 | 80 |
+
+On Hero the first two last nearly five rounds and the boss six and a half. The Shapes druid has the hardest time again: about 74 with the boss. The Big Roll comes out best about two times in five, in the middle a third of the time, and worst one time in four.
+
+**Left for later:** Chapter Ten, the endings, the last four classes, and a shelf for finished ballads.
 
 ## Practical notes
 
