@@ -6,7 +6,7 @@ import { stage } from '../stage/stage.js';
 import { wait } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { save } from '../save.js';
-import { words, stand, helpers, climbOn, climbed, lay, answer } from '../engine/story.js';
+import { words, stand, helpers, climbOn, climbed, lay, answer, onward } from '../engine/story.js';
 import { figure, sheetOf } from '../engine/hero.js';
 import { keepsVow } from '../engine/battle.js';
 import { PEOPLES } from '../../data/peoples.js';
@@ -106,7 +106,7 @@ async function shine(next) {
   if (up(t, 'his') && cast.aldous) { const a = cast.aldous; a.leave().then(() => a.hide?.()); delete cast.aldous; } stage.lid = place(t); snd('land'); await wait(1200); if (!gone()) verdict(next);
 }
 function verdict(next) { const r = run(), t = BIG.tiers.find((x) => x.id === r.big.tier); sheet(`<p class="chapter">You rolled ${r.big.total}</p><h2>${t.name}</h2>${story(t.text)}${button('Go on')}`, { on: () => { sheet(`${story(words(r, TOLD[r.stand || 'open'][t.id]))}${button('Go on')}`, { on: () => view(next) }, { near: UP, cls: 'end' }); } }, { near: TALL, cls: 'end' }); }
-function view(next) { const r = run(); snd('slide'); sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${HOOK.go}`)}`, { on: next }, { near: WIDE, cls: 'end' }); }
+function view(next) { const r = run(); snd('slide'); sheet(`<h2>${HOOK.title}</h2>${story(words(r, HOOK.text))}${button(`${ic('compass')} ${onward(run()) ? HOOK.go : 'Go on'}`)}`, { on: next }, { near: WIDE, cls: 'end' }); }
 export async function endSteps() {
   const gone = stale(), t = run().big?.tier || 'half'; if (stage.id !== t || !stage.lid || stage.shut > 0.5 || !cast.plinth || !stage.cast.includes(cast.plinth)) { closeSheet(); clear(); audio.music(t === 'few' ? 'tavern' : 'ending'); await turnTo(t, WIDE); if (gone()) return; await steps(t); if (gone()) return; } else audio.music(t === 'few' ? 'tavern' : 'ending');
   finale();

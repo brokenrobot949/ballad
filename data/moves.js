@@ -4,6 +4,7 @@
 // reckless: advantage now, and it has advantage on you. rage: half damage, and 2 more on every swing. shape: you're a bear, with Hit Points of its own. shift: only while you're one. leap: gets you there. deflect: that much less damage.
 // nod, care: how many of its turns it's half asleep for (it has disadvantage), or being careful for (half damage). haste: how many turns you get another action. deathWard: you don't go down. refill: Embers back.
 // again: roll to defend again, once a fight, with your level on top. aura: it takes this at the end of every turn that it's Near. sheep: how many turns it's one for. hush: the hymn stops.
+// blind: how many turns it can't see for (attacks on it have advantage, and its own have disadvantage). tough: how many turns hits do half to you. rub: whatever's been growing goes back to nothing.
 // rattle: disadvantage on its next attack. tangle, glow, hearten: how many turns. drink: you heal this as well. heals: exactly this much. gain: Embers back. tally: 1d8 more for each time it's hit you. chorus: 1d6 more for each friend.
 export const MOVES = {
   longsword: { near: true, name: 'Longsword', short: '1d8 + {m}', icon: 'broadsword', use: 'action', vs: 'ac', dmg: '1d8', add: true, look: 'cut', text: '1d8 + {m} damage.' },
@@ -130,6 +131,15 @@ export const MOVES = {
   animate: { name: 'Animate Objects', short: '2d6 a turn, three turns', icon: 'spoon', use: 'bonus', cost: 2, spirit: '2d6', look: 'song', text: 'Whatever’s lying about gets up, and joins in. 2d6 damage at the end of this turn and the next two. It never misses.' },
   iceStorm: { name: 'Ice Storm', short: '5d8, and it falls down', icon: 'ice-bolt', use: 'action', cost: 2, vs: 'reflex', dmg: '5d8', half: true, prone: true, fells: true, look: 'thunder', text: '5d8 damage from hailstones as big as cabbages. Half if you miss. It falls Prone either way.' },
   focus: { name: 'Perfect Focus', short: 'Get 3 Embers back', icon: 'meditation', use: 'free', once: true, refill: 3, look: 'surge', text: 'Once in each fight: breathe out, and get 3 Embers back.' },
+  // and at the seventh
+  studied: { name: 'Studied Attacks', short: 'Miss, then advantage', icon: 'on-target', use: 'auto', look: 'cut', text: 'It’s always on. Whenever you miss, your next attack has advantage.' },
+  dirt: { near: true, name: 'Dirt in its eyes', short: 'It can’t see, 2 turns', icon: 'dust-cloud', use: 'bonus', cost: 1, vs: 'reflex', blind: 2, look: 'cut', text: 'It’s Blinded. Your attacks on it have advantage, and its attacks have disadvantage, for its next two turns.' },
+  heal: { name: 'Heal', short: 'Heal 5d8 + {m}', icon: 'heart-plus', use: 'bonus', cost: 3, heal: '5d8', plus: 'mod', look: 'heal', text: 'Get back 5d8 + {m} Hit Points, all in one go.' },
+  ray: { name: 'Disintegrate', short: '9d8 + 9, or nothing', icon: 'disintegrate', use: 'action', cost: 3, vs: 'reflex', dmg: '9d8', plus: 9, look: 'ray', text: '9d8 + 9 force damage. It does nothing at all if you miss, except to the wall.' },
+  relentRage: { name: 'Relentless Rage', short: 'You get straight back up', icon: 'enrage', use: 'auto', look: 'bless', text: 'It’s always on. Once in each fight, if you go down while you’re Raging, you don’t. You’re on a quarter of your Hit Points instead.' },
+  holdStill: { name: 'Hold Monster', short: 'It loses a turn', icon: 'imprisoned', use: 'bonus', cost: 2, vs: 'will', stun: true, look: 'song', text: 'It can’t move at all. It loses its next turn, and your attacks have advantage until then.' },
+  sunbeam: { name: 'Sunbeam', short: '6d8, and it can’t see', icon: 'sunbeams', use: 'action', cost: 3, vs: 'reflex', dmg: '6d8', half: true, blind: 2, look: 'holy', text: '6d8 radiant damage, and it’s Blinded for two turns. Half damage if you miss, and it only blinks.' },
+  stoneSkin: { name: 'Superior Defense', short: 'Half damage, 3 turns', icon: 'yin-yang', use: 'bonus', cost: 2, tough: 3, look: 'bless', text: 'Until the start of your third turn from now, everything that hits you does half damage.' },
   jar: { name: 'Open the jar', short: '3d6, and it burns', icon: 'mason-jar', use: 'bonus', once: true, vs: 'reflex', dmg: '3d6', half: true, burn: true, look: 'breath', text: 'It’s Ingle’s breath. 3d6 fire damage and it burns. Half if you miss. Once a fight.' },
   stepWind: { name: 'Step of the Wind', short: 'Away, and hard to hit', icon: 'wingfoot', use: 'bonus', cost: 1, misty: 'stepWind', look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
 
@@ -193,6 +203,13 @@ export const MOVES = {
   flat: { name: 'Show her Mister Flat', short: 'Half damage, 3 attacks', icon: 'rabbit', use: 'bonus', once: true, prop: true, skill: 'best', target: 10, care: 3, kindly: 'She’s got Mister Flat', look: 'heal', text: 'Persuasion or Intimidation, Easy. Her next three attacks do half damage, and she’s easier to talk to.' },
   pillow: { name: 'Throw the pillow', short: '1d6, puts her off', icon: 'feather', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d6', rattle: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 1d6 damage, and her next attack has disadvantage.' },
   lens: { name: 'Swing the light round', short: '4d6, right in the eye', icon: 'light-projector', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '4d6', look: 'holy', text: 'Athletics or Acrobatics, Easy. 4d6 radiant damage.' },
+  // and Aldermark's
+  crank: { name: 'Stamp on the handle', short: 'It loses a turn', icon: 'clockwork', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', stun: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. Everything goes backward, and so does Sergeant Boot. 1d8 damage and it’s Stunned.' },
+  laundry: { name: 'Let down the washing', short: 'It’s tangled, 2 turns', icon: 'rope-coil', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', tangle: 2, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d6 damage, and it’s Restrained for its next two turns.' },
+  pan: { name: 'Jump on the scales', short: '3d6, knocks her down', icon: 'scales', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. The other pan comes up. 3d6 damage and she falls Prone.' },
+  blindfold: { near: true, name: 'Take off the blindfold', short: 'Half damage, 3 attacks', icon: 'blindfold', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, care: 3, kindly: 'She’s seen your face', look: 'heal', text: 'Athletics or Acrobatics, Easy. Her next three attacks do half damage, and she’s easier to talk to.' },
+  nought: { name: 'Rub out a nought', short: '3d6, and it’s small again', icon: 'pencil', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', rub: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage, and it goes right back to what it was before it grew.' },
+  coal: { name: 'Open the coal hatch', short: '3d6, knocks it down', icon: 'stone-pile', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '3d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 3d6 damage and it falls Prone.' },
   potion: { name: 'Potion of Healing', short: 'Heal 2d4 + 2', icon: 'health-potion', use: 'bonus', once: true, heal: '2d4', plus: 2, look: 'heal', text: 'Get back 2d4 + 2 Hit Points. You’ve got one.' },
   warm: { name: 'Warm yourself up', short: 'Your color comes back', icon: 'candle-light', use: 'bonus', warm: true, look: 'heal', text: 'You stop being Faded.' },
   breakFree: { name: 'Break free', short: 'Get out from under it', icon: 'breaking-chain', use: 'bonus', skill: 'nimble', target: 10, free: true, look: 'cut', text: 'Athletics or Acrobatics, Easy.' },
@@ -213,6 +230,8 @@ export const CONDITIONS = {
   shut: { name: 'Shut in', icon: 'locked-door', text: 'It’s gone in, and shut the door. Everything does half damage until its next turn. Knocking it down opens the door.' },
   nod: { name: 'Nodding off', icon: 'night-sleep', text: 'Its attacks have disadvantage, so you defend with advantage.' },
   care: { name: 'Careful', icon: 'rabbit', text: 'It’s being careful. Its attacks do half damage.' },
+  blind: { name: 'Blinded', icon: 'blindfold', text: 'It can’t see. Attacks against it have advantage, and its own have disadvantage.' },
+  tough: { name: 'Set like stone', icon: 'yin-yang', text: '', you: 'Hits do half damage to you.' },
   sheep: { name: 'A sheep', icon: 'sheep', text: 'It loses its turns, and attacks against it have advantage.' },
   rage: { name: 'Raging', icon: 'enrage', text: '', you: 'Hits do half damage to you, and your axes do 2 more.' },
   open: { name: 'Reckless', icon: 'crossed-axes', text: '', you: 'You defend with disadvantage until your next turn.' },
@@ -235,7 +254,9 @@ export const CARDS = {
   bonk: { who: 'jory', name: 'Head down, and run', short: '1d6, knocks it down', icon: 'visored-helm', dmg: '1d6', prone: true, once: true },
   inTheWay: { who: 'snib', name: 'Get in its way', short: 'Advantage, next attack', icon: 'dragon-head', aim: 'Snib’s in the way' },
   smoke: { who: 'snib', name: 'Smoke', short: 'You’re hidden', icon: 'smoking-pipe', hides: true, once: true },
+  reach: { who: 'ada', name: 'Reach over', short: '1d6 damage', icon: 'spears', dmg: '1d6' },
+  match: { who: 'ada', name: 'The last match', short: 'It’s lit up, 2 turns', icon: 'candle-flame', glow: 2, once: true },
   mindOut: { who: 'keeper', name: '“Mind out!”', short: 'The next hit misses you both', icon: 'dodge', cover: true, once: true },
   voice: { who: 'dorrie', name: 'The Voice', short: 'It’s Frightened, 2 turns', icon: 'shouting', fear: 2, once: true },
 };
-export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] }, keeper: { name: 'Your friend', cards: ['sideBySide', 'mindOut'] }, jory: { name: 'Jory', cards: ['whichWay', 'bonk'] }, snib: { name: 'Snib', cards: ['inTheWay', 'smoke'] } };
+export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] }, keeper: { name: 'Your friend', cards: ['sideBySide', 'mindOut'] }, jory: { name: 'Jory', cards: ['whichWay', 'bonk'] }, snib: { name: 'Snib', cards: ['inTheWay', 'smoke'] }, ada: { name: 'Ada', cards: ['reach', 'match'] } };

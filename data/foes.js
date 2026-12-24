@@ -4,6 +4,7 @@
 // fades: takes your color. copy: does whatever you did last, with your dice. regen: Hit Points back at the start of its turn, unless it's burning or fire or light has just hit it.
 // later: what it does once it's Bloodied, in place of turns. shut: it goes indoors, and everything does half damage until its next turn. wise: use the same attack twice running and it's seen it.
 // flops: it's Prone afterward, whether it hit you or not. panes: a third of the way down it loses its last trick, and at two thirds the one before, but what's left hits harder. hymn: it only gets Hit Points back while they're singing.
+// drags: it pulls you in close. even: half of whatever you've done to it since its last turn, straight back (nothing, if you did nothing). grows: everything it does goes up by this much, every round, until somebody rubs it out.
 // reach 'far': it can do that from across the page. Otherwise it has to come to you, and a heavy one is wasted if you've stepped away.
 export const FOES = {
   goblin: { name: 'Grave Robber', kind: 'Goblin', it: 'it', spr: 'goblin', size: 0.92, color: '#5a3a30', hp: 36, ac: 13, reflex: 16, will: 13, atk: 5, first: 2,
@@ -139,6 +140,29 @@ export const FOES = {
       { name: 'A wing, as big as a field', dmg: '1d12', plus: 7, reach: 'far', icon: 'spiked-dragon-head' },
       { name: 'A claw, feeling about', dmg: '1d12', plus: 8, icon: 'dragon-spiral' },
       { name: 'Lies down, without looking', dmg: '4d8', plus: 8, prone: true, heavy: true, icon: 'dragon-head' },
+    ] },
+  arm: { name: 'The Long Arm', kind: 'The Long Arm', it: 'it', spr: 'arm', size: 1.9, color: '#4a5a7a', hp: 112, ac: 15, reflex: 12, will: 12, atk: 14, first: 1,
+    turns: [
+      { name: 'A clip round the ear', dmg: '1d12', plus: 7, icon: 'mailed-fist' },
+      { name: 'Feels your collar', dmg: '1d10', plus: 5, drags: true, catches: true, reach: 'far', icon: 'handcuffs' },
+      { name: 'Throws the Book at you', dmg: '4d8', plus: 7, prone: true, heavy: true, reach: 'only', icon: 'book-cover' },
+    ] },
+  justice: { name: 'Justice', kind: 'Justice', it: 'her', she: true, spr: 'justice', size: 2.1, color: '#b9b4ae', hp: 116, ac: 15, reflex: 11, will: 13, atk: 14, first: 0,
+    turns: [
+      { name: 'The flat of the sword', dmg: '1d12', plus: 5, icon: 'broadsword' },
+      { name: 'Fair’s fair', even: true, reach: 'far', icon: 'scales' },
+      { name: 'Passes sentence', dmg: '4d8', plus: 6, prone: true, heavy: true, icon: 'gavel' },
+    ] },
+  interest: { name: 'The Interest', kind: 'The Interest', it: 'it', spr: 'interest', size: 2.6, color: '#b89a5a', hp: 138, ac: 14, reflex: 12, will: 12, atk: 13, first: 1, grows: 1,
+    turns: [
+      { name: 'Adds it up', dmg: '1d12', plus: 4, icon: 'abacus' },
+      { name: 'Takes something on account', dmg: '1d10', plus: 4, eats: true, reach: 'far', icon: 'two-coins' },
+      { name: 'It all comes due', dmg: '4d8', plus: 4, heavy: true, icon: 'scroll-unfurled' },
+    ],
+    later: [
+      { name: 'Red ink, everywhere', dmg: '1d12', plus: 6, reach: 'far', icon: 'quill-ink' },
+      { name: 'Adds it up, twice', dmg: '2d8', plus: 4, icon: 'abacus' },
+      { name: 'It all comes due', dmg: '4d8', plus: 5, prone: true, heavy: true, icon: 'scroll-unfurled' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

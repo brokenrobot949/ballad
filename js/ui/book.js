@@ -15,6 +15,7 @@ import { choose } from './act2.js';
 import { quay, flats, knock, hearth, lamp, endShore } from './shore.js';
 import { foot, climb, crypt, vigil, endSteps } from './steps.js';
 import { notice, town, hoard, eye, bed, endStair } from './stair.js';
+import { citygate, street, trial, landing, longglass, windows, endCrown } from './crown.js';
 import { NUMBER } from '../../data/chapters.js';
 
 // The chapter, in order. Each page says where to go when it's done.
@@ -23,7 +24,7 @@ const STOPS = {
   tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
   square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
   lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
-  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3 }[data.run.chapter] || { shore: endShore, steps: endSteps, stair: endStair }[data.run.realm] || end)(),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => ({ 2: end2, 3: end3 }[data.run.chapter] || { shore: endShore, steps: endSteps, stair: endStair, crown: endCrown }[data.run.realm] || end)(),
   // Chapter Two
   door: () => door(() => go('road')), road: () => road(() => go('bridge')), bridge: () => fight('bridge', (b) => { finish(b); breather(rest(data.run)); go('market'); }),
   market: () => market(() => go('cell')), cell: () => cell(() => go('ward')), ward: () => ward(() => go('hounds')), hounds: () => fight('hounds', (b) => { finish(b); rest(data.run, true); go('wings'); }),
@@ -40,6 +41,8 @@ const STOPS = {
   glass: () => fight('glass', (b) => { finish(b); rest(data.run, true); go('crypt'); }), crypt: () => crypt(() => go('face')), face: () => fight('face', (b) => { finish(b); go('vigil'); }), vigil: () => vigil(() => go('end')),
   notice: () => notice(() => go('suit')), suit: () => fight('suit', (b) => { finish(b); breather(rest(data.run)); go('town'); }), town: () => town(() => go('slayer')),
   slayer: () => fight('slayer', (b) => { finish(b); rest(data.run, true); go('hoard'); }), hoard: () => hoard(() => go('ingle')), ingle: () => fight('ingle', (b) => { finish(b); go('eye'); }), eye: () => eye(() => go('bed')), bed: () => bed(() => go('end')),
+  citygate: () => citygate(() => go('arm')), arm: () => fight('arm', (b) => { finish(b); breather(rest(data.run)); go('street'); }), street: () => street(() => go('trial')), trial: () => trial(() => go('justice')),
+  justice: () => fight('justice', (b) => { finish(b); rest(data.run, true); go('landing'); }), landing: () => landing(() => go('interest')), interest: () => fight('interest', (b) => { finish(b); go('longglass'); }), longglass: () => longglass(() => go('windows')), windows: () => windows(() => go('end')),
 };
 const HOME = () => (data.run.chapter > 3 ? 'choose' : 'mountain');          // where to start if the page you were on has gone
 export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp',
@@ -47,7 +50,8 @@ export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', 
   coach: 'at the stage door', wood: 'in the Long Wood', court: 'at the Evening Court', dinner: 'at the long table', study: 'at the end of a corridor', butler: 'with the butler', under: 'under the table', window: 'at pudding', tower: 'on the roof', map: 'in front of a map',
   choose: 'choosing a corner of the map', quay: 'at the end of the land', crab: 'at Mrs. Whelk’s', flats: 'on the bottom of the sea', knock: 'at the lighthouse door', keeper: 'with the Keeper', hearth: 'by the stove', maud: 'at the top of the lighthouse', lamp: 'on the harbor steps',
   foot: 'on the bottom step', bones: 'at Mr. Marrow’s stall', climb: 'on the stairs', glass: 'in the cathedral', crypt: 'under the altar', face: 'at the cathedral doors', vigil: 'at the top of the stairs',
-  notice: 'at a gate that’s shut', suit: 'at the foot of the mountain', town: 'in Underfoot', slayer: 'where the snow starts', hoard: 'in the lost property', ingle: 'at the top of the mountain', eye: 'in the snow, with a friend', bed: 'sitting up late' };
+  notice: 'at a gate that’s shut', suit: 'at the foot of the mountain', town: 'in Underfoot', slayer: 'where the snow starts', hoard: 'in the lost property', ingle: 'at the top of the mountain', eye: 'in the snow, with a friend', bed: 'sitting up late',
+  citygate: 'at the gates of Aldermark', arm: 'being arrested', street: 'looking for a wig', trial: 'in the dock', justice: 'in court', landing: 'on the first landing', interest: 'in the tower', longglass: 'on the highest roof there is', windows: 'in a square full of shutters' };
 export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES[HOME()]);
 function finish(b) { absorb(data.run, b); data.battle = null; }
 export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }

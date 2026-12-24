@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js, data/steps.js and data/stair.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js, data/paths.js, data/chapter3.js, data/shore.js, data/steps.js, data/stair.js and data/crown.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -141,8 +141,70 @@ def costume(lost=0):       # the Terrible Dragon: curtains, clothes pegs, and si
     if not lost: return im
     out = Image.new('RGBA', (32, 32)); out.paste(im, (4 if lost == 1 else 9, 0)); return out
 for i, n in enumerate(('costume', 'costume-less', 'costume-least')): OWN['own/' + n] = costume(i)
+# Aldermark
+OWN['own/helmet'] = draw(['    kk    ', '   kggk   ', '  kbbbbk  ', ' kbBbbbbk ', ' kbBbyybk ', ' kbbbyybk ', 'kddddddddk', 'kkkkkkkkkk'], 11, -1 + 1, {**INK, 'b': (52, 66, 116), 'B': (92, 110, 170), 'd': (28, 36, 70)})
+OWN['own/stripes'] = draw(['kwwk', 'wkkw', ' ww ', 'kwwk'], 8, 13, {'k': (40, 50, 90), 'w': (244, 240, 226)})
+OWN['own/lamp-pole'] = draw(['  kkk ', ' kyyok', 'kkyokk', 'kskkbk', 'kskkbk', 'kkkkbk'] + ['   kbk'] * 25, 25, 0, INK)
+OWN['own/mittens'] = draw([' k k      k k ', 'kSkSk    kskSk', 'ksSsSk  kSsSsk', 'kSsSskkkksSsSk', 'ksSsSk kkSsSsk', ' kkkk    kkkk '], 9, 15, {'k': (0, 0, 0), 's': (250, 206, 96), 'S': (206, 96, 70)})
+OWN['own/purr'] = draw([' k    k ', 'kokkkkok', 'kowoowok', 'kovoovok', 'kowkkwok', ' koooook', '  kkkkk '], 12, 14, {**INK, 'o': (232, 140, 60), 'v': (70, 150, 80)})
+OWN['own/loaf'] = draw(['   kkkkkk  ', ' kkoooooskk', 'koskoskosok', 'kooooooooodk'[:11], 'kdooooooddk', ' kkkkkkkkk '], 10, 16, {'k': (0, 0, 0), 'o': (190, 126, 62), 's': (232, 182, 110), 'd': (138, 84, 38)})
+OWN['own/slab'] = draw(['kkkkkkkkkkkk', 'ksssssssssgk', 'kskkskkkksgk', 'ksssssssssgk', 'kskkkkskksgk', 'ksssssssssgk', 'kskkkkkkssgk', 'kggggggggggk', 'kkkkkkkkkkkk'], 10, 16, {'k': (40, 36, 40), 's': (222, 216, 204), 'g': (166, 158, 148)})
+OWN['own/chisel'] = draw([' kk ', 'krrk', 'krrk', 'krrk', ' kk ', ' ksk', ' ksk', ' ksk', ' ksk', 'kssk', 'kkkk'], 3, 15, INK)
+OWN['own/stick'] = draw([' k '] + ['kbk', 'kbk', 'kbk', 'kok', 'kbk', 'kok', 'kbk'] * 4 + [' k '], 25, 1, {**INK, 'b': (160, 112, 64), 'o': (206, 160, 104)})
+OWN['own/eggs'] = draw(['   kkkk   ', '  k    k  ', ' k wkww k ', 'kkwwwwwwkk', 'kbobobobok', 'kobobobobk', ' kbobobok ', '  kkkkkk  '], 11, 16, INK)
+HEN = ['        kkk ', '       krrrk', '       kwwkk', 'kk     kwkwo', 'kwk    kwwoo', 'kwwkkkkwwrk ', 'kwwwwwwwwrk ', ' kwwswwwwwk ', ' kwwsswwwwk ', '  kwwwwwwk  ', '   kkkkkk   ', '    o  o    ', '   oo oo    ']
+OWN['own/hen'] = draw([r[::-1] for r in HEN], 9, 18, {**INK, 'w': (236, 196, 140), 's': (196, 140, 84), 'o': (246, 180, 60)})
+OWN['own/ledger'] = draw(['kkkkkkkkkkkk', 'krdkwwwwwwrk', 'krdkwgggwwrk', 'krdkwwwwwwrk', 'krdkwggggwrk', 'krdkwwwwwwrk', 'krrrrrrrrrrk', 'kwwwwwwwwwwk', 'kwswswswswwk', 'kkkkkkkkkkkk'], 9, 15, INK)
+OWN['own/tib-crown'] = draw(['k  kk  k ', 'yk kyk yk', 'yykyyykyk', 'kyyrryyyk', 'koyyyyyok', ' kkkkkkk '], 12, 1, INK)
+OWN['own/duck'] = draw(['  kkkk    ', ' kyyyyk   ', ' kykyyk   ', 'oooyyyk k ', ' ookyykkyk', '  kyyyyyyk', ' kyyyoooyk', ' kyyyyyoyk', '  kyyyyyk ', '   kkkkk  '], 20, 13, INK)
+OWN['own/night-candle'] = draw(['  y  ', ' yYy ', '  y  ', ' kwk ', ' kwk ', ' kwk ', 'kkkkk', 'kgggk', ' kkk '], 4, 13, {**INK, 'Y': (255, 250, 214)})
+OWN['own/blindfold'] = draw(['kwwwwwwk  ', 'kwwwwwwwk ', ' kkkkkkwwk', '       kwk', '        k '], 12, 6, {'k': (96, 92, 100), 'w': (252, 250, 244)})
+OWN['own/balance'] = draw(['     k     ', '    kyk    ', ' kkkkykkkk ', 'kyyyyyyyyyk', ' k kkykk k ', ' k  kyk  k ', 'k k kyk k k', 'k k kyk k k', 'kkkkkykkkkk', 'koookykoook', ' kkk kyk kk'[:11], '     kyk   '[:11], '     kk    '], 0, 9, {'k': (70, 54, 30), 'y': (236, 196, 92), 'o': (196, 146, 52)})
+OWN['own/wig'] = draw(['    kkkk    ', '  kkwwwwkk  ', ' kwwwgwwwwk ', ' kwgwwwwgwk ', 'kwwk    kwwk', 'kwgk    kgwk', 'kgwk    kwgk', 'kwwk    kwwk', 'kgwk    kwgk', 'kwgk    kgwk', 'kwwk    kwwk', 'kgwk    kwgk', 'kwgk    kgwk', ' kkk    kkk '], 10, 1, {'k': (92, 84, 92), 'w': (250, 246, 236), 'g': (204, 194, 188)})          # a judge's, right down to the elbows
+OWN['own/mop'] = draw(['    kkkk    ', '  kkmmmmkk  ', ' kmommomomk ', ' kmommomomk ', 'kmomkommkomk', 'komk    komk', 'kmok    kmok', 'kmmk    kmmk', 'kmmk    kmok', 'komk    komk', 'kmok    kmok', ' kk      kk '], 10, 1, {'k': (86, 74, 58), 'm': (232, 220, 188), 'o': (190, 172, 134)})
+def longarm(lost=0):       # the Long Arm of the Law: iron that folds up like a garden gate, and a very large glove. It gets shorter
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, iron, lit, dark, brass, black, shine, cuff, navy = C(18, 18, 28), C(134, 146, 170), C(196, 206, 224), C(88, 98, 122), C(236, 190, 80), C(40, 42, 56), C(84, 90, 114), C(250, 248, 240), C(52, 66, 116)
+    n = 3 - lost; x0 = 29 - n * 5
+    d.rectangle((28, 6, 30, 29), fill=ln); d.line((29, 7, 29, 28), fill=lit); d.rectangle((23, 25, 31, 29), fill=navy, outline=ln); d.point([(25, 27), (27, 27)], fill=brass)          # the stand that it's on
+    for q in (24, 29): d.ellipse((q - 1, 28, q + 2, 31), fill=dark, outline=ln)
+    for k, q in ((ln, 3), (None, 1)):
+        for i in range(n):
+            a = x0 + i * 5; d.line((a, 16, a + 5, 8), fill=k or iron, width=q); d.line((a, 8, a + 5, 16), fill=k or lit, width=q)
+    for i in range(n): d.point((x0 + i * 5 + 2, 12), fill=brass)
+    x, y = lost * 5 - 1, -1
+    d.polygon([(10 + x, 8 + y), (15 + x, 8 + y), (15 + x, 18 + y), (10 + x, 18 + y)], fill=cuff, outline=ln); d.line((12 + x, 9 + y, 12 + x, 17 + y), fill=lit); d.point([(14 + x, 10 + y), (14 + x, 16 + y)], fill=brass)
+    d.rectangle((3 + x, 8 + y, 10 + x, 18 + y), fill=black, outline=ln)          # the glove, palm toward you
+    for i, (w, h) in enumerate(((3, 0), (0, 3), (0, 6), (2, 9))): d.rectangle((w + x, 7 + h + y, 5 + x, 9 + h + y), fill=black, outline=ln); d.point((w + 1 + x, 8 + h + y), fill=shine)
+    d.polygon([(6 + x, 8 + y), (5 + x, 3 + y), (8 + x, 2 + y), (10 + x, 8 + y)], fill=black, outline=ln); d.point((7 + x, 4 + y), fill=shine)
+    d.line((6 + x, 13 + y, 8 + x, 11 + y), fill=brass); d.point([(8 + x, 14 + y), (6 + x, 15 + y)], fill=brass)          # the tattoo
+    if not lost: return im
+    out = Image.new('RGBA', (32, 32)); out.paste(im, (-2 * lost, 0)); return out
+for i, n in enumerate(('long-arm', 'long-arm-less', 'long-arm-least')): OWN['own/' + n] = longarm(i)
+def interest(red=False, small=False):       # a hundred years of bills, with noughts for eyes, and a drawer
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); C = lambda *c: tuple(c) + (255,); ln, ink, rule = C(44, 30, 24), C(60, 48, 60), C(150, 160, 190)
+    page, page2, page3 = (C(250, 240, 214), C(232, 212, 170), C(206, 182, 136)) if not red else (C(246, 150, 128), C(222, 84, 74), C(168, 44, 48)); wood, wood2, brass = C(140, 90, 50), C(98, 60, 34), C(246, 200, 84); mark = C(200, 52, 44) if not red else C(255, 244, 226)
+    def sheet(pts, k, lines=True):
+        d.polygon(pts, fill=k, outline=ln)
+    if small:
+        sheet([(9, 31), (10, 22), (14, 18), (20, 18), (23, 23), (23, 31)], page2); sheet([(11, 30), (12, 20), (21, 21), (21, 30)], page)
+        for x in (13, 17): d.ellipse((x, 22, x + 3, 26), fill=C(255, 255, 255), outline=ink)
+        d.rectangle((14, 27, 18, 29), fill=wood, outline=ln); d.point((16, 28), fill=brass); return im
+    sheet([(1, 31), (3, 22), (1, 15), (6, 10), (5, 4), (12, 5), (15, 0), (20, 4), (27, 3), (26, 10), (31, 14), (28, 21), (31, 31)], page3)          # all of it
+    for pts, k in (([(0, 20), (6, 16), (9, 23), (3, 27)], page2), ([(25, 16), (31, 18), (30, 25), (24, 23)], page2), ([(4, 6), (11, 3), (13, 10), (6, 12)], page), ([(19, 2), (27, 5), (25, 12), (18, 9)], page2), ([(11, 1), (18, 3), (17, 8), (10, 7)], page), ([(2, 26), (9, 24), (10, 31), (2, 31)], page), ([(22, 25), (30, 26), (30, 31), (21, 31)], page2)): sheet(pts, k)
+    sheet([(6, 9), (25, 8), (27, 27), (5, 28)], page)
+    for y in (11, 25): d.line((8, y, 24, y), fill=rule if not red else page3)
+    for x in (8, 17): d.ellipse((x, 11, x + 7, 20), fill=C(255, 255, 255), outline=ink); d.ellipse((x + 1, 12, x + 6, 19), outline=ink); d.rectangle((x + 2, 15, x + 3, 17), fill=mark)          # two noughts, looking at you
+    d.line((7, 9, 14, 11), fill=ink); d.line((25, 8, 18, 11), fill=ink)
+    d.rectangle((9, 21, 23, 27), fill=wood, outline=ln); d.rectangle((10, 22, 22, 23), fill=ln); d.rectangle((14, 25, 18, 25), fill=brass)
+    for x in (11, 13, 16, 19, 21): d.point((x, 22), fill=brass)
+    for x, y in ((3, 29), (7, 30), (12, 30), (15, 29), (20, 30), (25, 29), (29, 30), (10, 29), (23, 30)): d.rectangle((x, y, x + 1, y + 1), fill=brass, outline=None)
+    for x, y in ((8, 5), (12, 4), (22, 6), (4, 21), (27, 20), (5, 28), (26, 28)): d.point([(x, y), (x + 1, y), (x + 2, y + 1)], fill=mark)
+    return im
+OWN['own/interest'] = interest(); OWN['own/interest-red'] = interest(True); OWN['own/interest-small'] = interest(small=True)
 names = []
-for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair'):
+for f in ('peoples', 'classes', 'paths', 'chapter3', 'shore', 'steps', 'stair', 'crown'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

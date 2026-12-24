@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. Three of the four realms of Act II (step 4) are made as well. The title and all names are still working ones.
+Design draft 4, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -164,7 +164,7 @@ Each step ends with something to play and a reason to stop or go on.
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
-4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map and the first three realms, the Last Shore, A Thousand Steps and the Dragon's Stair, built and put online December 23, 2026.** One realm to go: Aldermark.
+4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
 5. **Act III,** the endings, the last four classes and the shelf.
 
 ## What step 1 has in it
@@ -310,9 +310,9 @@ The Life cleric used to be the weakest specialty. Sacred Flame now does more dam
 
 **Left for later:** the four last classes, and a shelf for finished ballads.
 
-## What Act II has in it so far
+## What Act II has in it
 
-Built December 23, 2026. Who and why are in the spoilers file.
+Built December 23 and 24, 2026. Who and why are in the spoilers file.
 
 **How the four realms work**
 
@@ -418,7 +418,45 @@ On Hero the fights last between five and six rounds, and about seven as the last
 
 On Hero the fights last between five and six and a half rounds, and up to eight as the last realm of the four. The Chorus bard (80) and Dawnkeeper cleric (about 87) find the boss hardest. As the fifth, sixth or seventh chapter it stays between 94 and 99. The Big Roll is sound asleep about half the time, and one eye at a time about one time in seven.
 
-**Left for later:** Aldermark needs two more old moves for every class (`seventh` in `classes.js`).
+**The fourth realm: Aldermark**
+
+| Page | What you do |
+| --- | --- |
+| No Lending | A gate, a small window in it, and a whole city with its shutters shut |
+| The Long Arm of the Law | You're arrested. A fight with an arm, which gets shorter as you go |
+| Who's Got a Wig? | A street at night. **Nobody lends, but they'll swap.** Six people, each with something that somebody else wants |
+| The Case Against You | You're in the dock. **Find the one line in an old bit of paper that gets you off** |
+| Fair's Fair | A fight with the judge |
+| It's a Lend | **One of three things to borrow,** a long rest and a seventh old move |
+| The Interest | The boss. It gets bigger every turn that you leave it |
+| You're Late | The highest roof there is, and **a long glass to point wherever you like** |
+| Ask Them | **Nine windows:** knock at one, and the next-door ones change their minds. Then say something, and **the Big Roll** |
+| The song | New verses, about how the trial went as well |
+
+**New rules**
+
+- **A seventh old move** for every class: Studied Attacks, Dirt in its eyes, Heal, Disintegrate, Relentless Rage, Hold Monster, Sunbeam, Superior Defense. Whichever realm comes last has it.
+- **Swapping.** You start with a sandwich. Give the right person what they want and there's no roll. There's always another way, with a roll or an Ember, and you can go to court whenever you like.
+- **Something on loan:** glasses (1 more to hit), a watch (you always move first) or a lucky penny (your first miss in each fight rolls again).
+- **Fair's fair.** On some turns the foe gives back half of what you did to it. The page tells you before you choose, and keeps count.
+- **It adds up.** The boss does 1 more damage every turn. One of the pull tabs sets it back to nothing.
+- **Blinded** (you have advantage, and it has disadvantage) and **half damage** for a few turns.
+- **The puzzles can't be lost.** The paper lets you try again, and after ten knocks somebody offers to shout.
+- **Big Roll:** every window, next door and next door, or one window.
+
+**Wins in a hundred** (`node tools/sim.mjs 1000 diffA`), as Chapter Four:
+
+| | The Long Arm of the Law | Fair's Fair | The boss |
+| --- | --- | --- | --- |
+| Story | 100 | 100 | 100 |
+| Hero | 99 | 97 | 96 |
+| Legend | 93 | 88 | 81 |
+
+On Hero the fights last between five and a half and six rounds, and up to eight as the last realm of the four. The Scribe wizard (87) and Evoker wizard (90) find the judge hardest, and the Land druid (92) and Chorus bard (93) the boss. As the fifth, sixth or seventh chapter it stays between 94 and 100. The Big Roll opens every window about half the time, and one about one time in seven.
+
+**All four, in any order:** in eight different orders, every fight stays between 97 and 100 on Hero.
+
+**Left for later:** Act III. Chapters Eight to Ten, the endings, the last four classes, and a shelf for finished ballads.
 
 ## Practical notes
 

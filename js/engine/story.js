@@ -58,6 +58,7 @@ export function absorb(run, b) {
   if (b.id === 'glass' && b.end === 'mercy') helps(run, 'glass'); if (b.id === 'face' && b.end === 'mercy') helps(run, 'aldous');
   if (b.id === 'suit' && b.end !== 'lost') { helps(run, 'snib'); if (b.end === 'mercy') helps(run, 'suit'); }
   if (b.id === 'slayer' && b.end !== 'lost') { helps(run, 'harriet'); if (b.end === 'mercy') helps(run, 'gerald'); } if (b.id === 'ingle' && b.end === 'mercy') helps(run, 'ingle');
+  if (b.id === 'arm' && b.end !== 'lost') { helps(run, 'ada'); if (b.end === 'mercy') helps(run, 'arm'); } if (b.id === 'justice' && b.end !== 'lost') { helps(run, 'penny'); if (b.end === 'mercy') helps(run, 'justice'); } if (b.id === 'interest' && b.end === 'mercy') helps(run, 'interest');
   if (b.id === 'hill') { if (b.end !== 'lost') helps(run, 'hill'); if (t.props.includes('bell')) helps(run, 'bell'); }
 }
 
@@ -83,16 +84,17 @@ function settled(run, id, c, ok, ev) {
   const o = ok ? c.yes : c.no; run.done.push(id); run.last = { id, cid: c.id, ok }; run.said = { ...run.said, [id]: { cid: c.id, ok } }; if (o.help) helps(run, o.help); if (o.flag) run.flags[o.flag] = true; if (o.join) add(run.friends, o.join); const spot = book(run).SPOTS[id]; let whistle = false;
   if (spot && run.chapter === 1) { if (!o.relight) run.lamps--; else run.flags.relit = true; } else if (run.chapter === 3) { if (spot) run.minutes--; if (c.truth) run.told.push(id); } else if (run.chapter === 2 && spot && !ok) { run.whistles++; whistle = true; if (run.whistles >= WHISTLES) run.flags.caught = true; }
   if (spot && ok && book(run).ITEMS?.[id] && (run.load || []).length < book(run).TOWN.most) run.load = [...(run.load || []), id];
+  if (spot?.gives) run.load = [...(run.load || []).filter((x) => x !== c.takes), spot.gives];          // whatever they had, they'll swap it, or give it to you to go away
   if (o.hurt) { const dice = throwDice(run, o.hurt), hp = run.hp ?? sheetOf(run.hero).hp; run.hp = Math.max(1, hp - sum(dice)); ev.push({ t: 'dice', dice, plus: 0, label: 'Hit Points gone', foe: true }); }
   if (id === 'dorrie') { add(run.friends, 'dorrie'); if (run.flags.warm) helps(run, 'dorrie'); } if (/^talkDorrie/.test(id)) helps(run, 'dorrie'); if (id === 'why') helps(run, 'keeper'); if (id === 'talkInky') helps(run, 'inky');
-  ev.push({ t: 'told', ok, text: words(run, o.text)[0] || '', say: words(run, o.say)[0] || '', sayFirst: Object.keys(o).indexOf('say') < Object.keys(o).indexOf('text'), help: o.help || '', join: o.join || '', relight: !!o.relight, whistle, truth: !!c.truth }); return ev;
+  ev.push({ t: 'told', ok, text: words(run, o.text)[0] || '', say: words(run, o.say)[0] || '', sayFirst: Object.keys(o).indexOf('say') < Object.keys(o).indexOf('text'), help: o.help || '', join: o.join || '', relight: !!o.relight, whistle, truth: !!c.truth, got: spot?.gives || '' }); return ev;
 }
 export function lift(run, id) {                                          // a flap in the market
   const L = book(run).LIFTS?.[id]; if (!L || run.lifts.includes(id)) return null; run.lifts.push(id); if (L.item) run.items[L.item] = (run.items[L.item] || 0) + 1; if (L.ember) run.embers = Math.min(sheetOf(run.hero).embers - (run.less || 0), glow(run) + 1); return L;
 }
 
 // ---------------------------------------------------------------- the camp
-export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 5 ? c.sixth : []), ...(run.chapter > 4 ? c.fifth : []), ...(run.chapter > 3 ? c.fourth : []), ...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
+export const lessons = (run) => { const c = CLASSES[run.hero.cls]; return [...(run.chapter > 6 ? c.seventh : []), ...(run.chapter > 5 ? c.sixth : []), ...(run.chapter > 4 ? c.fifth : []), ...(run.chapter > 3 ? c.fourth : []), ...(run.chapter > 2 ? c.third : []), ...(run.chapter > 1 ? c.later : []), ...c.learn].filter((id) => !run.hero.learned.includes(id)); };          // what could come back to you tonight
 export function learn(run, id) { if (run.hero.learned.length >= run.chapter || !lessons(run).includes(id)) return false; if (run.chapter > 3) makeRoom(run.hero, id); run.hero.learned = [...run.hero.learned, id]; return true; }
 // Something you've only just remembered ought to be to hand, so an older one goes back in the bag. You can always swap them.
 function makeRoom(h, id) { if (roomy(id)) return; const list = readied(h).filter((m) => !roomy(m)); if (list.length < READY) { if (h.ready?.length) h.ready = [...list, id]; return; } const out = [...CLASSES[h.cls].spareMoves, ...h.learned].find((m) => list.includes(m)) || list.at(-1); h.ready = [...list.filter((m) => m !== out), id]; }
@@ -122,6 +124,18 @@ export const gifts = (run) => Object.keys(book(run).SPOTS).filter((id) => run.sa
 export function carry(run, id) { const L = run.load || []; if (L.includes(id)) run.load = L.filter((x) => x !== id); else if (gifts(run).includes(id) && L.length < book(run).TOWN.most) run.load = [...L, id]; else return false; return true; }
 export function setOff(run) { if (!(run.load || []).length) run.load = ['pillow']; run.flags.off = true; }          // nobody ought to go up there with nothing
 export function treasure(run, id) { if (run.hero.hoard || !book(run).TREASURE[id]) return false; run.hero.hoard = id; return true; }          // whatever you like, off the dragon's shelf
+// Aldermark, where nobody lends anything, but they'll swap. You start with a sandwich, and there's a wig at the other end of it.
+export function pocket(run) { if (!run.flags.pocket) { run.flags.pocket = true; run.load = [book(run).TOWN.first]; } }
+export function robe(run) { const f = run.flags; if (f.robe) return f.robe; if ((run.load || []).includes(book(run).TOWN.last)) { run.insp = true; return f.robe = 'wig'; } return f.robe = 'mop'; }
+// One line of an old bit of paper gets you off. After three wrong ones, somebody small asks a question.
+export function plead(run, id) { const f = run.flags, C = book(run).CASE; if (f.plea) return f.plea; if (id === C.right) { run.insp = true; return f.plea = 'open'; } f.pleas = [...new Set([...(f.pleas || []), id])]; return f.pleas.length > 2 ? (f.plea = 'late') : 'no'; }
+export function borrow(run, id) { if (run.hero.lent || !book(run).LOANS[id]) return false; run.hero.lent = id; return true; }          // the first thing that anybody's lent for a hundred years
+// Nine shutters in three rows. Knock at one, and it opens or shuts, and so does everybody next door to it.
+export const panes = (run) => run.flags.panes || 0;
+export const nextTo = (i) => [i, i % 3 ? i - 1 : -1, i % 3 < 2 ? i + 1 : -1, i - 3, i + 3].filter((k) => k >= 0 && k < 9);
+export function rapAt(run, i) { const f = run.flags; if (f.square || !(i >= 0 && i < 9)) return f.square || ''; f.panes = nextTo(i).reduce((n, k) => n ^ (1 << k), panes(run)); f.knocks = (f.knocks || 0) + 1; if (f.panes === 511) { run.insp = true; return f.square = 'open'; } return 'no'; }
+export function shutAll(run) { if (!run.flags.square) run.flags.panes = 0; }
+export function shoutOut(run) { const f = run.flags; if (!f.square) { f.square = 'shout'; f.panes = 511; } return f.square; }
 // Evening clothes, and what the butler shouts.
 export function wear(run, id) { run.hero.wear = id; run.hero.plain = false; }
 export const titles = (run) => { const x = ask(run); return book(run).TITLES.filter((t) => t.if(x)).map((t) => ({ id: t.id, name: titleOf({ ...run.hero, title: t.id }) })); };

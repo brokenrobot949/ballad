@@ -3,7 +3,8 @@
 import * as SHORE from './shore.js';
 import * as STEPS from './steps.js';
 import * as STAIR from './stair.js';
-export const REALM = { shore: SHORE, steps: STEPS, stair: STAIR };          // the ones that are written so far
+import * as CROWN from './crown.js';
+export const REALM = { shore: SHORE, steps: STEPS, stair: STAIR, crown: CROWN };
 export const CORNERS = ['shore', 'steps', 'stair', 'crown'];
 // The page every chapter in Act II begins on.
 export const PAGES = {
@@ -15,5 +16,6 @@ export const MAP = { hint: 'Tap a corner to see it. You can go to them in any or
 export const GOING = {
   shore: (x) => ['“That’s the one that knocked,” you say, and you put your finger on it. It’s warm.', `“I’ll *drive*,” says Dorrie, before anybody else can. Bram’s already packing sandwiches. They’re mushroom.${x.friend('pockets') ? ' Pockets has packed as well. It’s mostly spoons.' : ''} And Inky brings you the saucepan lid. “It’s a *lend*,” she says.`, 'The moths take you over the hills, and down the other side, and as far as the last tree. Then they stop. They can smell salt. They look at you, very sorry, and shake their heads.'],
   stair: (x) => ['“There’s a *dragon* on it,” says Bram, in a voice that he’s trying to keep steady. “It’s a very good drawing,” says Dorrie. The very good drawing breathes out. The ribbon blows off the table.', `You remember her eyes. You remember putting your weapon down. “Everybody told me to *kill* her,” you say. “And did you?” says ${x.friend('pockets') ? 'Pockets' : 'Dorrie'}. Everybody waits. “I don’t think that I *said*,” you say.`, 'It’s four days west, and you can see it for three of them. The moths go slower and slower, and closer and closer together. They put you down by the first stair, very politely. Then they’re gone.'],
+  crown: (x) => ['“It hasn’t got any *lights* on,” says Bram. Everybody leans in. It’s a very small paper city, with a wall round it, and as your coat goes over it, somebody in there gets up and shuts a window.', `You don’t remember what you did. You remember that it was *bad*. You remember a great many windows, going out, one after another.${x.friend('pockets') ? ' “Did you *nick* something?” says Pockets. She’s trying to be kind.' : ' “It can’t have been *that* bad, love,” says Dorrie.'} You’re not sure that you didn’t.`, 'It’s three days north, and nobody says very much. The moths don’t understand it at all. They’ve found you a whole *city*, and there’s nothing in it to fly at. They put you down outside the gate, and go round and round your hat.'],
   steps: (x) => ['“There’s a *face* on it,” says Bram, with his nose nearly touching the paper. “Is that meant to be…?” Nobody answers him. Dorrie’s put a hand up to her own chin.', x.left.length > 3 ? '“They’ll be very *kind* to you,” says Lady Gloam. “I’d watch out for that.” Inky’s brought you the saucepan lid. “It’s a *lend*,” she says.' : '“They’ll be ever so *kind*,” says Dorrie. “That’s what worries me.”', 'It’s three days south, and it’s uphill for all of them. The moths don’t mind the cold. What they don’t like is the *singing*. You can hear it from the bottom of the mountain. It’s about you, and it’s got a horse in it.'],
 };

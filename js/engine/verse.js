@@ -5,11 +5,12 @@ import { VERSES as THIRD } from '../../data/chapter3.js';
 import { VERSES as SHORE } from '../../data/shore.js';
 import { VERSES as STEPS } from '../../data/steps.js';
 import { VERSES as STAIR } from '../../data/stair.js';
+import { VERSES as CROWN } from '../../data/crown.js';
 import { PRONOUNS } from '../../data/past.js';
 const big = (s) => s[0].toUpperCase() + s.slice(1);
 const first = (h) => h.name.trim().split(/\s+/)[0];
 const singer = (run) => { const p = PRONOUNS[run.hero.pro]; return (s) => s.replaceAll('{name}', first(run.hero)).replaceAll('{They}', big(p.they)).replaceAll('{they}', p.they).replaceAll('{them}', p.them).replaceAll('{their}', p.their).replaceAll('{themself}', p.them + 'self').replaceAll('{pal}', run.pal || 'a friend'); };
-const REALM = { shore, steps, stair };          // chapters Four to Seven are wherever you went
+const REALM = { shore, steps, stair, crown };          // chapters Four to Seven are wherever you went
 export const verses = (run) => (run.chapter > 3 ? REALM[run.realm] || (() => []) : { 2: second, 3: third }[run.chapter] || opening)(run).map((s) => s.map(singer(run)));
 // All of it so far, a chapter at a time.
 const found = (run) => [run, ...Object.values(run.past || {})].some((p) => p.flags?.strips);          // once you've read the missing verse, it goes in the gap
@@ -63,6 +64,17 @@ function steps(run) {
   if (f.strips) out.push(V.strips);
   if (t.face) out.push([...V.face[t.face.approach], ...V.face[t.face.end]]);
   if (run.big) out.push([...V.lights[run.stand || 'open'], ...V.lights[run.big.tier]]);
+  return out;
+}
+function crown(run) {
+  const V = CROWN, t = run.tale, f = run.flags, out = [V.city];
+  if (t.arm) out.push([...V.arm[t.arm.approach], ...V.arm[t.arm.end]]);
+  if (f.robe) out.push(V.swap[f.robe]);
+  if (f.plea) out.push(V.paper);
+  if (t.justice) out.push([...V.justice[t.justice.approach], ...V.justice[t.justice.end]]);
+  if (t.interest) out.push([...V.interest[t.interest.approach], ...V.interest[t.interest.end]]);
+  if (f.duck) out.push(V.duck);
+  if (run.big) out.push([...V.windows[run.stand || 'pay'], ...V.windows[run.big.tier]]);
   return out;
 }
 function stair(run) {
