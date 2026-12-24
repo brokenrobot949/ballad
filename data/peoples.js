@@ -97,7 +97,7 @@ export const CAST = {
   joryVest: [['base/human_male', '#f2c8a4'], ['own/jug-ears', '#f2c8a4'], 'legs/pants_brown', 'boots/middle_gray', ['body/shirt_white_3', '#f0e8d8'], ['hair/short_yellow', '#8a5427']],
   marrow: [['base/human_male', '#d99a6c'], 'legs/pants_black', 'boots/middle_brown', ['body/coat_black', '#7a4a6a'], ['beard/pj', '#2c2622'], 'head/turban_brown'],
   relics: ['own/spare-hand', ['monster/undead/skeletons/skeleton_humanoid_large_old', '#efe4c8'], 'own/tags'], biscuit: ['monster/animals/jackal_new'],
-  dunnock: [['base/human_male', '#e0a080'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/coat_black', '#6a7a4a'], ['beard/short_white', '#8a5427'], 'head/cap_black_1', 'own/goose-held'], goose: ['own/goose'],
+  dunnock: [['base/human_male', '#e0a080'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/coat_black', '#6a7a4a'], ['beard/short_white', '#8a5427'], 'head/cap_black_1', 'own/goose-held'], goose: ['own/goose'], goat: ['own/goat'], badger: ['own/badger'], thumb: ['own/thumb'],
   ambrose: ['cloak/gray', ['base/human_female', '#e8b898'], ['body/dress_white', '#7a5a92'], ['hair/knot_red', '#ece8ee'], 'own/bonnet'],
   twins: [['base/halfling_female', '#c98a5e'], ['body/dress_white', '#c8403a'], ['hair/pigtails_brown', '#2c2622'], 'own/mitten'], twin2: [['base/halfling_female', '#c98a5e'], ['body/dress_white', '#3a6ab8'], ['hair/pigtails_brown', '#2c2622']],
   mason: [['base/human_female', '#8c5631'], 'legs/pants_brown', 'boots/middle_brown_3', ['body/leather_heavy', '#a89a88'], ['hair/knot_red', '#8a8078'], 'own/mallet'],

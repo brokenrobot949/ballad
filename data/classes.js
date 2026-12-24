@@ -1,4 +1,4 @@
-// The eight classes in this build. order: abilities from best to worst (they get +3, +2, +1, +1, +0, -1). die: Hit Die.
+// The twelve classes. order: abilities from best to worst (they get +3, +2, +1, +1, +0, -1). die: Hit Die.
 // attack: the ability behind weapon or spell. learn: what might come back to you at camp. later: what else might, at the next one. third: and at the one after that. fourth, fifth, sixth, seventh: and in Act II, a chapter at a time. eighth: and in Act III. spareMoves: what to leave out first when you know more than you can have ready. epic: what you could do at the height of your powers. main: the move that uses the weapon you name. moves: ids from data/moves.js. outfits: what the creator offers to wear.
 export const CLASSES = {
   fighter: { name: 'Fighter', icon: 'crossed-swords', color: '#4a7ab0', die: 10, order: ['str', 'con', 'dex', 'wis', 'cha', 'int'], attack: 'str', skills: ['athletics', 'survival'], spare: ['intimidation', 'acrobatics', 'insight'],
@@ -73,6 +73,42 @@ export const CLASSES = {
     hold: ['hand_right/quarterstaff'],
     outfits: [['legs/pants_l_white', 'body/karate'], ['legs/pants_black', 'body/karate_2'], ['body/robe_gray_2'], ['body/monk_blue'], ['legs/pants_orange', 'boots/short_brown', 'body/vest_red_2'], ['legs/pants_blue', 'boots/middle_gray', 'body/chunli']],
     hats: ['head/band_white', 'head/band_red', 'head/taiso_white', 'head/straw', 'head/band_blue', 'head/hood_orange'] },
+  paladin: { name: 'Paladin', icon: 'templar-shield', color: '#8fa3b8', die: 10, order: ['str', 'cha', 'con', 'wis', 'dex', 'int'], attack: 'str', skills: ['persuasion', 'athletics'], spare: ['insight', 'intimidation', 'lore'],
+    armor: { base: 14, dex: 0, shield: 2, name: 'Chain mail and shield' }, moves: ['warhammer', 'smite', 'layOn', 'favor'],
+    main: 'warhammer', weapon: 'hammer',
+    learn: ['searing', 'heroism'], later: ['faith'], third: ['shining'], fourth: ['auraP'], fifth: ['abjure'], sixth: ['radiant'], seventh: ['oathblow'], eighth: ['restoring'], ninth: ['nimbus'], spareMoves: ['favor', 'heroism', 'searing'], epic: ['hammer20', 'smite20', 'hands20'],
+    pitch: 'Lands a blow first, and then decides how much it ought to hurt.',
+    bard: '“A paladin! So there *was* a h—” You shake your head. “…Not even a *small* one?”',
+    hold: ['hand_left/shield_kite_3', 'hand_right/hammer_2_new'],
+    outfits: [['legs/leg_armor_1', 'boots/middle_gray', 'body/half_plate_3'], ['legs/leg_armor_0', 'boots/middle_gold', 'body/plate_and_cloth_2'], ['legs/leg_armor_2', 'boots/blue_gold', 'body/armor_blue_gold'], ['legs/leg_armor_1', 'boots/middle_gray', 'body/isildur'], ['legs/leg_armor_4', 'boots/middle_brown', 'body/banded_2'], ['legs/leg_armor_5', 'boots/middle_gold', 'body/dragon_armor_gold_new']],
+    hats: ['head/yellow_wing', 'head/full_gold', 'head/iron_2', 'head/isildur', 'head/blue_horn_gold', 'head/helm_plume'] },
+  ranger: { name: 'Ranger', icon: 'bowman', color: '#7f8f3c', die: 10, order: ['dex', 'wis', 'con', 'str', 'int', 'cha'], attack: 'dex', skills: ['survival', 'stealth'], spare: ['search', 'athletics', 'insight'],
+    armor: { base: 11, dex: 9, shield: 0, name: 'Leather armor' }, moves: ['longbow', 'another', 'mark', 'cure'],
+    main: 'longbow', weapon: 'bow',
+    learn: ['twoUp', 'snare'], later: ['veil'], third: ['volley'], fourth: ['spikes'], fifth: ['clear'], sixth: ['stormArrow'], seventh: ['precise'], eighth: ['feral'], ninth: ['foeSlayer'], spareMoves: ['veil', 'snare', 'twoUp'], epic: ['bow20', 'arrow20', 'cure20'],
+    pitch: 'Picks out one thing, from a long way off, and doesn’t stop until it’s done.',
+    bard: '“A ranger. So the four verses where you’re *lost*…” He crosses out four verses.',
+    hold: ['hand_right/bow_2'],
+    outfits: [['legs/trouser_green', 'boots/middle_brown', 'body/green_chain'], ['legs/pants_brown', 'boots/middle_brown_3', 'body/sam'], ['legs/pants_darkgreen', 'boots/middle_brown', 'body/aragorn'], ['legs/pants_short_brown', 'boots/middle_ybrown', 'body/leather_armor_3'], ['legs/pants_black', 'boots/middle_gray', 'body/frodo'], ['legs/pants_brown', 'boots/middle_green', 'body/jacket_2']],
+    hats: ['head/wizard_darkgreen', 'head/hood_green', 'head/feather_green', 'head/wizard_brown', 'head/bandana_ybrown', 'head/straw'] },
+  sorcerer: { name: 'Sorcerer', icon: 'magic-swirl', color: '#d0455a', die: 6, order: ['cha', 'con', 'dex', 'wis', 'int', 'str'], attack: 'cha', skills: ['deception', 'intimidation'], spare: ['persuasion', 'lore', 'insight'],
+    armor: { base: 13, dex: 9, shield: 0, name: 'Something in the blood' }, moves: ['burst', 'orb', 'innate', 'shield'],
+    main: 'burst', weapon: 'wand',
+    learn: ['quicken', 'blur'], later: ['suggestion'], third: ['skybolt'], fourth: ['acid'], fifth: ['incarnate'], sixth: ['seeking'], seventh: ['dominate'], eighth: ['deathFinger'], ninth: ['apotheosis'], spareMoves: ['suggestion', 'quicken'], epic: ['burst20', 'wish20', 'shield'],
+    pitch: 'Roll well, and one spell turns into three. Nobody’s more surprised than you.',
+    bard: '“A sorcerer. So nobody *taught* you. You just… went off?”',
+    hold: ['hand_left/misc/light_red', 'hand_right/rod_brown_new'],
+    outfits: [['body/robe_red_3'], ['body/robe_rainbow'], ['body/robe_clouds'], ['legs/pants_orange', 'boots/short_red', 'body/china_red'], ['body/robe_cyan'], ['legs/pants_black', 'boots/middle_purple', 'body/dragon_scale_gold_new']],
+    hats: ['head/taiso_magenta', 'head/turban_purple', 'head/horns_3', 'head/dyrovepreva_new', 'head/cone_red', 'head/band_magenta'] },
+  warlock: { name: 'Warlock', icon: 'warlock-eye', color: '#3f8a86', die: 8, order: ['cha', 'con', 'dex', 'wis', 'int', 'str'], attack: 'cha', skills: ['deception', 'lore'], spare: ['intimidation', 'insight', 'persuasion'],
+    armor: { base: 12, dex: 9, shield: 0, name: 'Armor of Shadows' }, moves: ['blast', 'hex', 'drain', 'rebuke'],
+    main: 'blast', weapon: 'staff',
+    learn: ['agonizing', 'cunningM'], later: ['curse'], third: ['counter'], fourth: ['blight'], fifth: ['lifedrinker'], sixth: ['eyebite'], seventh: ['circle'], eighth: ['cage'], ninth: ['master'], spareMoves: ['drain', 'curse'], epic: ['blast20', 'gate20', 'pact20'],
+    pitch: 'You asked somebody for a favor. They said yes, and they’ve been very good about it.',
+    bard: '“A warlock. So you signed something.” He leans in. “…Did you *read* it?”',
+    hold: ['hand_left/misc/book_black', 'hand_right/staff_skull'],
+    outfits: [['body/robe_black_red'], ['legs/pants_black', 'boots/middle_gray', 'body/vanhel_1'], ['body/robe_of_night'], ['legs/pants_black', 'boots/middle_brown', 'body/shirt_black_and_cloth'], ['body/robe_misfortune'], ['legs/pants_l_white', 'boots/middle_brown', 'body/slit_black']],
+    hats: ['head/hood_black_2', 'head/wizard_blackred', 'head/hat_black', 'head/horn_gray', 'head/cap_black_1', 'head/hood_red'] },
 };
 export const ABILITIES = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
 export const SKILLS = { athletics: ['Athletics', 'str'], acrobatics: ['Acrobatics', 'dex'], stealth: ['Stealth', 'dex'], lore: ['Lore', 'int'], search: ['Search', 'int'], insight: ['Insight', 'wis'], survival: ['Survival', 'wis'], persuasion: ['Persuasion', 'cha'], deception: ['Deception', 'cha'], intimidation: ['Intimidation', 'cha'] };

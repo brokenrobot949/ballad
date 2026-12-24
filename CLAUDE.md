@@ -1,7 +1,7 @@
 # The Ballad of ____: project notes for Claude Code
 
 A single-player epic told as a pop-up book, on simplified 2024 D&D rules, in the art style of Once Upon a Die.
-**Status: build steps 1 to 4 of 5 are made:** make a hero from eight classes, then three chapters (the whole of Act I), then four realms in any order (the whole of Act II: the Last Shore, A Thousand Steps, the Dragon's Stair and Aldermark). Step 5, Act III, has all three chapters (Eight, Nine and Ten) and the four endings, so the story is finished. Four more classes and the shelf are left. Rob chose the story "the hero who already died".
+**Status: build steps 1 to 4 of 5 are made:** make a hero from twelve classes, then three chapters (the whole of Act I), then four realms in any order (the whole of Act II: the Last Shore, A Thousand Steps, the Dragon's Stair and Aldermark). Step 5, Act III, has all three chapters (Eight, Nine and Ten) and the four endings, so the story is finished, and all twelve classes are made. The shelf is left. Rob chose the story "the hero who already died".
 The design and build order are in `docs/DESIGN.md`; follow it, and update it when Rob changes a decision.
 
 ## How it's put together
@@ -26,6 +26,7 @@ The design and build order are in `docs/DESIGN.md`; follow it, and update it whe
 - After adding, removing or renaming a file run `node tools/check.mjs fix`: it rewrites the list of files `sw.js` keeps for playing offline.
 - `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
   the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.
+- **Classes** are all data: a line in `classes.js`, two specialties in `paths.js`, moves in `moves.js` (what each flag does is at the top of it) and lines of the same name in `LINES` in `fights.js`. A new kind of flag needs `battle.js`, `fight.js` to act it out, and `sim.mjs` so that the pretend player uses it. Choices in the middle of a roll are `ways` in `battle.js` and `EXTRA` in `rolls.js`. A specialty's `pet` is drawn small on the hero, and full size in `CAST` for running out.
 - New layers named in `data/peoples.js` or `data/classes.js` need `tools/bake.py`; new icons need `tools/icons.py`.
 - **Online:** https://brokenrobot949.github.io/ballad/, from the `main` branch of https://github.com/brokenrobot949/ballad. Pushing to `main` updates the
   live game, so run the checks first. **Finished chapters always go public** (Rob, December 23, 2026): once one is built and tested, push it

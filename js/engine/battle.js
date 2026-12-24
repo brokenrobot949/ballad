@@ -11,7 +11,7 @@ import { CLASSES, ABILITIES } from '../../data/classes.js';
 import { VOWS } from '../../data/past.js';
 import { FIGHTS } from '../../data/fights.js';
 import { BACK } from '../../data/fights10.js';
-import { sheetOf, skillOf, bestOf, callName, pathOf, beastly, diceFor, practiced } from './hero.js';
+import { sheetOf, skillOf, bestOf, callName, pathOf, beastly, diceFor, practiced, layOf, smiteOf, markOf } from './hero.js';
 import { die, throwDice, sum, test, settle, again } from './d20.js';
 
 const EVEN = 40, EASY = 10, GROW = { hp: 0.12, atk: 0.34, dmg: 3 };          // the realms can be done in any order, so whoever's waiting there grows along with you
@@ -37,9 +37,13 @@ export const ranged = (b) => !!fight(b).far;                              // doe
 
 // ---------------------------------------------------------------- rolls that fail can still be saved
 const blessing = (b) => (b.you.bless ? [{ s: 4, n: die(b, 4), name: 'Bless' }] : []);
-function ways(b, r) {
-  const w = []; if (r.ok) return w; const knows = sheetOf(b.hero).moves, y = b.you;
-  if (r.what === 'defend') { if (y.cover) return w; if (knows.includes('shield') && !y.shield && y.embers >= 1 && r.nat !== 1 && r.total + 5 >= r.target) w.push('shield'); else if (knows.includes('uncanny') && y.embers >= 1) w.push('uncanny'); if (y.embers >= 1 && !y.beast) for (const id of knows) if (MOVES[id].deflect) w.push(id); if (knows.includes('indomitable') && !y.used.indomitable) w.push('indomitable'); }
+const enough = (b, r) => sum(r.dmg.dice) + r.dmg.plus >= b.foe.hp * (b.foe.shut ? 2 : 1);          // it's going down anyway
+const smites = (b, r, ctx) => { const m = ctx.k === 'move' && MOVES[ctx.id], y = b.you; return !!m && r.attack && r.what === 'attack' && !r.smote && m.look === 'cut' && m.use === 'action' && !!r.dmg && y.bonus > 0 && y.embers >= 1 && sheetOf(b.hero).moves.includes('smite') && !enough(b, r); };
+function ways(b, r, ctx) {
+  const w = []; if (r.ok) return smites(b, r, ctx) ? ['smite'] : w; const knows = sheetOf(b.hero).moves, y = b.you;
+  if (r.what === 'defend') { if (y.cover) return w; if (knows.includes('shield') && !y.shield && y.embers >= 1 && r.nat !== 1 && r.total + 5 >= r.target) w.push('shield'); else if (knows.includes('uncanny') && y.embers >= 1) w.push('uncanny'); if (y.embers >= 1 && !y.beast) for (const id of knows) if (MOVES[id].deflect) w.push(id); if (knows.includes('indomitable') && !y.used.indomitable) w.push('indomitable');
+    if (knows.includes('clear') && y.embers >= 1) w.push('clear'); if (knows.includes('rebuke') && y.embers >= 1 && !b.rebuke) w.push('rebuke'); if (knows.includes('counter') && y.embers >= 2 && !y.used.counter) w.push('counter'); }
+  if (r.attack && r.what === 'attack' && knows.includes('seeking') && y.embers >= 1 && !r.sought) w.push('seeking');
   if (r.attack && r.what === 'attack' && knows.includes('boonAim') && (y.used.boonAim || 0) < 3) w.push('boonAim'); if (r.what !== 'death' && knows.includes('boonFate') && (y.used.boonFate || 0) < 2 && !(r.attack && r.nat === 1) && r.total + 8 >= r.target) w.push('boonFate');
   if (r.what !== 'death' && knows.includes('muse') && !y.beast && !r.mused && (y.embers >= 1 || gratis(b)) && !(r.attack && r.nat === 1) && r.total + 8 >= r.target) w.push('muse');
   if (r.what !== 'death' && knows.includes('stroke') && !y.used.stroke && !y.beast) w.push('stroke');
@@ -48,7 +52,7 @@ function ways(b, r) {
 }
 export const gratis = (b) => pathOf(b.hero).gratis && !b.you.used.muse;          // the first one's free, for some
 function offer(b, r, ctx, ev) {
-  ev.push({ t: 'roll', roll: r }); const w = ways(b, r);
+  ev.push({ t: 'roll', roll: r }); const w = ways(b, r, ctx);
   if (w.length) { b.wait = { roll: r, ctx, ways: w }; b.phase = 'choose'; return ev; }
   return finish(b, r, ctx, ev);
 }
@@ -63,9 +67,18 @@ export function choose(b, how) {
   if (how === 'uncanny' && y.embers >= 1) { y.embers--; b.half = true; ev.push({ t: 'ember', n: y.embers }, { t: 'say', k: 'uncanny' }); }
   if (how === 'indomitable' && !y.used.indomitable) { y.used.indomitable = 1; r.parts.push(['Indomitable', b.hero.level]); again(b, r, ev); ev.push({ t: 'say', k: 'indomitable' }); return offer(b, r, ctx, ev); }
   if (MOVES[how]?.deflect && y.embers >= 1) { y.embers--; const dice = throwDice(b, MOVES[how].deflect), plus = modOf(b, {}); b.less = sum(dice) + plus; ev.push({ t: 'ember', n: y.embers }, { t: 'say', k: how }, { t: 'dice', dice, plus, label: MOVES[how].name }); }
+  if (how === 'smite' && smites(b, r, ctx)) { r.smote = true; y.bonus--; y.embers--; const dice = throwDice(b, smiteOf(b.hero)).map((d) => ({ ...d, sneak: true })); r.dmg.dice.push(...dice); if (pathOf(b.hero).halo) y.halo = pathOf(b.hero).halo; ev.push({ t: 'ember', n: y.embers }, { t: 'smite' }, { t: 'dice', dice, plus: 0, label: MOVES.smite.name }); }
+  if (how === 'clear' && y.embers >= 1) { y.embers--; b.half = true; b.hop = true; ev.push({ t: 'ember', n: y.embers }, { t: 'say', k: 'clear' }); }
+  if (how === 'rebuke' && y.embers >= 1) { b.rebuke = true; spend(b, 1, ev); }
+  if (how === 'counter' && y.embers >= 2 && !y.used.counter) { y.used.counter = 1; spend(b, 2, ev); ev.push({ t: 'say', k: 'counter' }); turnAside(r, MOVES.counter.name); ev.push({ t: 'roll', roll: r, again: true }); }
+  if (how === 'seeking' && y.embers >= 1 && !r.sought) { y.embers--; r.sought = true; ev.push({ t: 'ember', n: y.embers }, { t: 'say', k: 'seeking' }); again(b, r, ev); return offer(b, r, ctx, ev); }
   if (how === 'muse' && (y.embers >= 1 || gratis(b))) { if (gratis(b)) y.used.muse = 1; else { y.embers--; ev.push({ t: 'ember', n: y.embers }); } r.mused = true; r.extra.push({ s: 8, n: die(b, 8), name: 'Bardic Inspiration' }); settle(r); ev.push({ t: 'muse', roll: r }); return offer(b, r, ctx, ev); }
   return finish(b, r, ctx, ev);
 }
+const turnAside = (r, why) => { r.parts.push([why, Math.max(0, r.target - r.total)]); settle(r); r.ok = true; };          // it was going to hit you, and now it isn't
+const spend = (b, n, ev) => { b.you.embers -= n; ev.push({ t: 'ember', n: b.you.embers }); tithe(b, n, ev); };
+// Somebody downstairs gives you something back for every Ember.
+function tithe(b, cost, ev) { const y = b.you, n = Math.min(y.max - y.hp, cost * modOf(b, {})); if (!pathOf(b.hero).tithe || n <= 0) return; y.hp += n; ev.push({ t: 'heal', n, hp: y.hp }); color(b, ev); }
 function finish(b, r, ctx, ev) {
   if (r.nat === 20) b.tale.twenties++; if (r.nat === 1) b.tale.ones++;
   return { approach: () => approached(b, ctx.id, r, ev), first: () => begin(b, r.ok ? 'you' : 'foe', ev), move: () => landed(b, ctx.id, r, ev), defend: () => defended(b, r, ev), death: () => deathSave(b, r, ev) }[ctx.k]();
@@ -115,6 +128,8 @@ function yourTurn(b, ev) {
   if (!y.insp && !y.used.heroic && sheetOf(b.hero).moves.includes('heroic')) { y.used.heroic = 1; y.insp = true; ev.push({ t: 'say', k: 'heroic' }, { t: 'gift', name: 'Heroic Warrior', text: 'You have Inspiration: roll any d20 again.' }); }
   if (y.holy && !--y.holy) ev.push({ t: 'cond', to: 'you', id: 'holy', on: false });
   if (y.haste) { y.haste--; y.action++; ev.push({ t: 'say', k: y.haste ? 'hasteOn' : 'hasteEnd' }); }
+  y.halo = 0; y.bit = false; if (y.blur && !--y.blur) ev.push({ t: 'cond', to: 'you', id: 'blur', on: false }); if (y.innate && y.innate < 90 && !--y.innate) ev.push({ t: 'cond', to: 'you', id: 'innate', on: false }, { t: 'say', k: 'innateEnd' });
+  if (y.innate && sheetOf(b.hero).moves.includes('apotheosis') && y.embers < sheetOf(b.hero).embers) { y.embers++; ev.push({ t: 'say', k: 'apotheosis' }, { t: 'ember', n: y.embers }); }
   if (foeOf(b).grows && b.round > 1) { b.foe.grown = (b.foe.grown || 0) + foeOf(b).grows; ev.push({ t: 'grown', n: b.foe.grown }); }
   if (y.tough && !--y.tough) ev.push({ t: 'cond', to: 'you', id: 'tough', on: false }, { t: 'say', k: 'stoneEnd' });
   if (y.rage && y.rage < 90 && !--y.rage) ev.push({ t: 'cond', to: 'you', id: 'rage', on: false }, { t: 'say', k: 'rageEnd' });
@@ -124,8 +139,9 @@ function yourTurn(b, ev) {
   if (fight(b).pages && b.round > 1 && b.pages > 0) { b.pages--; ev.push({ t: 'leaf', n: b.pages }); }
   becomes(b, ev); return ev;
 }
-const notes = (b, id) => ((pathOf(b.hero).notes || []).includes(id) ? modOf(b, {}) : 0) + (b.hero.kept === 'gloves' && practiced(b.hero, MOVES[id]) ? 2 : 0) + (b.hero.shape === 'keen' && practiced(b.hero, MOVES[id]) ? 3 : 0);          // the gloves they kept for you: 2 more on everything that's free. A keen blade: 3 more
+const notes = (b, id) => ((pathOf(b.hero).notes || []).includes(id) ? modOf(b, {}) : 0) + (id === 'blast' && sheetOf(b.hero).moves.includes('agonizing') ? modOf(b, {}) : 0) + (b.hero.kept === 'gloves' && practiced(b.hero, MOVES[id]) ? 2 : 0) + (b.hero.shape === 'keen' && practiced(b.hero, MOVES[id]) ? 3 : 0);          // the gloves they kept for you: 2 more on everything that's free. A keen blade: 3 more
 export const modOf = (b, m) => sheetOf(b.hero).mod[m.by || CLASSES[b.hero.cls].attack];
+export const needs = (b, m) => foeOf(b)[m.vs] - (m.vs === 'ac' ? b.foe.melted || 0 : 0);          // what you've got to roll, all told
 export const bloodied = (b) => b.foe.hp > 0 && (!!b.foe.halved || b.foe.hp <= b.foe.max / 2);          // halved: it's been down to half, and it'll go on listening even if it mends
 
 const SHIFT = ['claws', 'sitOn', 'unshape', 'dodge'];          // what a bear can do
@@ -134,8 +150,8 @@ export function moves(b) {
   const y = b.you, F = fight(b), scary = dread(b), list = [...(y.beast ? SHIFT : sheetOf(b.hero).moves), ...(b.props || F.props || [])], path = pathOf(b.hero); if (y.potion) list.push('potion'); if (y.faded) list.unshift('warm'); if (y.doubts) list.unshift('shakeOff'); if (F.lamps) { if (b.light) list.push('douse'); else list.unshift('relight'); } if (F.dark && !b.heard) list.unshift('listen'); if (F.lid && b.foe.shut) list.unshift('knockLid'); if (F.pages && b.leaves?.length) list.unshift('turnBack'); if (y.caught) list.unshift('breakFree'); if (F.mercy && bloodied(b)) list.push('mercy'); if (scary) list.unshift('only');
   return list.map((id) => {
     const m = MOVES[id].prop && path.nimble ? { ...MOVES[id], use: 'free' } : id === 'only' ? { ...MOVES[id], use: friendly(b) ? 'free' : 'bonus', target: friendly(b) ? 0 : scary.how === 'beat' ? 13 : 16 } : id === 'relight' ? { ...MOVES[id], use: b.pinched || b.lamps ? 'free' : 'bonus', short: b.pinched ? 'It’s the same one' : b.lamps ? `${b.lamps} left in the bag` : 'Undo your top button' } : id === 'turnBack' ? { ...MOVES[id], name: `Turn back to ${BACK[b.leaves[0]].name}`, short: BACK[b.leaves[0]].short, icon: BACK[b.leaves[0]].icon } : MOVES[id], cost = Math.max(0, (m.cost || 0) - (m.shape && path.wild ? 1 : 0)), f = b.foe; let why = '';
-    if (m.once && y.used[id]) why = 'Used'; else if (m.word && !bloodied(b)) why = 'Not till it’s down to half'; else if (m.quiver && f.quiver) why = 'Any minute now'; else if (m.use === 'auto') why = 'Waits'; else if (m.use === 'action' && !y.action) why = 'No action left'; else if (m.use === 'bonus' && !y.bonus) why = 'No bonus action left';
-    else if (cost > y.embers) why = 'Not enough Embers'; else if (m.near && b.far) why = 'Too far. Close in'; else if (m.mercy && y.beast) why = 'You’re a bear'; else if ((m.heal || m.heals) && y.hp >= y.max && !(m.gain && y.embers < sheetOf(b.hero).embers)) why = 'You’re not hurt'; else if (m.rage && y.rage) why = 'You already are'; else if (m.refill && y.embers >= sheetOf(b.hero).embers) why = 'You’ve got plenty'; else if (m.deathWard && y.warded) why = 'You’ve got one'; else if (m.haste && y.haste) why = 'Already quick'; else if (m.hearten && y.hearten) why = 'Already humming'; else if (m.glow && f.glow) why = 'It’s glowing'; else if (m.blind && !m.dmg && f.blind) why = 'It can’t see'; else if (m.tough && y.tough) why = 'Already set'; else if (m.holy && y.holy) why = 'Already shining'; else if (m.tangle && f.tangled) why = 'It’s stuck'; else if (m.fear && f.frightened) why = 'Already Frightened'; else if (m.dodge && y.dodge) why = 'Already set'; else if (m.night && y.tough) why = 'Already set'; else if (m.bless && y.bless) why = 'Already blessed'; else if (m.hide && y.hidden) why = 'Already hidden'; else if (m.extra && y.action) why = 'Use your action first'; else if (m.stun && b.foe.stunned) why = 'It’s already out'; else if (m.sheep && f.sheep) why = 'It’s a sheep'; else if (m.aura && y.aura) why = 'They’re already here'; else if (m.spirit && y.spirit) why = 'Already swinging'; else if (m.aim && y.up) why = 'You’re already set'; else if (m.misty && (b.far || y.caught)) why = y.caught ? stuck(b) : 'Already Far'; else if (m.healTo && y.hp >= Math.ceil(y.max * m.healTo)) why = 'Not hurt enough'; else if (m.coat && y.coat) why = 'It’s on the blade'; else if ((m.ward && y.ward) || (m.line && y.line)) why = 'Already up'; else if (m.double && y.cover) why = 'Somebody’s got you'; else if (m.steal && f.bare) why = 'You’ve got it'; else if (m.shrink && f.small) why = 'Already small'; else if (m.noShadow && f.noShadow > 1) why = 'No shadow';
+    if (m.once && (y.used[id] || 0) >= (id === 'layOn' && sheetOf(b.hero).moves.includes('restoring') ? 2 : 1)) why = 'Used'; else if (m.word && !bloodied(b)) why = 'Not till it’s down to half'; else if (m.quiver && f.quiver) why = 'Any minute now'; else if (m.use === 'auto') why = 'Waits'; else if (m.use === 'action' && !y.action) why = 'No action left'; else if (m.use === 'bonus' && !y.bonus) why = 'No bonus action left';
+    else if (cost > y.embers) why = 'Not enough Embers'; else if (m.near && b.far) why = 'Too far. Close in'; else if (m.mercy && y.beast) why = 'You’re a bear'; else if ((m.heal || m.heals) && y.hp >= y.max && !(m.gain && y.embers < sheetOf(b.hero).embers)) why = 'You’re not hurt'; else if (m.rage && y.rage) why = 'You already are'; else if (m.refill && y.embers >= sheetOf(b.hero).embers) why = 'You’ve got plenty'; else if (m.deathWard && y.warded) why = 'You’ve got one'; else if (m.haste && y.haste) why = 'Already quick'; else if (m.hearten && y.hearten) why = 'Already humming'; else if (m.glow && f.glow) why = 'It’s glowing'; else if (m.blind && !m.dmg && f.blind) why = 'It can’t see'; else if (m.tough && y.tough) why = 'Already set'; else if (m.holy && y.holy) why = 'Already shining'; else if (m.tangle && f.tangled) why = 'It’s stuck'; else if (m.fear && f.frightened) why = 'Already Frightened'; else if (m.dodge && y.dodge) why = 'Already set'; else if (m.night && y.tough) why = 'Already set'; else if (m.bless && y.bless) why = 'Already blessed'; else if (m.hide && y.hidden) why = 'Already hidden'; else if (m.extra && y.action) why = 'Use your action first'; else if (m.stun && b.foe.stunned) why = 'It’s already out'; else if (m.sheep && f.sheep) why = 'It’s a sheep'; else if (m.aura && y.aura) why = id === 'nimbus' ? 'Already shining' : 'They’re already here'; else if (m.mark && f[m.mark]) why = 'You’ve picked it out'; else if ((m.favor && y.favor) || (m.sacred && y.sacred)) why = 'Already shining'; else if (m.innate && y.innate) why = 'You already are'; else if (m.blur && y.blur) why = 'Already blurred'; else if (m.soothe && f.care) why = 'It’s thinking about it'; else if (m.thorns && f.thorns) why = 'Already there'; else if (m.dominates && (f.turned || f.stunned)) why = 'It’s not itself'; else if (m.cage && f.tangled) why = 'It’s stuck'; else if (m.spirit && y.spirit) why = 'Already swinging'; else if (m.aim && y.up) why = 'You’re already set'; else if (m.misty && (b.far || y.caught)) why = y.caught ? stuck(b) : 'Already Far'; else if (m.healTo && y.hp >= Math.ceil(y.max * m.healTo)) why = 'Not hurt enough'; else if (m.coat && y.coat) why = 'It’s on the blade'; else if ((m.ward && y.ward) || (m.line && y.line)) why = 'Already up'; else if (m.double && y.cover) why = 'Somebody’s got you'; else if (m.steal && f.bare) why = 'You’ve got it'; else if (m.shrink && f.small) why = 'Already small'; else if (m.noShadow && f.noShadow > 1) why = 'No shadow';
     return { ...m, id, name: m.leaf ? m.name : callName(b.hero, id), ...(id === 'mercy' ? F.mercyAs : null), ...(id === 'only' ? { name: `“It’s only ${F.fears[scary.id].who}”`, icon: F.fears[scary.id].turn.icon, short: friendly(b) ? '3d6. You’re friends, so no roll' : MOVES.only.short } : null), dmg: diceFor(b.hero, m), cost, target: id === 'mercy' ? F.mercy : m.target, ok: b.phase === 'you' && !why, why };
   });
 }
@@ -151,7 +167,8 @@ export const anythingLeft = (b) => moves(b).some((m) => m.ok) || mates(b).some((
 // What the next attack would get, for the screen and for the roll itself.
 export function edge(b, m) {
   const adv = [], dis = [], f = b.foe, y = b.you, it = foeOf(b).many ? 'They’re' : 'It’s';
-  if (m.vs !== 'will') { if (f.prone) adv.push(`${it} Prone`); if (f.stunned) adv.push(`${it} Stunned`); if (f.sheep) adv.push('It’s a sheep'); if (f.tangled) adv.push(`${it} Restrained`); if (f.glow) adv.push(b.you.used.match || fight(b).pages ? `${it} lit up` : 'Faerie Fire'); if (f.blind) adv.push(`${it} Blinded`); if (f.agape) adv.push('Its lid’s up'); if (b.lit) adv.push('Guiding Bolt'); if (y.hidden) adv.push('Hidden'); if (y.up) adv.push(y.up); }
+  if (m.vs !== 'will') { if (f.prone) adv.push(`${it} Prone`); if (f.stunned) adv.push(`${it} Stunned`); if (f.sheep) adv.push('It’s a sheep'); if (f.tangled) adv.push(`${it} Restrained`); if (f.glow) adv.push(b.you.used.match || fight(b).pages || b.hero.cls === 'paladin' ? `${it} lit up` : 'Faerie Fire'); if (f.blind) adv.push(`${it} Blinded`); if (f.agape) adv.push('Its lid’s up'); if (b.lit) adv.push('Guiding Bolt'); if (y.hidden) adv.push('Hidden'); if (y.up) adv.push(y.up); }
+  if (y.innate) adv.push('Innate Sorcery'); if (f.marked && sheetOf(b.hero).moves.includes('precise')) adv.push('Hunter’s Mark');
   if (foeOf(b).wise && m.use === 'action' && y.was === m.id) dis.push('They’ve seen that one'); if (m.adv) adv.push(m.adv); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained'); if (y.faded) dis.push('Faded'); if (fight(b).lamps && b.light === false) dis.push('It’s dark');
   return { adv, dis };
 }
@@ -171,10 +188,17 @@ export function mate(b, id) {
 const more = (b) => (pathOf(b.hero).mend ? pathOf(b.hero).mend + b.hero.level : 0);
 export function act(b, id) {
   const m = moves(b).find((x) => x.id === id), ev = []; if (!m || !m.ok) return ev; const y = b.you;
-  if (m.use === 'action') y.action--; if (m.use === 'bonus') y.bonus--; if (m.cost) { y.embers -= m.cost; ev.push({ t: 'ember', n: y.embers }); if (sheetOf(b.hero).moves.includes('boonRecall')) { const n = die(b, 4); ev.push({ t: 'dice', dice: [{ s: 4, n }], plus: 0, label: 'Spell Recall' }); if (n > 2) { y.embers += m.cost; ev.push({ t: 'say', k: 'boonRecall' }, { t: 'ember', n: y.embers }); } } } if (m.once && !m.prop) y.used[id] = 1;
-  if (m.extra) { y.action += m.extra === true ? 1 : m.extra; ev.push({ t: 'surge' }); return ev; }
+  if (m.use === 'action') y.action--; if (m.use === 'bonus') y.bonus--; if (m.cost) { spend(b, m.cost, ev); if (sheetOf(b.hero).moves.includes('boonRecall')) { const n = die(b, 4); ev.push({ t: 'dice', dice: [{ s: 4, n }], plus: 0, label: 'Spell Recall' }); if (n > 2) { y.embers += m.cost; ev.push({ t: 'say', k: 'boonRecall' }, { t: 'ember', n: y.embers }); } } } if (m.once && !m.prop) y.used[id] = (y.used[id] || 0) + 1;
+  if (m.cost && !m.hic && pathOf(b.hero).hiccup) { const n = die(b, 6), up = n >= pathOf(b.hero).hiccup; ev.push({ t: 'dice', dice: [{ s: 6, n }], plus: 0, label: up ? 'Hic!' : 'No hiccup' }); if (up) { ev.push({ t: 'hic' }); spray(b, ev); } }
+  if (m.extra) { y.action += m.extra === true ? 1 : m.extra; ev.push({ t: 'surge', k: id === 'quicken' ? id : '' }); return ev; }
   if (m.word) { ev.push({ t: 'say', k: id }, { t: 'strike', id, ok: true }); stun(b, ev); return ev; }
   if (m.only && !m.target) return faced(b, null, ev);
+  if (m.mark) { b.foe[m.mark] = true; ev.push({ t: 'say', k: id }, { t: 'cond', to: 'foe', id: m.mark, on: true }); return ev; }
+  if (m.favor || m.sacred) { y[m.favor ? 'favor' : 'sacred'] = true; ev.push({ t: 'bless', k: id }); return ev; }
+  if (m.innate) { y.innate = sheetOf(b.hero).moves.includes('incarnate') ? 99 : m.innate; ev.push({ t: 'surge', k: id }, { t: 'cond', to: 'you', id: 'innate', on: true }); return ev; }
+  if (m.blur) { y.blur = m.blur; ev.push({ t: 'shield', k: id }, { t: 'cond', to: 'you', id: 'blur', on: true }); return ev; }
+  if (m.thorns && !m.vs) { b.foe.thorns = id; ev.push({ t: 'say', k: id }, { t: 'cond', to: 'foe', id, on: true }); return ev; }
+  if (m.cage) { b.foe.tangled = m.cage; ev.push({ t: 'say', k: id }, { t: 'cond', to: 'foe', id: 'tangled', on: true, k: 'cage' }); return ev; }
   if (m.dodge) { y.dodge = true; ev.push({ t: 'dodge', k: m.use === 'bonus' ? id : '' }); return ev; }
   if (m.rage) { y.rage = m.rage; ev.push({ t: 'surge', k: 'rage' }, { t: 'cond', to: 'you', id: 'rage', on: true }); return ev; }
   if (m.shape) { y.beast = y.beastMax = beastly(b.hero); ev.push({ t: 'shape', on: true, n: y.beast }); return ev; }
@@ -192,7 +216,7 @@ export function act(b, id) {
   if (m.deathWard) { y.warded = true; ev.push({ t: 'bless', k: id }); return ev; }
   if (m.refill) { y.embers = Math.min(sheetOf(b.hero).embers, y.embers + m.refill); ev.push({ t: 'surge', k: id }, { t: 'ember', n: y.embers }); return ev; }
   if (m.hearten && !m.skill) { y.hearten = m.hearten; ev.push({ t: 'bless', k: 'heroism' }); return ev; }
-  if (m.heals) { const n = Math.min(y.max - y.hp, m.heals + more(b)); y.hp += n; ev.push({ t: 'say', k: id }, { t: 'heal', n, hp: y.hp }); color(b, ev); return ev; }
+  if (m.heals) { const n = Math.min(y.max - y.hp, (m.heals === 'lay' ? layOf(b.hero) : m.heals) + more(b)); y.hp += n; ev.push({ t: 'say', k: id }, { t: 'heal', n, hp: y.hp }); color(b, ev); if (id === 'layOn' && sheetOf(b.hero).moves.includes('restoring')) letGo(b, ev); return ev; }
   if (m.leap && b.far) { b.far = false; ev.push({ t: 'step', who: 'you', far: false, quiet: true }); }
   if (m.bless) { y.bless = true; ev.push({ t: 'bless' }); return ev; }
   if (m.aim) { y.up = 'Steady aim'; y.step = 0; ev.push({ t: 'dodge', k: 'aim' }); return ev; }
@@ -205,17 +229,17 @@ export function act(b, id) {
   if (m.coat) { y.coat = m.coat; ev.push({ t: 'dodge', k: 'vial' }); return ev; }
   if (m.ward) { y.ward = m.ward; y.wardAs = m.name; ev.push({ t: 'bless', k: id }); return ev; }
   if (m.double) { y.cover = 'mirror'; ev.push({ t: 'shield', k: 'mirror' }); return ev; }
-  if (m.healTo) { const n = Math.ceil(y.max * m.healTo) - y.hp; y.hp += n; ev.push({ t: 'say', k: m.frees ? id : 'preserve' }, { t: 'heal', n, hp: y.hp }); color(b, ev); if (m.frees) for (const k of ['caught', 'prone', 'doubts']) if (y[k]) { y[k] = k === 'doubts' ? 0 : false; ev.push({ t: 'cond', to: 'you', id: k, on: false }); } return ev; }
-  if (m.heal) { const dice = throwDice(b, m.heal), plus = (m.plus === 'mod' ? modOf(b, m) : m.plus) + more(b), n = Math.min(y.max - y.hp, sum(dice) + plus); y.hp += n; if (id === 'potion') { y.potion--; ev.push({ t: 'say', k: 'potion' }); } if (id === 'heal') ev.push({ t: 'say', k: 'heal' }); ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'heal', n, hp: y.hp }); if (m.gain) { y.embers = Math.min(sheetOf(b.hero).embers, y.embers + m.gain); ev.push({ t: 'ember', n: y.embers }); } color(b, ev); return ev; }
+  if (m.healTo) { const n = Math.ceil(y.max * m.healTo) - y.hp; y.hp += n; ev.push({ t: 'say', k: m.frees ? id : 'preserve' }, { t: 'heal', n, hp: y.hp }); color(b, ev); if (m.frees) letGo(b, ev); return ev; }
+  if (m.heal) { const dice = throwDice(b, m.heal), plus = (m.plus === 'mod' ? modOf(b, m) : m.plus) + more(b), n = Math.min(y.max - y.hp, sum(dice) + plus); y.hp += n; if (id === 'potion') { y.potion--; ev.push({ t: 'say', k: 'potion' }); } if (id === 'heal' || id === 'cure') ev.push({ t: 'say', k: id }); ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'heal', n, hp: y.hp }); if (m.gain) { y.embers = Math.min(sheetOf(b.hero).embers, y.embers + m.gain); ev.push({ t: 'ember', n: y.embers }); } color(b, ev); return ev; }
   if (m.skill) {
     const k = bestOf(b.hero, m.skill), adv = [...k.adv]; if (m.mercy && b.warm) adv.push(typeof b.warm === 'string' ? b.warm : fight(b).kindly || (b.id === 'tomb' ? 'You asked nicely' : 'You asked first')); if (m.mercy && b.hero.shape === 'kind') adv.push('It’s gone kind'); if (m.prop && y.used.wobble) adv.push('It’s loose'); if (m.prop && pathOf(b.hero).nimble) adv.push('Thief'); if (m.mercy) vow(b, ['spare', 'kind'], ev);
     const might = (m.prop || m.free) && k.name === 'Athletics' && sheetOf(b.hero).moves.includes('might'), r = test(b, ev, { label: k.name, parts: k.parts, target: m.target, adv, dmg: m.dmg ? { dice: [...throwDice(b, m.dmg), ...(might ? gold(b, 6, 2) : [])], plus: 0 } : null }); r.what = 'check'; if (might && !r.ok) { r.parts = [...r.parts, ['Indomitable Might', r.target - r.total]]; settle(r); } return offer(b, r, { k: 'move', id }, ev);
   }
   if (m.dmg) b.last = { name: m.name, dmg: m.dmg, plus: (m.add ? modOf(b, m) : m.plus || m.flat || 0) + notes(b, id) + angry(b, m) }; if (m.use === 'action') y.did = id;          // something may be watching what you do
-  if (!m.vs) { const dice = [...throwDice(b, m.dmg), ...(m.chorus ? b.friends.map(() => ({ s: 6, n: die(b, 6), sneak: true })) : []), ...encore(b, m, id)], plus = m.flat + notes(b, id); ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'strike', id, ok: true }); hurtFoe(b, sum(dice) + plus, m.look, ev); return after(b, ev); }          // never misses
+  if (!m.vs) { const dice = [...cast(b, m), ...(m.chorus ? b.friends.map(() => ({ s: 6, n: die(b, 6), sneak: true })) : []), ...encore(b, m, id)], plus = m.flat + notes(b, id); ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'strike', id, ok: true }); hurtFoe(b, sum(dice) + plus, m.look, ev); if (m.prone) knock(b, ev); if (m.hic && b.foe.hp > 0) { ev.push({ t: 'hic' }); spray(b, ev); } return after(b, ev); }          // never misses
   const mod = modOf(b, m), { adv, dis } = edge(b, m), sneak = m.sneak && !y.sneaked && adv.length && !dis.length, sly = sneak ? (y.hidden && pathOf(b.hero).lurk ? 2 : 1) : 0, wet = y.coat && m.dmg ? throwDice(b, y.coat).map((d) => ({ ...d, sneak: true })) : [];
-  const dmg = m.dmg ? { dice: [...throwDice(b, m.dmg), ...Array.from({ length: sly }, () => ({ s: 6, n: die(b, 6), sneak: true })), ...wet, ...encore(b, m, id), ...owed(b, m), ...(y.brave ? gold(b, 8, 1) : [])], plus: (m.add ? mod : m.plus || 0) + notes(b, id) + angry(b, m) } : null;
-  const r = test(b, ev, { label: m.name, parts: [[ABILITIES[m.by || CLASSES[b.hero.cls].attack], mod], ['Training', sheetOf(b.hero).prof], ...(sure(b) ? [['Glasses', sure(b)]] : []), ...(y.doubts ? [['Doubts', -y.doubts]] : [])], target: foeOf(b)[m.vs], vs: m.vs, adv, dis, extra: [...blessing(b), ...(y.flourish ? [{ s: 4, n: die(b, 4), name: 'Flourish' }] : [])], dmg }); r.attack = true; r.what = 'attack'; if (m.reckless) { y.open = true; ev.push({ t: 'cond', to: 'you', id: 'open', on: true }); } r.sneak = !!sneak; r.crit = keen(b); settle(r);
+  const dmg = m.dmg ? { dice: [...cast(b, m), ...Array.from({ length: sly }, () => ({ s: 6, n: die(b, 6), sneak: true })), ...wet, ...encore(b, m, id), ...owed(b, m), ...picked(b, m, id), ...(y.brave ? gold(b, 8, 1) : [])], plus: (m.add ? mod : m.plus || 0) + notes(b, id) + angry(b, m) } : null;
+  const r = test(b, ev, { label: m.name, parts: [[ABILITIES[m.by || CLASSES[b.hero.cls].attack], mod], ['Training', sheetOf(b.hero).prof], ...(y.sacred ? [['Sacred Weapon', sheetOf(b.hero).mod.cha]] : []), ...(sure(b) ? [['Glasses', sure(b)]] : []), ...(y.doubts ? [['Doubts', -y.doubts]] : [])], target: needs(b, m), vs: m.vs, adv, dis, extra: [...blessing(b), ...(y.flourish ? [{ s: 4, n: die(b, 4), name: 'Flourish' }] : [])], dmg }); r.attack = true; r.what = 'attack'; if (m.reckless) { y.open = true; ev.push({ t: 'cond', to: 'you', id: 'open', on: true }); } r.sneak = !!sneak; r.crit = keen(b); settle(r);
   if (!r.ok && b.hero.lent === 'penny' && !y.used.penny) { y.used.penny = 1; ev.push({ t: 'roll', roll: { ...r, d: [...r.d] } }, { t: 'gift', name: 'The lucky penny', text: 'It’s got a head on both sides. Roll again.' }); again(b, r, ev); }          // show the miss first, as it was: r is about to change
   y.flourish = false; y.hidden = false; y.up = ''; y.brave = false; b.lit = false;
   return offer(b, r, { k: 'move', id }, ev);
@@ -227,6 +251,16 @@ const gold = (b, s, n) => Array.from({ length: n }, () => ({ s, n: die(b, s), sn
 const angry = (b, m) => (b.you.rage && axe(m) && !m.prop ? 2 : 0);
 const encore = (b, m, id) => (pathOf(b.hero).verse && m.use === 'action' && b.you.was !== id ? gold(b, 8, 1) : id === 'flurry' && sheetOf(b.hero).moves.includes('heightened') ? gold(b, 10, 1) : []);
 const owed = (b, m) => { const y = b.you, p = pathOf(b.hero); return [...gold(b, 6, p.frenzy && y.rage && axe(m) ? 1 : 0), ...gold(b, 8, (p.grudge ? Math.min(3, y.grudge || 0) : 0) + (m.tally ? Math.min(m.tally, y.hurts || 0) : 0)), ...gold(b, 6, y.calm ? 2 : 0)]; };
+// Dice that go off: some of them roll again, and some of them come in pairs.
+function cast(b, m) {
+  const dice = throwDice(b, m.dmg), at = (m.bursts || 0) - (b.you.innate && sheetOf(b.hero).moves.includes('apotheosis') ? 1 : 0);
+  if (m.bursts) for (let i = 0; i < dice.length && dice.length < 14; i++) if (dice[i].n >= at) dice.push({ s: dice[i].s, n: die(b, dice[i].s), sneak: true, boom: true });
+  if (m.twins && new Set(dice.map((d) => d.n)).size < dice.length) dice.push(...throwDice(b, m.twins).map((d) => ({ ...d, sneak: true, twin: true }))); return dice;
+}
+// What the later classes add to a hit: a mark, a hex, a bit of light, a second go at the same place.
+const arrow = (m) => m.look === 'arrow' || m.look === 'volley';
+const picked = (b, m, id) => { const y = b.you, f = b.foe, knows = sheetOf(b.hero).moves, p = pathOf(b.hero); return [...gold(b, 4, y.favor && (axe(m) || arrow(m)) ? 1 : 0), ...gold(b, 8, (m.look === 'cut' && m.use === 'action' && knows.includes('radiant') ? 1 : 0) + (p.wounded && m.use === 'action' && f.hp < f.max ? 1 : 0)), ...gold(b, 6, (f.marked && arrow(m) && m.use === 'action' ? markOf(b.hero) : 0) + (f.hexed ? 1 : 0)), ...(id === 'blast' && knows.includes('lifedrinker') ? gold(b, 8, 1).map((d) => ({ ...d, drunk: true })) : [])]; };
+const letGo = (b, ev) => { for (const k of ['caught', 'prone', 'doubts']) if (b.you[k]) { b.you[k] = k === 'doubts' ? 0 : false; ev.push({ t: 'cond', to: 'you', id: k, on: false }); } };
 // Two pages back, and there's somebody there who'd like a word.
 function leafBack(b, ev) {
   const y = b.you, k = b.leaves.shift(), d = BACK[k].does, roll = (x, plus, label) => { const dice = throwDice(b, x); ev.push({ t: 'dice', dice, plus, label }); return sum(dice) + plus; }; b.pages += 2; ev.push({ t: 'back', k, n: b.pages });
@@ -254,6 +288,8 @@ function landed(b, id, r, ev) {
   if (m.prop) { ev.push({ t: 'prop', id, ok: r.ok }); if (r.ok) { y.used[id] = 1; b.tale.props.push(id); if (m.noShadow) b.foe.noShadow = 99; if (m.hush) b.hush = 1; if (m.rub) b.foe.grown = 0; if (r.dmg) hurtFoe(b, sum(r.dmg.dice), m.look, ev, id); if (m.prone) knock(b, ev); if (m.burn) ignite(b, ev); if (m.stun) stun(b, ev); for (const k of ['nod', 'care']) if (m[k] && b.foe.hp > 0) { b.foe[k] = m[k]; ev.push({ t: 'cond', to: 'foe', id: k, on: true }); } if (m.care) b.warm = m.kindly; if (m.hearten) y.hearten = Math.max(y.hearten, m.hearten); if (m.rattle && b.foe.hp > 0) { b.foe.rattled = true; ev.push({ t: 'cond', to: 'foe', id: 'rattled', on: true }); } if (m.blind && b.foe.hp > 0) { b.foe.blind = m.blind; ev.push({ t: 'cond', to: 'foe', id: 'blind', on: true }); } if (m.tangle && b.foe.hp > 0) { b.foe.tangled = m.tangle; ev.push({ t: 'cond', to: 'foe', id: 'tangled', on: true }); } if (m.fear && b.foe.hp > 0) { b.foe.frightened = m.fear; ev.push({ t: 'cond', to: 'foe', id: 'frightened', on: true }); } } else y.used.wobble = 1; return after(b, ev); }
   const path = pathOf(b.hero), crit = r.ok && r.nat >= (r.crit || 20), part = !r.ok && (m.half || (path.sure && id === 'fireBolt')), burn = m.burn || (path.flare && (id === 'sacredFlame' || id === 'guidingBolt')); ev.push({ t: 'strike', id, ok: r.ok, crit, part });
   if (r.ok && m.shrink) { f.small = m.shrink; ev.push({ t: 'cond', to: 'foe', id: 'small', on: true }); return after(b, ev); } if (!r.ok && m.shrink) return ev;
+  if (m.soothe || m.thorns || m.dominates) { const [k, v] = m.soothe ? ['care', m.soothe] : m.thorns ? ['thorns', id] : ['turned', true]; if (r.ok) { if (m.dominates) open(b, ev); f[k] = v; ev.push({ t: 'say', k: id }, { t: 'cond', to: 'foe', id: m.thorns ? id : k, on: true }); } return after(b, ev); }
+  if (m.melts && (f.melted || 0) < m.melts) { f.melted = m.melts; ev.push({ t: 'say', k: id }, { t: 'cond', to: 'foe', id: 'melted', on: true }); }
   if (m.sheep) { if (r.ok) { f.sheep = m.sheep; f.prone = false; ev.push({ t: 'cond', to: 'foe', id: 'sheep', on: true }); } return after(b, ev); }
   if (!r.ok && sheetOf(b.hero).moves.includes('studied')) { y.up = 'You studied it'; ev.push({ t: 'say', k: 'studied' }); }
   if (m.fear || m.tangle || m.glow || (m.blind && !m.dmg)) { const k = m.fear ? 'frightened' : m.tangle ? 'tangled' : m.glow ? 'glow' : 'blind'; if (r.ok) { f[k] = m.fear || m.tangle || m.glow || m.blind; ev.push({ t: 'cond', to: 'foe', id: k, on: true }); } return after(b, ev); }
@@ -261,7 +297,8 @@ function landed(b, id, r, ev) {
     if (r.sneak) y.sneaked = true; if (r.dmg) { y.coat = ''; y.grudge = 0; y.calm = false; } if (m.stun && !r.dmg) { stun(b, ev); return after(b, ev); }
     let n = sum(r.dmg.dice) + r.dmg.plus;
     if (crit) { const more = r.dmg.dice.map((d) => ({ s: d.s, n: die(b, d.s) })); ev.push({ t: 'dice', dice: more, plus: 0, label: `Natural ${r.nat}: roll the damage again` }); n += sum(more); if (path.spark && y.embers < sheetOf(b.hero).embers) { y.embers++; ev.push({ t: 'ember', n: y.embers }); } }
-    hurtFoe(b, n, m.look, ev); if (m.prism && f.hp > 0) spray(b, ev); if (m.prone || (path.topple && id === 'flurry')) knock(b, ev); if (m.stun) stun(b, ev); if (m.blind && f.hp > 0) { f.blind = m.blind; ev.push({ t: 'cond', to: 'foe', id: 'blind', on: true }); } if (m.rattle && f.hp > 0 && !f.rattled) { f.rattled = true; ev.push({ t: 'cond', to: 'foe', id: 'rattled', on: true }); } if (m.lit && f.hp > 0) b.lit = true; if (burn || (crit && m.look === 'fire')) ignite(b, ev); if (LIGHT.includes(m.look)) color(b, ev);
+    if (r.dmg.dice.some((d) => d.boom)) ev.push({ t: 'say', k: 'boom' }); else if (r.dmg.dice.some((d) => d.twin)) ev.push({ t: 'say', k: 'twins' }); y.bit = true; const lit = r.smote || (m.look === 'cut' && (y.favor || sheetOf(b.hero).moves.includes('radiant'))); if (lit) f.seared = true;
+    hurtFoe(b, n, m.look, ev); for (const [k, v] of [['glow', m.glows], ['tangled', m.binds], ['frightened', m.scares]]) if (v && f.hp > 0) { f[k] = Math.max(f[k], v); ev.push({ t: 'cond', to: 'foe', id: k, on: true, k: m.binds ? id : '' }); } if (lit) color(b, ev); const sip = Math.min(y.max - y.hp, sum(r.dmg.dice.filter((d) => d.drunk))); if (sip > 0) { y.hp += sip; ev.push({ t: 'heal', n: sip, hp: y.hp }); color(b, ev); } if (m.prism && f.hp > 0) spray(b, ev); if (m.prone || (path.topple && id === 'flurry')) knock(b, ev); if (m.stun) stun(b, ev); if (m.blind && f.hp > 0) { f.blind = m.blind; ev.push({ t: 'cond', to: 'foe', id: 'blind', on: true }); } if (m.rattle && f.hp > 0 && !f.rattled) { f.rattled = true; ev.push({ t: 'cond', to: 'foe', id: 'rattled', on: true }); } if (m.lit && f.hp > 0) b.lit = true; if (burn || (crit && m.look === 'fire')) ignite(b, ev); if (LIGHT.includes(m.look)) color(b, ev);
     if (m.push && ranged(b) && f.hp > 0 && !b.far) { b.far = true; ev.push({ t: 'step', who: 'foe', far: true }); }
   } else if (part) { hurtFoe(b, Math.floor((sum(r.dmg.dice) + r.dmg.plus) / 2), m.look, ev); if (m.fells) knock(b, ev); } else if (m.graze) { ev.push({ t: 'say', k: 'graze' }); hurtFoe(b, m.add ? modOf(b, m) : m.plus, m.look, ev); }
   if (m.drink && y.hp < y.max) { const dice = throwDice(b, m.drink), n = Math.min(y.max - y.hp, sum(dice) + 2); y.hp += n; ev.push({ t: 'dice', dice, plus: 2, label: m.name }, { t: 'heal', n, hp: y.hp }); color(b, ev); }
@@ -288,7 +325,8 @@ function after(b, ev) {
 export function endTurn(b) {
   if (b.phase !== 'you') return []; const ev = [], y = b.you;
   if (y.spirit) { y.spirit--; const id = y.spiritAs || 'spirit', m = MOVES[id], dice = throwDice(b, m.swells ? `${2 * (3 - y.spirit)}d6` : m.spirit === true ? '1d6' : m.spirit); ev.push({ t: 'say', k: id }, { t: 'spirit', k: id }, { t: 'dice', dice, plus: 0, label: m.name }); hurtFoe(b, sum(dice), id === 'spirit' ? 'holy' : 'cut', ev); if (b.foe.hp <= 0) return after(b, ev); }
-  if (y.aura && !(ranged(b) && b.far)) { const m = MOVES[y.aura], dice = throwDice(b, m.aura); ev.push({ t: 'say', k: 'aura' }, { t: 'spirit', k: y.aura }, { t: 'dice', dice, plus: 0, label: m.name }); hurtFoe(b, sum(dice), 'holy', ev); if (b.foe.hp <= 0) return after(b, ev); }
+  if (y.aura && !(ranged(b) && b.far)) { const m = MOVES[y.aura], dice = throwDice(b, m.aura); ev.push({ t: 'say', k: y.aura === 'nimbus' ? 'nimbusOn' : 'aura' }, { t: 'spirit', k: y.aura }, { t: 'dice', dice, plus: 0, label: m.name }); hurtFoe(b, sum(dice), 'holy', ev); if (b.foe.hp <= 0) return after(b, ev); }
+  if (y.bit && pathOf(b.hero).badger) { const dice = throwDice(b, pathOf(b.hero).badger), plus = 0; ev.push({ t: 'say', k: 'badger' }, { t: 'spirit', k: 'badger' }, { t: 'dice', dice, plus, label: 'The badger' }); hurtFoe(b, sum(dice) + plus, 'cut', ev); if (b.foe.hp <= 0) return after(b, ev); }
   return foeTurn(b, ev);
 }
 
@@ -310,33 +348,38 @@ function foeTurn(b, ev) {
   if (f.burning) { const n = die(b, 4); f.burning--; ev.push({ t: 'burn' }); hurtFoe(b, n, 'fire', ev); if (!f.burning) ev.push({ t: 'cond', to: 'foe', id: 'burning', on: false }); if (f.hp <= 0) return after(b, ev); }
   if (f.sheep) { f.sheep--; f.prone = false; ev.push({ t: 'baa' }); if (!f.sheep) ev.push({ t: 'cond', to: 'foe', id: 'sheep', on: false }); return yourTurn(b, ev); }
   if (f.stunned) { f.stunned = false; f.prone = false; ev.push({ t: 'skip' }, { t: 'cond', to: 'foe', id: 'stunned', on: false }); return yourTurn(b, ev); }
+  if (f.turned) { f.turned = false; f.prone = false; const dice = throwDice(b, MOVES.dominate.dominates); ev.push({ t: 'turned' }, { t: 'dice', dice, plus: 0, label: MOVES.dominate.name }); hurtFoe(b, sum(dice), 'cut', ev); ev.push({ t: 'cond', to: 'foe', id: 'turned', on: false }); return f.hp <= 0 ? after(b, ev) : yourTurn(b, ev); }          // it hits the nearest thing to it, and that's itself
   if (f.shut) { f.shut = false; ev.push({ t: 'cond', to: 'foe', id: 'shut', on: false }); }
   if (a.shut) { f.shut = true; ev.push({ t: 'shut' }, { t: 'cond', to: 'foe', id: 'shut', on: true }); passed(b); settleDown(b, ev); return yourTurn(b, ev); }          // it goes in, and shuts the door
   if (a.idle) { ev.push({ t: 'idle', k: a.even ? 'evenNone' : a.still ? 'still' : '' }); passed(b); settleDown(b, ev); return yourTurn(b, ev); }
   if (a.mends) { const stuck = f.prone || f.tangled, n = stuck ? 0 : Math.min(a.mends, f.max - f.hp); f.hp += n; ev.push({ t: 'mend', ok: !stuck, n, hp: f.hp }); passed(b); settleDown(b, ev); return yourTurn(b, ev); }          // it gets up, if it can
   if (a.seeks && fight(b).lamps && b.light === false) { ev.push({ t: 'past' }); passed(b); settleDown(b, ev); return yourTurn(b, ev); }          // it's looking for a light, and there isn't one
   if (!lands(b, a)) { if (a.heavy) { ev.push({ t: 'wasted' }); passed(b); settleDown(b, ev); b.far = false; ev.push({ t: 'step', who: 'foe', far: false, quiet: true }); if (a.flops) { ev.push({ t: 'say', k: 'flop' }); knock(b, ev); } return yourTurn(b, ev); } b.far = false; ev.push({ t: 'step', who: 'foe', far: false }); }
+  if (f.thorns) { const dice = throwDice(b, MOVES[f.thorns].thorns); ev.push({ t: 'say', k: `${f.thorns}On` }, { t: 'thorns', k: f.thorns }, { t: 'dice', dice, plus: 0, label: MOVES[f.thorns].name }); hurtFoe(b, sum(dice), 'cut', ev); if (f.hp <= 0) return after(b, ev); }
   b.phase = 'defend'; ev.push({ t: 'windup', name: a.name, heavy: !!a.heavy, copy: !!a.copy, instead: !!a.instead, over: !!a.over, slam: !!a.slam }); return ev;
 }
 function settleDown(b, ev) { const f = b.foe; if (f.prone) { f.prone = false; ev.push({ t: 'cond', to: 'foe', id: 'prone', on: false }); } if (f.frightened) { f.frightened--; if (!f.frightened) ev.push({ t: 'cond', to: 'foe', id: 'frightened', on: false }); } if (f.tangled && !--f.tangled) ev.push({ t: 'cond', to: 'foe', id: 'tangled', on: false }); if (f.blind && !--f.blind) ev.push({ t: 'cond', to: 'foe', id: 'blind', on: false }); if (f.nod && !--f.nod) ev.push({ t: 'cond', to: 'foe', id: 'nod', on: false }); if (f.rattled) { f.rattled = false; ev.push({ t: 'cond', to: 'foe', id: 'rattled', on: false }); } }
 export function guard(b) {               // what you'd defend with, for the screen and for the roll
   const y = b.you, f = b.foe, adv = [], dis = [], parts = [['Armor', sheetOf(b.hero).ac - 10]], it = foeOf(b).many ? 'They’re' : 'It’s';
-  if (y.shield) parts.push(['Shield', 5]); if (y.guard) parts.push([y.guardAs || 'Bram', y.guard]); if (y.holes) parts.push(['Holes', -y.holes]); if (y.ward) parts.push([y.wardAs || 'Shield of Faith', y.ward]); if (y.line) parts.push([y.lineAs || 'Hold the line', y.line]);
-  if (y.dodge) adv.push('Dodging'); if (y.holy) adv.push('Holy Aura'); if (b.heard) adv.push('You heard it coming'); if (y.seen) adv.push('You saw it coming'); if (y.hidden) adv.push('You’re hidden'); if (f.prone) adv.push(`${it} Prone`); if (f.frightened) adv.push(`${it} Frightened`); if (f.rattled) adv.push(`${it} put off`); if (f.nod) adv.push(`${it} nodding off`); if (f.blind) adv.push(`${it} Blinded`); if (f.tangled) adv.push(`${it} Restrained`); if (y.open) dis.push('Reckless'); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained');
+  if (y.shield) parts.push(['Shield', 5]); if (y.guard) parts.push([y.guardAs || 'Bram', y.guard]); if (y.holes) parts.push(['Holes', -y.holes]); if (y.ward) parts.push([y.wardAs || 'Shield of Faith', y.ward]); if (y.line) parts.push([y.lineAs || 'Hold the line', y.line]); if (y.halo) parts.push(['Devotion', y.halo]); if (sheetOf(b.hero).moves.includes('auraP')) parts.push(['Your aura', 2]);
+  if (y.dodge) adv.push('Dodging'); if (y.blur) adv.push('Blurred'); if (sheetOf(b.hero).moves.includes('feral') && swinging(b).heavy) adv.push('Feral Senses'); if (y.holy) adv.push('Holy Aura'); if (b.heard) adv.push('You heard it coming'); if (y.seen) adv.push('You saw it coming'); if (y.hidden) adv.push('You’re hidden'); if (f.prone) adv.push(`${it} Prone`); if (f.frightened) adv.push(`${it} Frightened`); if (f.rattled) adv.push(`${it} put off`); if (f.nod) adv.push(`${it} nodding off`); if (f.blind) adv.push(`${it} Blinded`); if (f.tangled) adv.push(`${it} Restrained`); if (y.open) dis.push('Reckless'); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained');
   return { parts, adv, dis, target: 12 + b.atk };
 }
 export function defend(b) {
   if (b.phase !== 'defend') return [];
   const a = swinging(b), g = guard(b), ev = [], r = test(b, ev, { label: 'Defend', parts: g.parts, target: g.target, adv: g.adv, dis: g.dis, extra: blessing(b), dmg: { dice: throwDice(b, diceOf(b, a)), plus: a.plus, foe: true } });
-  r.attack = true; r.what = 'defend'; settle(r); return offer(b, r, { k: 'defend' }, ev);
+  r.attack = true; r.what = 'defend'; settle(r);
+  if (!r.ok && pathOf(b.hero).reader && !b.you.used.reader) { b.you.used.reader = 1; ev.push({ t: 'roll', roll: { ...r, parts: [...r.parts], d: [...r.d] } }, { t: 'gift', name: 'Somebody Reading', text: 'They’ve tilted the book. It slides straight past you.' }); turnAside(r, 'Tilted'); ev.push({ t: 'roll', roll: r, again: true }); return finish(b, r, { k: 'defend' }, ev); }
+  return offer(b, r, { k: 'defend' }, ev);
 }
 function defended(b, r, ev) {
-  const y = b.you, f = b.foe, a = swinging(b), h = b.hero, free = b.free, half = b.half, less = b.less || 0; b.half = false; b.less = 0; b.free = false; y.hidden = false; y.seen = false; const weak = f.bare || f.small > 0 || f.care > 0, bare = f.bare; if (!free) { passed(b); settleDown(b, ev); }
+  const y = b.you, f = b.foe, a = swinging(b), h = b.hero, free = b.free, half = b.half, less = b.less || 0, hop = b.hop, back = b.rebuke; b.half = false; b.less = 0; b.hop = false; b.rebuke = false; b.free = false; y.hidden = false; y.seen = false; const weak = f.bare || f.small > 0 || f.care > 0, bare = f.bare; if (!free) { passed(b); settleDown(b, ev); }
   if (f.bare) { f.bare = false; ev.push({ t: 'cond', to: 'foe', id: 'bare', on: false }); } if (f.small && !--f.small) ev.push({ t: 'cond', to: 'foe', id: 'small', on: false }); if (f.care && !--f.care) ev.push({ t: 'cond', to: 'foe', id: 'care', on: false });
-  const next = () => { if (!free) { if (a.flops && f.hp > 0) { ev.push({ t: 'say', k: 'flop' }); knock(b, ev); } return yourTurn(b, ev); } b.phase = 'you'; if (!y.caught && !y.prone) { b.far = true; ev.push({ t: 'step', who: 'you', far: true }); } return ev; };
+  const next = () => { if (hop && ranged(b) && !b.far && !free && !y.caught) { b.far = true; ev.push({ t: 'step', who: 'you', far: true, quiet: true }); } if (!free) { if (a.flops && f.hp > 0) { ev.push({ t: 'say', k: 'flop' }); knock(b, ev); } return yourTurn(b, ev); } b.phase = 'you'; if (!y.caught && !y.prone) { b.far = true; ev.push({ t: 'step', who: 'you', far: true }); } return ev; };
   ev.push({ t: 'swing', ok: r.ok, slam: !!a.slam, heavy: !!a.heavy, crit: r.nat === 1, name: a.name, cover: !r.ok && !!y.cover, copy: !!a.copy, even: !!a.even });
   if (r.ok) {
     if (r.nat === 20) { ev.push({ t: 'say', k: 'trip' }); knock(b, ev); }
+    if (pathOf(h).goat && f.hp > 0) { const dice = throwDice(b, pathOf(h).goat), plus = 0; ev.push({ t: 'say', k: 'goat' }, { t: 'spirit', k: 'goat' }, { t: 'dice', dice, plus, label: 'The goat' }); hurtFoe(b, sum(dice) + plus, 'cut', ev); if (f.hp <= 0) { b.phase = 'you'; return after(b, ev); } }
     if (y.line && !b.far && !free) { const dice = throwDice(b, MOVES.holdLine.riposte), plus = modOf(b, {}); ev.push({ t: 'riposte' }, { t: 'dice', dice, plus, label: 'You hit back' }); hurtFoe(b, sum(dice) + plus, 'cut', ev); if (f.hp <= 0) { b.phase = 'you'; return after(b, ev); } }
     return next();
   }
@@ -358,6 +401,7 @@ function defended(b, r, ev) {
   if (y.hp === 0 && h.people === 'orc' && !y.used.relentless) { y.used.relentless = 1; y.hp = 1; ev.push({ t: 'gift', name: 'Relentless', text: 'Not yet. 1 Hit Point.' }, { t: 'heal', n: 1, hp: 1 }); }
   if (y.hp === 0 && h.kept === 'scarf' && !y.used.scarf) { y.used.scarf = 1; y.hp = 1; ev.push({ t: 'gift', name: 'The scarf', text: 'Somebody’s got you by the scarf. 1 Hit Point.' }, { t: 'heal', n: 1, hp: 1 }); }
   if (h.people === 'tiefling' && !y.used.rebuke && n > 0) { const d = die(b, 10); y.used.rebuke = 1; ev.push({ t: 'gift', name: 'Hellish Rebuke', text: 'It wishes it hadn’t.' }, { t: 'dice', dice: [{ s: 10, n: d }], plus: 0, label: 'Hellish Rebuke' }); hurtFoe(b, d, 'fire', ev); if (f.hp <= 0) { if (y.hp === 0) y.hp = 1; b.phase = 'you'; return after(b, ev); } }
+  if (back) { const dice = throwDice(b, '1d10'), plus = h.level; ev.push({ t: 'say', k: 'rebuke' }, { t: 'spirit', k: 'rebuke' }, { t: 'dice', dice, plus, label: MOVES.rebuke.name }); hurtFoe(b, sum(dice) + plus, 'fire', ev); if (f.hp <= 0) { if (y.hp === 0) y.hp = 1; b.phase = 'you'; return after(b, ev); } }
   if (n > 0 && y.hp > 0 && !free && !b.far && sheetOf(h).moves.includes('retaliate')) { const dice = throwDice(b, MOVES.retaliate.dmg); ev.push({ t: 'riposte', k: 'retaliate' }, { t: 'dice', dice, plus: 0, label: 'Retaliation' }); hurtFoe(b, sum(dice), 'cut', ev); if (f.hp <= 0) { b.phase = 'you'; return after(b, ev); } }
   if (y.hp === 0) { y.good = y.bad = 0; b.phase = 'death'; ev.push({ t: 'down' }); return ev; }
   if (bare) return next();
@@ -369,7 +413,7 @@ function defended(b, r, ev) {
   if (a.drags && !free && ranged(b) && b.far) { b.far = false; ev.push({ t: 'say', k: 'dragged' }, { t: 'step', who: 'you', far: false, quiet: true }); }
   if (a.shoves && !free && ranged(b) && !b.far) { b.far = true; ev.push({ t: 'say', k: 'shoved' }, { t: 'step', who: 'you', far: true, quiet: true }); }
   if (a.prone && !free) { y.prone = true; ev.push({ t: 'cond', to: 'you', id: 'prone', on: true }); }
-  if (a.catches && !free && !y.caught) { y.caught = true; ev.push({ t: 'cond', to: 'you', id: 'caught', on: true }); }
+  if (a.catches && !free && !hop && !y.caught) { y.caught = true; ev.push({ t: 'cond', to: 'you', id: 'caught', on: true }); }
   return next();
 }
 

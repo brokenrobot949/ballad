@@ -73,6 +73,18 @@ OWN['own/post'] = draw(['    kkkkkk    ', '   kbbbbbbk   ', '  kbbbyybbbk  ', ' 
 OWN['own/jug-ears'] = draw([' kk        kk ', 'kwwk      kwwk', 'kwfk      kfwk', 'kwwk      kwwk', ' kk        kk '], 9, 4, {'k': (0, 0, 0), 'w': (255, 255, 255), 'f': (214, 170, 160)})
 GOOSE = ['   kkk         ', '  kwwwk        ', 'kkwkwwk        ', 'ooowwwk        ', 'kkkwwwk        ', '  krrrk        ', '  kryrkkkkk    ', '  krrkwwwwwkk k', '  kwkwwwwwwwwkk', ' kwwwwwwswwwwwk', ' kwwwwwsswwwwk ', ' kwwwwwwsswwwk ', '  kwwwwwwwwwk  ', '   kkwwwwwkk   ', '     koko      ', '     oook      ']
 OWN['own/goose'] = draw(GOOSE, 8, 15, {**INK, 'w': (252, 252, 248), 'o': (240, 150, 40)})
+GOAT = ['           kk kk', '           kokok', '            koko ', '            kwwkk', '  k         kwkwk', ' kwk       kwwwwk', ' kwwkkkkkkkwwwppk', '  kwwwwwwwwwwwkk ', '  kwwwwwwwwwwkgk ', '  kwswwwwwwwwkgk ', '  kwsswwwwwwwk k ', '  kwwssssswwk    ', '  kwkkkkkkkwk    ', '  kwk     kwk    ', '  kwk     kwk    ', '  kbk     kbk    ', '  kkk     kkk    ']
+BADGER = ['      kkkkkk       ', '   kkkggggggkk     ', '  kggssssssggkkkk  ', ' kgssssssssggwwwwk ', ' kggssssssggkkkkkwk', 'kkgggssssgggwwwwwwb', ' kggggggggggkkwwkk ', '  kbbbbbbbbbbkkk   ', '  kbbk   kbbk      ', '  kkk    kkk       ']
+PET = {**INK, 'w': (250, 248, 240), 's': (196, 196, 204), 'g': (120, 122, 134), 'o': (206, 170, 110), 'p': (236, 168, 160), 'b': (58, 50, 54)}
+OWN['own/goat'] = draw(GOAT, 7, 15, PET); OWN['own/badger'] = draw(BADGER, 6, 22, PET)
+OWN['own/goat-small'] = draw(['     kk kk', '      koko', ' k   kwwkk', 'kwkkkkwkwk', 'kwwwwwwppk', ' kwwwwwkgk', ' kwssswk k', ' kwkkkwk  ', ' kwk kwk  ', ' kbk kbk  '], 0, 22, PET)
+OWN['own/badger-small'] = draw(['   kkkk     ', ' kkgggkkkk  ', 'kggssggwwwk ', 'kgsssggkkkwk', 'kggggggwwwwb', 'kbbbbbbkkkk ', ' kbk  kbk   '], 20, 25, PET)
+def thumb():       # somebody's holding the page still. It's got a bit of jam on it
+    from PIL import ImageDraw
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im); ln, skin, lit, dark, nail, jam = [tuple(c) + (255,) for c in ((60, 34, 30), (240, 190, 158), (252, 214, 188), (212, 152, 122), (252, 226, 214), (186, 40, 62))]
+    d.rounded_rectangle((8, -8, 23, 31), 7, fill=skin, outline=ln); d.line([(10, 0), (10, 25)], fill=lit, width=2); d.line([(21, 0), (21, 26)], fill=dark, width=2)
+    d.rounded_rectangle((11, 18, 20, 30), 4, fill=nail, outline=dark); d.line([(11, 9), (20, 9)], fill=dark); d.line([(12, 12), (19, 12)], fill=dark); d.ellipse((19, 21, 23, 26), fill=jam); return im
+OWN['own/thumb'] = thumb()
 OWN['own/goose-held'] = draw([r[:15] for r in GOOSE[:14]], 2, 11, {**INK, 'w': (252, 252, 248), 'o': (240, 150, 40)})
 OWN['own/bonnet'] = draw(['  kkkkkk  ', ' kpppppqk ', 'kpppppppqk', 'kwwwwwwwwk', 'kw      wk', ' w      w ', ' k      k ', ' kq    qk ', '  kqqqqk  '], 11, 1, {'k': (0, 0, 0), 'p': (150, 110, 170), 'q': (112, 76, 134), 'w': (250, 244, 232)})
 OWN['own/broom'] = draw(['   k   '] + ['  kbk  '] * 20 + [' krrrk ', 'kyoyoyk', 'kyoyoyk', 'kyoyoyk', 'koyoyok', 'k k k k'], 22, 3, INK)

@@ -1,6 +1,6 @@
 // The character sheet.
 import { modal, redrawModal, esc, ic, img, plus } from './dom.js';
-import { sheetOf, skillOf, figure, callName, known, beastly, practiced, diceFor, titleOf } from '../engine/hero.js';
+import { sheetOf, skillOf, figure, callName, known, beastly, practiced, diceFor, titleOf, layOf, smiteOf, markOf } from '../engine/hero.js';
 import { PATHS } from '../../data/paths.js';
 import { KEPT } from '../../data/shore.js';
 import { PRAYERS } from '../../data/steps.js';
@@ -11,14 +11,14 @@ import { PEOPLES } from '../../data/peoples.js';
 import { CLASSES, ABILITIES } from '../../data/classes.js';
 import { BACKGROUNDS, VOWS } from '../../data/past.js';
 import { MOVES, FRIENDS } from '../../data/moves.js';
-// A move's words with this hero's numbers in. {m}: their best ability. {s}: Strength. {d}: Dexterity. {b}: a bear's Hit Points.
-export const fillMove = (h, text, id) => { const s = sheetOf(h), m = MOVES[id], t = m && practiced(h, m) ? text.replaceAll(m.dmg, diceFor(h, m)) : text; return t.replaceAll('{m}', s.mod[CLASSES[h.cls].attack]).replaceAll('{s}', s.mod.str).replaceAll('{d}', s.mod.dex).replaceAll('{b}', beastly(h)).replaceAll('{h}', (PATHS[h.path]?.mend || 2) + h.level); };
+// A move's words with this hero's numbers in. {m}: their best ability. {s}: Strength. {d}: Dexterity. {w}, {c}: Wisdom, Charisma. {b}: a bear's Hit Points. {L}: their level. {y}: Lay on Hands. {t}: Divine Smite. {k}: Hunter's Mark. {f}: what a dragon in the family's worth. {o}: and an oath.
+export const fillMove = (h, text, id) => { const s = sheetOf(h), m = MOVES[id], t = m && practiced(h, m) ? text.replaceAll(m.dmg, diceFor(h, m)) : text; return t.replaceAll('{w}', s.mod.wis).replaceAll('{c}', s.mod.cha).replaceAll('{L}', h.level || 1).replaceAll('{y}', layOf(h)).replaceAll('{t}', smiteOf(h)).replaceAll('{k}', `${markOf(h)}d6`).replaceAll('{f}', 2 * (h.level || 1)).replaceAll('{o}', PATHS.devotion.halo).replaceAll('{m}', s.mod[CLASSES[h.cls].attack]).replaceAll('{s}', s.mod.str).replaceAll('{d}', s.mod.dex).replaceAll('{b}', beastly(h)).replaceAll('{h}', (PATHS[h.path]?.mend || 2) + h.level); };
 export const useName = { action: 'Action', bonus: 'Bonus action', free: 'Free', auto: 'Reaction' };
 export function heroCard(h, { swap = null, run = null } = {}) {
   let held = '';
   const draw = () => {
     const s = sheetOf(h), c = CLASSES[h.cls], p = PEOPLES[h.people], b = BACKGROUNDS[h.past], v = VOWS[h.vow], w = PATHS[h.path], rest = known(h).filter((id) => !s.moves.includes(id));
-    return `<div class="who">${img(figure(h), 'big')}<div><h2>${esc(h.name || 'Nobody yet')}</h2>${h.title ? `<p class="sub titled">${esc(titleOf(h))}</p>` : ''}<p class="sub">${p.name} ${w ? w.name : c.name} · level ${h.level || 1}</p><p class="vitals"><span>${ic('hearts')} ${s.hp}</span><span>${ic('shield')} ${s.ac}</span><span>${ic('small-fire')} ${s.embers}</span></p></div></div>
+    return `<div class="who">${img(figure(h), 'big')}<div><h2>${esc(h.name || 'Nobody yet')}</h2>${h.title ? `<p class="sub titled">${esc(titleOf(h))}</p>` : ''}<p class="sub">${p.name} ${c.name}${w ? ` · ${w.name}` : ''} · level ${h.level || 1}</p><p class="vitals"><span>${ic('hearts')} ${s.hp}</span><span>${ic('shield')} ${s.ac}</span><span>${ic('small-fire')} ${s.embers}</span></p></div></div>
       <div class="abil">${Object.keys(ABILITIES).map((a) => `<${swap ? 'button data-act="ab" data-a="' + a + '"' : 'div'} class="ab ${held === a ? 'sel' : ''}"><b>${plus(s.mod[a])}</b><small>${ABILITIES[a]}</small></${swap ? 'button' : 'div'}>`).join('')}</div>
       ${swap ? `<p class="hint">${held ? `Now tap another to trade it with ${ABILITIES[held]}.` : 'These suit your class. Tap two to trade them.'}</p>` : ''}
       <h4>Good at</h4><p class="tags">${s.skills.map((k) => { const x = skillOf(h, k, s); return `<span>${x.name} <b>${plus(x.bonus)}</b></span>`; }).join('')}</p>

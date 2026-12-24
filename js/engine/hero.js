@@ -26,6 +26,9 @@ export const pathOf = (h) => (!h.old && PATHS[h.path]) || {};
 export const READY = 6;
 export const known = (h) => { const c = CLASSES[h.cls], p = pathOf(h); return [...c.moves, ...(h.learned || []), ...(p.move ? [p.move] : [])]; };
 export const beastly = (h) => 8 + 4 * (h.level || 1) + (pathOf(h).wild ? 8 : 0);          // how many Hit Points a bear has
+export const layOf = (h) => 5 * (h.level || 1);          // Lay on Hands
+export const smiteOf = (h) => `${2 + Math.floor((h.level || 1) / 4)}d8`;          // Divine Smite: one more die at 4 and 8
+export const markOf = (h) => (known(h).includes('foeSlayer') ? 3 : 1);          // Hunter's Mark, in d6s
 export const roomy = (id) => MOVES[id].use === 'auto';
 export function readied(h) {
   const all = known(h), take = all.filter((id) => !roomy(id)); if (take.length <= READY) return all; const own = (h.ready || []).filter((id) => take.includes(id));
@@ -37,7 +40,7 @@ export function sheetOf(h) {
   order.forEach((a, i) => { mod[a] = SPREAD[i] + (i === 0 ? best : i === 1 ? next : 0); });
   const skills = [];
   for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
-  const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0) + (h.prayer === 'strong' ? l : 0);
+  const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0) + (h.prayer === 'strong' ? l : 0) + (pathOf(h).scales || 0) * l;
   const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (h.old ? 3 : h.charm ? 1 : 0) + (h.hoard === 'scale' && !h.old ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
   const moves = h.old ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && !h.old) moves.push('breath'); if (h.hoard === 'jar' && !h.old) moves.push('jar'); if (h.boon && !h.old) moves.push(h.boon); moves.push('dodge');          // boon: something the Dark's been keeping for you
   return { mod, skills, hp, ac, prof, embers: 2 + l + (h.kept === 'flask' ? 1 : 0), moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
@@ -66,6 +69,7 @@ export function figure(h) {
   if (c && p.hair && L.hat >= 0) out.push(c.hats[L.hat]);
   if (p.plain) out.push(...p.plain);
   if (c && KEPT[h.kept]?.wear) out.push(...KEPT[h.kept].wear);          // something a friend saved for you
+  if (path.pet) out.push(path.pet);
   if (c) out.push(...(path.hold || c.hold).map((l) => (SHAPES[h.shape] ? [Array.isArray(l) ? l[0] : l, SHAPES[h.shape].tint] : l)));          // whatever you carry changes color, once it's made up its mind
   return out;
 }

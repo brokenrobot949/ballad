@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 7, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 is nearly done: Chapters Eight, Nine and Ten, the whole of Act III, with four endings. **The story can be played from the first page to the last.** The title and all names are still working ones.
+Design draft 8, December 24, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 to 3 of the build order are made: three chapters, the whole of Act I. So is step 4, the whole of Act II: a map, and four realms in any order. Step 5 is nearly done: Chapters Eight, Nine and Ten, the whole of Act III, with four endings, and all twelve classes. Only the shelf is left. **The story can be played from the first page to the last.** The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -104,7 +104,7 @@ An old bard sings your ballad by a fire and keeps getting it wrong. You correct 
 > *No.* **She was a** [ dwarf ▾ ] **and she was no knight, she was a** [ cleric ▾ ].
 
 1. **People:** Dragonborn, Dwarf, Elf, Gnome, Goliath, Halfling, Human, Orc or Tiefling. One gift each.
-2. **Class:** all twelve in the end, four at first (Fighter, Rogue, Cleric, Wizard).
+2. **Class:** all twelve: Fighter, Rogue, Cleric, Wizard, Barbarian, Bard, Druid, Monk, Paladin, Ranger, Sorcerer and Warlock.
 3. **Background:** who you were before. Two skills, a keepsake, and someone in the world who remembers.
 4. **Look:** body, face, hair, colors, clothes. Pronouns are their own choice and don't limit the look.
 5. **Vow:** the promise you died keeping. *Protect the small. Never kneel. Tell no lies. Leave no one behind.* It earns Inspiration, and once an act the story makes it expensive to keep.
@@ -165,7 +165,7 @@ Each step ends with something to play and a reason to stop or go on.
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
 3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. **Chapter Three and four more classes** (Barbarian, Bard, Druid and Monk) **built the same day.** That's the whole of Act I.
 4. **Act II,** the standing map and all four realms, one chapter each, in any order. **The map, the Last Shore, A Thousand Steps and the Dragon's Stair built and put online December 23, 2026, and Aldermark the day after.** That's the whole of Act II.
-5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight, Nine and Ten, and the four endings, built and put online December 24, 2026.** That's the whole of the story.
+5. **Act III,** the endings, the last four classes and the shelf. **Chapters Eight, Nine and Ten, and the four endings, built and put online December 24, 2026.** That's the whole of the story. **The last four classes** (Paladin, Ranger, Sorcerer and Warlock) **built the same day.** The shelf is left.
 
 ## What step 1 has in it
 
@@ -308,7 +308,7 @@ Built December 23, 2026: the second half of step 3, and the end of Act I. Who an
 On Hero the fights last about five to six rounds. Barbarians and fighters find the last one easiest (98 and up), the Chorus bard hardest (89). The Big Roll is four fires about two times in three, and one small one about one time in twenty.
 The Life cleric used to be the weakest specialty. Sacred Flame now does more damage for them, which took them from 86 to 97 at the Pageant.
 
-**Left for later:** the four last classes, and a shelf for finished ballads.
+**Left for later:** the four last classes (now made: see the end), and a shelf for finished ballads.
 
 ## What Act II has in it
 
@@ -550,7 +550,29 @@ On Hero the first two last nearly five rounds and the boss six and a half. The S
 
 On Hero the fights last between five and a half and six and a half rounds. Clerics, druids and monks have the hardest time: between 82 and 90 somewhere in the chapter. The Big Roll comes out best two times in five, in the middle two times in five, and smallest one time in five.
 
-**Left for later:** the last four classes (Paladin, Ranger, Sorcerer and Warlock), and a shelf for finished ballads.
+## The last four classes
+
+Built December 24, 2026, for every chapter. Each has two specialties, a new old move for every chapter, and its own way of fighting in the prologue.
+
+| Class | What it's like | Specialties |
+| --- | --- | --- |
+| Paladin | Lands a blow first, and *then* decides how much it ought to hurt | Oath of Devotion (safer after every Divine Smite), Order of the Goat (whenever something misses you, the goat gets it) |
+| Ranger | Picks out one thing, from a long way off, and doesn't stop until it's done | Hunter (more damage to anything that's already hurt), Friend of Badgers (hit something, and the badger does too) |
+| Sorcerer | Roll well, and one spell turns into three | Dragon in the Family (tougher, with wings), The Hiccups (any spell that costs Embers might set off something extra) |
+| Warlock | Asked somebody for a favor, and they've been very good about it | Somebody Downstairs (Hit Points back for every Ember spent), Somebody Reading (the first hit of every fight misses, because they've tilted the book) |
+
+**New kinds of rule**
+
+- **After you've hit.** Divine Smite is offered once you know that the blow landed, so it's never wasted. It uses your bonus action and an Ember, and a natural 20 is the time for it.
+- **When it hits you.** The ranger can jump clear for half the damage, and the warlock can send some of it back, or say no to the whole thing once a fight.
+- **Dice that go off again.** Sorcerous Burst rolls another die for every 8. Chromatic Orb goes round again if two of its dice match.
+- **Something it has to walk through.** Spike Growth and Bestow Curse hurt a foe every time that it goes for you.
+- **Borrowing it.** Dominate Monster makes a foe spend its turn hitting itself.
+- **Paper pets.** The goat and the badger stand beside you on the page, and run out when it's their turn.
+
+**Wins in a hundred on Hero** run from about 80 to 100 in every chapter, the same as the first eight classes. Paladins, rangers and warlocks are mostly between 95 and 100, and sorcerers between 80 and 97: they have the fewest Hit Points of anybody. The Dragon in the Family finds the Keeper hardest (86), and the Hiccups the Pageant (83). The first eight classes play exactly as they did before.
+
+**Left for later:** a shelf for finished ballads.
 
 ## Practical notes
 
