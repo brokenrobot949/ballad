@@ -1,23 +1,26 @@
 # The Ballad of ____: project notes for Claude Code
 
 A single-player epic told as a pop-up book, on simplified 2024 D&D rules, in the art style of Once Upon a Die.
-**Status: build steps 1 and 2 of 5 are made** (make a hero, then Chapter One from start to finish). Rob chose the story "the hero who already died".
+**Status: build steps 1 and 2 of 5 are made, and Chapter Two of step 3** (make a hero, then two chapters from start to finish). Rob chose the story "the hero who already died".
 The design and build order are in `docs/DESIGN.md`; follow it, and update it when Rob changes a decision.
 
 ## How it's put together
 - `data/` is all the words and numbers. `js/engine/` is the rules only (no page, no clock, no `Math.random`): each call changes a plain,
   saveable object and returns a list of events. `battle.js` is any fight, `story.js` the talks, camp, Big Roll and level-up, `verse.js` the song.
-- `js/ui/book.js` is the order of the pages (`STOPS`) and turns them. `fight.js` acts out a fight, `tale.js` every page that isn't one,
-  `rolls.js` what they share, `make.js` the bard. `data/chapter1.js` has the chapter's words, `data/fights.js` its fights, `data/moves.js` the moves.
-- `js/stage/` is everything 3D: `stage.js` (book, camera, figures, effects), `paper.js` (scenery), `tex.js` (figures from layers, cover), `dice.js`.
+- `js/ui/book.js` is the order of the pages (`STOPS`) and turns them. `fight.js` acts out a fight, `tale.js` Chapter One's pages that aren't
+  one (and the talks, Big Roll and song every chapter shares), `tale2.js` Chapter Two's, `rolls.js` what they share, `make.js` the bard.
+- `data/chapters.js` joins the chapters up. `chapter1.js`/`chapter2.js` have the words, `fights.js`/`fights2.js` the fights, `paths.js` the specialties,
+  `moves.js` the moves. A new chapter needs those two files, a `paperN.js`, a `taleN.js`, and its pages in `book.js`.
+- `js/stage/` is everything 3D: `stage.js` (book, camera, figures, effects), `paper.js` and `paper2.js` (scenery by chapter), `tex.js` (figures from layers, cover), `dice.js`.
 - After changes run `node tools/check.mjs` (missing art, icons, words, verses). After rule or number changes run `node tools/sim.mjs 1000 class`,
-  `800 people`, `800 diff` and `1000 big` side by side; on Hero, aim for about 90% wins in about four rounds (six for a boss).
+  `800 people`, `800 diff` and `1000 big` side by side (for Chapter Two `path`, `people2`, `diff2`, `big2`); on Hero, aim for about 90% wins in about four rounds (six for a boss).
 - After adding, removing or renaming a file run `node tools/check.mjs fix`: it rewrites the list of files `sw.js` keeps for playing offline.
 - `tools/robot.js` plays the real game in a browser and reports errors, tiny buttons and overflowing panels; its first lines say how. It writes over
   the save at that address. The browser pane can't run `sw.js`; test offline play in a separate headless Chrome.
 - New layers named in `data/peoples.js` or `data/classes.js` need `tools/bake.py`; new icons need `tools/icons.py`.
 - **Online:** https://brokenrobot949.github.io/ballad/, from the `main` branch of https://github.com/brokenrobot949/ballad. Pushing to `main` updates the
-  live game, so push only when Rob asks, and run the checks first. This project commits with GitHub's no-reply address; keep it that way.
+  live game, so run the checks first. **Finished chapters always go public** (Rob, December 23, 2026): once one is built and tested, push it
+  without asking. For anything else, push only when Rob asks. This project commits with GitHub's no-reply address; keep it that way.
 - To play locally: `node tools/serve.mjs 8123`, or Rob can double-click `play.cmd`.
 
 ## Who you're working with

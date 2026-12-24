@@ -37,6 +37,7 @@ class Audio2 {
   good() { this.tune([3, 7, 10, 15], 0.08, { len: 0.7 }); }
   grand() { this.tune([-9, -2, 3, 7, 10, 15, 19, 22], 0.085, { len: 1.1, vol: 0.15 }); }
   bell() { for (const [n, v, l] of [[-21, 0.2, 3.6], [-9, 0.13, 2.8], [-5.8, 0.08, 2], [3, 0.06, 1.4], [8.3, 0.035, 0.9]]) this.note(n, { vol: v, len: l, type: 'sine' }); }
+  whistle() { this.tune([31, 34, 31, 34, 31, 34, 33], 0.055, { len: 0.14, vol: 0.055, type: 'square' }); }
   bad() { this.tune([3, 2, -2, -5], 0.13, { len: 0.7, vol: 0.12 }); }
   music(name, loop = true) {
     if (this.want === name) return; this.want = name;

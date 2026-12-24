@@ -5,33 +5,35 @@ import { stage } from '../stage/stage.js';
 import { wait, tween, ease } from '../stage/anim.js';
 import { audio } from '../audio.js';
 import { data, save, seed } from '../save.js';
-import { words, spots, choices, pick, choose, learn, callIt, helpers, bigRoll, levelUp, LAMPS as THREE } from '../engine/story.js';
+import { words, spots, choices, pick, choose, learn, lessons, callIt, helpers, bigRoll, levelUp, turnChapter, replay, LAMPS as THREE } from '../engine/story.js';
 import { figure } from '../engine/hero.js';
 import { verses } from '../engine/verse.js';
-import { PAGES, SCENES, BIG, HOOK } from '../../data/chapter1.js';
-import { PEOPLES, CAST } from '../../data/peoples.js';
+import { PAGES, SCENES, CHAPTERS, NUMBER, book } from '../../data/chapters.js';
+import { PEOPLES, CAST, DRAWN } from '../../data/peoples.js';
 import { CLASSES } from '../../data/classes.js';
 import { MOVES } from '../../data/moves.js';
 import { ARMS } from '../../data/past.js';
 import { fillMove, useName } from './card.js';
 import { ways } from './fight.js';
-import { turnTo, hud, dress, leave, openBook, LAMPS } from './book.js';
+import { turnTo, hud, dress, leave, openBook, go, LAMPS } from './book.js';
 import { title } from './title.js';
 import { make } from './make.js';
 
-const WIDE = { x: 0, half: 4.15, top: 4.1, front: 3.2, back: -2.3 }, ROOM = { x: 0, half: 3.7, top: 3.4, front: 3.2, back: -2.2 };
-const SIZE = { marlo: 1.12, posy: 0.74, kettle: 0.86, bram: 1.28, mayor: 1.02, pockets: 0.92, patron1: 0.95, folk1: 0.94, folk4: 0.82 }, BASE = { marlo: '#6b8a4a', posy: '#d9b65c', kettle: '#7d5bb0', bram: '#8a5a3a', mayor: '#6a4a86', pockets: '#5a7a4a' };
-let cast = {};
-const run = () => data.run;
-const story = (list) => list.map((t) => `<p class="story">${em(t)}</p>`).join('');
-const head = (P) => `${P.chapter ? `<p class="chapter">${P.chapter}</p>` : ''}${P.title ? `<h2>${P.title}</h2>` : ''}`;
-const button = (text, act = 'on', cls = 'go') => `<div class="row"><button class="btn ${cls}" data-act="${act}">${text}</button></div>`;
-const said = (who, t) => (t ? `<div class="say">${img(CAST[who])}<p>${em(t)}</p></div>` : '');
-const folk = (id, x, z, o = {}, as = id) => { const m = stage.add(CAST[id], x, z, { size: SIZE[id] || 1, color: BASE[id] || '#7a5a3a', ...o }); m.at = [x, z]; cast[as] = m; return m; };
-const heroAt = (x, z) => { const h = run().hero; return stage.hero = cast.hero = stage.add(figure(h), x, z, { size: 1.12 * PEOPLES[h.people].size, color: CLASSES[h.cls].color }); };
-const arrive = (list, gap = 90) => Promise.all(list.map((m, i) => m.enter(i * gap).then(() => snd('land'))));
-const stale = () => { const mine = now.turn; return () => mine !== now.turn; };
-export function breather({ hp, embers }) { const got = [hp ? `${hp} Hit Points` : '', embers ? `${embers} ${embers > 1 ? 'Embers' : 'Ember'}` : ''].filter(Boolean); if (got.length) toast(`${ic('hearts')} <b>You catch your breath.</b> You get back ${got.join(' and ')}.`, 3200); }
+const HOOK = CHAPTERS[1].HOOK;
+export const WIDE = { x: 0, half: 4.15, top: 4.1, front: 3.2, back: -2.3 }, ROOM = { x: 0, half: 3.7, top: 3.4, front: 3.2, back: -2.2 };
+const SIZE = { marlo: 1.12, posy: 0.74, kettle: 0.86, bram: 1.28, mayor: 1.02, pockets: 0.92, patron1: 0.95, folk1: 0.94, folk4: 0.82, tam: 0.7, nib: 0.78, dog: 0.62, nine2: 0.92, nine5: 0.95, tallow: 1.04, flitch: 0.98, dorrie: 1.1, aldous: 1.12, snuffer: 1.6, peddler: 0.98, captain: 1.08 }, BASE = { marlo: '#6b8a4a', posy: '#d9b65c', kettle: '#7d5bb0', bram: '#8a5a3a', mayor: '#6a4a86', pockets: '#5a7a4a', dorrie: '#a3312a', aldous: '#a3312a', captain: '#3f5a96', tallow: '#8a6a3a', flitch: '#6a4a5a', snuffer: '#22202c', nib: '#c9c6cf', peddler: '#c9c6cf', tam: '#c9c6cf', bed1: '#c9c6cf', bed2: '#c9c6cf', bed3: '#c9c6cf' };
+export let cast = {};                                        // who's on the page, by name
+export const clear = () => { cast = {}; };
+export const run = () => data.run;
+export const story = (list) => list.map((t) => `<p class="story">${em(t)}</p>`).join('');
+export const head = (P) => `${P.chapter ? `<p class="chapter">${P.chapter}</p>` : ''}${P.title ? `<h2>${P.title}</h2>` : ''}`;
+export const button = (text, act = 'on', cls = 'go') => `<div class="row"><button class="btn ${cls}" data-act="${act}">${text}</button></div>`;
+export const said = (who, t, how = DRAWN[who]) => (t ? `<div class="say">${img(CAST[who], '', how ? { [how]: true } : undefined)}<p>${em(t)}</p></div>` : '');
+export const folk = (id, x, z, o = {}, as = id) => { const m = stage.add(CAST[id], x, z, { size: SIZE[id] || 1, color: BASE[id] || '#7a5a3a', [DRAWN[id] || 'plain']: true, ...o }); m.at = [x, z]; cast[as] = m; return m; };
+export const heroAt = (x, z) => { const h = run().hero; return stage.hero = cast.hero = stage.add(figure(h), x, z, { size: 1.12 * PEOPLES[h.people].size, color: CLASSES[h.cls].color }); };
+export const arrive = (list, gap = 90) => Promise.all(list.map((m, i) => m.enter(i * gap).then(() => snd('land'))));
+export const stale = () => { const mine = now.turn; return () => mine !== now.turn; };
+export function breather({ hp, embers } = {}) { const got = [hp ? `${hp} Hit Points` : '', embers ? `${embers} ${embers > 1 ? 'Embers' : 'Ember'}` : ''].filter(Boolean); if (got.length) toast(`${ic('hearts')} <b>You catch your breath.</b> You get back ${got.join(' and ')}.`, 3200); }
 
 // ---------------------------------------------------------------- the cut page, and the way out of the tomb
 export async function torn(next) {
@@ -62,15 +64,16 @@ async function visit(id, next) {
   talk(id, near, (e) => { if (e?.relight) stage.lampOut(2, true); if (id === 'bram' && !run().friends.includes('bram')) cast.bram.home.y = cast.hero.home.y; if (e && !e.relight) { stage.lampOut(run().lamps); snd('whoosh'); } if (e?.join === 'pockets') cast.pockets?.walk(-1.15, 0.75); setTimeout(() => { if (!gone()) hub(next); }, e && !e.relight ? 700 : 300); });
 }
 // Somebody to talk to: what they say, what you might say, the roll, and what comes of it.
-function talk(id, near, done) {
-  const r = run(), S = SCENES[id]; sheet(`${story(words(r, S.text))}${said(S.who, words(r, S.say)[0])}${ways(choices(r, id))}`, { way: ({ id: c }) => settle(() => pick(r, id, c), near, S.who, done, choices(r, id).find((x) => x.id === c)?.name) }, { near });
+export function talk(id, near, done, top = '') {
+  const r = run(), S = SCENES[id]; if (r.wait) { choose(r, 'keep'); save(); } if (r.done.includes(id)) { done(null); return; }
+  sheet(top + `${story(words(r, S.text))}${said(S.who, words(r, S.say)[0])}${ways(choices(r, id))}`, { way: ({ id: c }) => settle(() => pick(r, id, c), near, S.as || S.who, done, choices(r, id).find((x) => x.id === c)?.name) }, { near });
 }
-const THANKS = { posy: 'Posy won’t forget that.', keep: 'It’s yours again.', bram: 'Bram won’t forget that.', mayor: 'The Mayor won’t forget that.', pockets: 'Pockets is with you now.', marlo: 'Old Marlo believes you.' };
-async function settle(f, near, who, done, doing = '') {
+const whistled = (r) => `<p class="kept blown">${ic('whistle')}<span><b>${['', 'That’s one whistle.', 'That’s two whistles.', 'That’s three.'][r.whistles]}</b> ${r.whistles > 2 ? 'And here they come.' : 'Three, and they come for you.'}</span></p>`;
+export async function settle(f, near, who, done, doing = '') {
   if (now.busy) return; const r = run(), ev = f(); if (!ev.length) return; save(); wipe(); const wasRoll = ev.some((e) => e.t === 'roll'); if (wasRoll) sheet(`${doing ? `<p class="doing">${doing}</p>` : ''}${read()}`, {}, { near, sound: '' }); let told = null;
-  if (!await play(ev, { told: async (e) => { told = e; if (e.ok) { if (wasRoll) audio.good(); cast[who]?.hop(0.35); if (e.help) stage.burst(cast[who] ? cast[who].chest() : stage.hero.chest(), 'spark', 12, { up: 3, out: 2 }); } else cast.hero.shake(0.08); await wait(240); } })) return;
-  if (r.wait) { sheet(second(r.wait.roll), { pick: ({ k }) => settle(() => choose(r, k), near, who, done) }, { near, sound: '' }); return; } if (!told) return;
-  const a = told.text ? `<p class="story">${em(told.text)}</p>` : '', b = said(who, told.say); sheet(`${now.rolled ? read() : ''}${told.sayFirst ? b + a : a + b}${told.help ? `<p class="kept"><i class="d4">d4</i><span><b>${THANKS[told.help] || ''}</b> One more die in your hand, when it counts.</span></p>` : ''}${button('Go on')}`, { on: () => { closeSheet(); stage.clearDice(); done(told); } }, { near, sound: '' });
+  if (!await play(ev, { told: async (e) => { told = e; if (e.whistle) audio.whistle(); if (e.ok) { if (wasRoll) audio.good(); cast[who]?.hop(0.35); if (e.help) stage.burst(cast[who] ? cast[who].chest() : stage.hero.chest(), 'spark', 12, { up: 3, out: 2 }); } else cast.hero.shake(0.08); await wait(240); } })) return;
+  if (r.wait) { sheet(second(r.wait.roll), { pick: ({ k }) => settle(() => choose(r, k), near, who, done) }, { near, sound: '' }); return; } if (!told) return; const thanks = book(r).THANKS;
+  const a = told.text ? `<p class="story">${em(told.text)}</p>` : '', b = said(who, told.say); sheet(`${now.rolled ? read() : ''}${told.sayFirst ? b + a : a + b}${told.help ? `<p class="kept"><i class="d4">d4</i><span><b>${thanks[told.help] || ''}</b> One more die in your hand, when it counts.</span></p>` : ''}${told.whistle ? whistled(r) : ''}${button('Go on')}`, { on: () => { closeSheet(); stage.clearDice(); done(told); } }, { near, sound: '' });
 }
 
 // ---------------------------------------------------------------- the inn, where the book began
@@ -92,14 +95,14 @@ function fireside(next) {
   sheet(`<p class="hint top">Everything you’ve got has come back. There’s time for all of this.</p><div class="ways">${way('learn', 'sparkles', learned ? `You remember ${MOVES[learned].name}` : 'Something’s coming back to you', learned ? '' : 'Remember an old move', !!learned)}${way('chat', 'conversation', 'Talk to Bram', '', done('talkBram'), 'talkBram')}${r.friends.includes('pockets') ? way('chat', 'camp-cooking-pot', 'Talk to Pockets', '', done('talkPockets'), 'talkPockets') : ''}${way('name', 'quill', h.weapon ? `Your ${weapon} is called ${esc(h.weapon)}` : `Give your ${weapon} a name`, h.weapon ? 'Change it' : 'All the famous ones have one', false)}</div><div class="row"><button class="btn go" data-act="on" ${learned ? '' : 'disabled'}>${learned ? 'Go on up the hill' : 'Remember something first'}</button></div>`,
     { learn: () => remember(next), chat: ({ id }) => talk(id, ROOM, () => fireside(next)), name: () => christen(next), on: next }, { near: ROOM });
 }
-function remember(next) {
-  const r = run(), h = r.hero; sheet(`<h2>What was it you used to do?</h2><p class="story">It’s on the tip of your fingers. Choose one.</p><div class="ways">${CLASSES[h.cls].learn.map((id) => { const m = MOVES[id]; return `<button class="way tall" data-act="take" data-id="${id}">${ic(m.icon)}<span><b>${m.name}</b><small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small><em>${fillMove(h, m.text)}</em></span></button>`; }).join('')}</div>${button('Not yet', 'no', 'quiet')}`,
-    { take: ({ id }) => { if (learn(r, id)) { save(); audio.grand(); stage.burst(cast.hero.chest(), 'spark', 26, { up: 4, out: 3 }); cast.hero.hop(0.6); toast(`${ic(MOVES[id].icon)} <b>${MOVES[id].name}.</b> It was there all along.`, 2800); } fireside(next); }, no: () => fireside(next) }, { near: ROOM });
+export function remember(next, back = fireside) {
+  const r = run(), h = r.hero; sheet(`<h2>What was it you used to do?</h2><p class="story">It’s on the tip of your fingers. Choose one.</p><div class="ways">${lessons(r).map((id) => { const m = MOVES[id]; return `<button class="way tall" data-act="take" data-id="${id}">${ic(m.icon)}<span><b>${m.name}</b><small>${useName[m.use]}${m.cost ? ` · ${m.cost} Ember${m.cost > 1 ? 's' : ''}` : ''}</small><em>${fillMove(h, m.text)}</em></span></button>`; }).join('')}</div>${button('Not yet', 'no', 'quiet')}`,
+    { take: ({ id }) => { if (learn(r, id)) { save(); audio.grand(); stage.burst(cast.hero.chest(), 'spark', 26, { up: 4, out: 3 }); cast.hero.hop(0.6); toast(`${ic(MOVES[id].icon)} <b>${MOVES[id].name}.</b> It was there all along.`, 2800); } back(next); }, no: () => back(next) }, { near: ROOM });
 }
-function christen(next) {
-  const r = run(), w = CLASSES[r.hero.cls].weapon, keep = () => { const n = $('#arm'), v = n.value.replace(/\s+/g, ' ').trim(); if (!v) return; callIt(r, v); save(); n.blur(); snd('stamp'); fireside(next); };
+export function christen(next, back = fireside) {
+  const r = run(), w = CLASSES[r.hero.cls].weapon, keep = () => { const n = $('#arm'), v = n.value.replace(/\s+/g, ' ').trim(); if (!v) return; callIt(r, v); save(); n.blur(); snd('stamp'); back(next); };
   sheet(`<h2>What’s it called?</h2><p class="story">Every ${w} in every song has a name. Yours has been waiting a hundred years for one.</p><label class="namer"><span class="sr">Name</span><input id="arm" maxlength="22" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="A good name for a ${w}" value="${esc(r.hero.weapon)}"><button class="btn quiet" data-act="roll" aria-label="Suggest a name">${ic('rolling-dices')}</button></label><div class="row"><button class="btn quiet" data-act="no" aria-label="Back">${ic('return-arrow')}</button><button class="btn go" data-act="ok">That’s its name</button></div>`,
-    { roll: () => { const n = $('#arm'); let x = n.value; while (x === n.value) x = ARMS[seed() % ARMS.length]; n.value = x; snd('die'); }, ok: keep, no: () => fireside(next) }, { near: ROOM, cls: 'make' }); $('#arm').onkeydown = (e) => { if (e.key === 'Enter') keep(); };
+    { roll: () => { const n = $('#arm'); let x = n.value; while (x === n.value) x = ARMS[seed() % ARMS.length]; n.value = x; snd('die'); }, ok: keep, no: () => back(next) }, { near: ROOM, cls: 'make' }); $('#arm').onkeydown = (e) => { if (e.key === 'Enter') keep(); };
 }
 
 // ---------------------------------------------------------------- the great lamp, and everybody you helped
@@ -113,19 +116,20 @@ const shine = (tierId, passed = 3) => { const b = stage.bowl; if (tierId === 'ca
 export async function lampside(next) {
   const gone = stale(), r = run(), P = PAGES.lampside; if (r.wait) { choose(r, 'keep'); save(); } audio.music(''); closeSheet(); hud(P.chapter, P.title); cast = {}; await turnTo('square', WIDE); if (gone()) return; await gather(''); if (gone()) return; stage.prepare('dawn');
   if (r.big) { result(next, true); return; }
-  sheet(`${head(P)}${story(words(r, P.text))}${button(P.go)}`, { on: async () => { closeSheet(); await climb(); if (!gone()) count(next); } }, { near: WIDE });
+  sheet(`${head(P)}${story(words(r, P.text))}${button(P.go)}`, { on: async () => { closeSheet(); await climb(); if (!gone()) count(() => result(next)); } }, { near: WIDE });
 }
 async function climb() { const m = cast.hero, s = stage.statue; await m.walk(s.at[0] + 0.95, s.at[1] + 0.55); snd('creak'); const y0 = m.home.y; await tween(700, (k) => { m.home.y = y0 + k * 2.1; }, ease.io); stage.light(44); }
-function count(next) {
-  const r = run(), list = helpers(r); audio.music('title'); sheet(`<p class="chapter">The Big Roll</p><h2>${BIG.name}</h2><p class="story">${list.length ? 'You put your hand on the lamp. And then, one at a time, other people put their hands on you.' : 'You put your hand on the lamp. It’s very quiet down there.'}</p><p class="hint">One d20 for you${list.length ? `, and a d4 for each of ${list.length > 1 ? `the ${list.length}` : 'them'}` : ''}. <b>${BIG.tiers[0].from}</b> or more is a dawn. <b>${BIG.tiers[1].from}</b> is a lamp. Whatever you roll, something catches.</p><ul class="hands">${list.map((x, i) => `<li style="--i:${i}"><i class="d4">d4</i><span>${em(x.line)}</span></li>`).join('')}</ul><div class="row"><button class="btn go huge" data-act="roll">${ic('sun')} ${list.length ? 'All together' : 'On your own, then'}</button></div>`, { roll: () => throwIt(() => bigRoll(r), next) }, { near: WIDE, cls: 'big' });
-  list.forEach((x, i) => setTimeout(() => { if (now.busy || r.big) return; snd('place'); audio.note([3, 5, 7, 10, 12, 15, 17, 19, 22, 24][i], { vol: 0.06, len: 0.6 }); cast[x.id]?.hop(0.3); }, 350 + i * 260));
+// Everyone's dice, one at a time, and then all of them at once. Every chapter's Big Roll comes through here.
+export function count(done) {
+  const r = run(), list = helpers(r), B = book(r).BIG; audio.music('title'); sheet(`<p class="chapter">The Big Roll</p><h2>${B.name}</h2><p class="story">${list.length ? B.intro : B.alone}</p><p class="hint">One d20 for you${list.length ? `, and a d4 for each of ${list.length > 1 ? `the ${list.length}` : 'them'}` : ''}. <b>${B.tiers[0].from}</b> or more ${B.what}. <b>${B.tiers[1].from}</b> ${B.mid}. ${B.low}</p><ul class="hands">${list.map((x, i) => `<li style="--i:${i}"><i class="d4">d4</i><span>${em(x.line)}</span></li>`).join('')}</ul><div class="row"><button class="btn go huge" data-act="roll">${ic('sun')} ${list.length ? 'All together' : 'On your own, then'}</button></div>`, { roll: () => throwIt(() => bigRoll(r), done) }, { near: WIDE, cls: 'big' });
+  list.forEach((x, i) => setTimeout(() => { if (now.busy || r.big) return; snd('place'); audio.note([3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31, 34, 36][i % 15], { vol: 0.06, len: 0.6 }); cast[x.id]?.hop(0.3); }, 350 + i * 260));
 }
-async function throwIt(f, next) {
+async function throwIt(f, done) {
   if (now.busy) return; const r = run(), ev = f(); if (!ev.length) return; save(); wipe(); if (!$('#sheet .read')) sheet(read(), {}, { near: WIDE, sound: '' }); audio.music(''); if (!await play(ev, { big: () => {} })) return;
-  if (r.wait) { const t = BIG.tiers.find((x) => r.wait.roll.total >= x.from); sheet(`<p class="chapter">${t.name}</p>${second(r.wait.roll)}`, { pick: ({ k }) => throwIt(() => choose(r, k), next) }, { near: WIDE, sound: '' }); return; } await wait(300); result(next);
+  if (r.wait) { const t = book(r).BIG.tiers.find((x) => r.wait.roll.total >= x.from); sheet(`<p class="chapter">${t.name}</p>${second(r.wait.roll)}`, { pick: ({ k }) => throwIt(() => choose(r, k), done) }, { near: WIDE, sound: '' }); return; } await wait(300); done();
 }
 async function result(next, again) {
-  const gone = stale(), r = run(), t = BIG.tiers.find((x) => x.id === r.big.tier), at = stage.bowl.chest(), all = Object.values(cast); closeSheet(); if (!again) { snd('breath'); stage.burst(at, 'ember', 20, { up: 5, out: 3 }); await wait(500); } if (gone()) return; stage.clearDice(); shine(t.id, again ? 3 : 1);
+  const gone = stale(), r = run(), t = book(r).BIG.tiers.find((x) => x.id === r.big.tier), at = stage.bowl.chest(), all = Object.values(cast); closeSheet(); if (!again) { snd('breath'); stage.burst(at, 'ember', 20, { up: 5, out: 3 }); await wait(500); } if (gone()) return; stage.clearDice(); shine(t.id, again ? 3 : 1);
   if (t.id === 'day') { audio.music('ending'); if (!again) audio.grand(); stage.lamps(LAMPS.map(([x, z]) => [x, 2.32, z]), 3); await stage.repaint('dawn', at); all.forEach((m, i) => wait(i * 60).then(() => m.hop(0.7, 340))); }
   else if (t.id === 'lamp') { audio.music('ending'); if (!again) audio.good(); stage.lamps(LAMPS.map(([x, z]) => [x, 2.32, z]), 3); stage.shake(0.2); stage.burst(at, 'spark', 40, { up: 5, out: 6, life: 1400 }); all.forEach((m, i) => wait(i * 60).then(() => m.hop(0.45))); await wait(900); }
   else { audio.music('tavern'); stage.burst(at, 'spark', 8, { up: 2, out: 1 }); await wait(500); all.forEach((m, i) => wait(400 + i * 260).then(() => { if (!gone()) { stage.burst(m.chest(), 'spark', 6, { up: 1.6, out: 0.8 }); audio.note([3, 7, 10, 12, 15, 19, 22, 24, 27][i % 9] - 12, { vol: 0.05 }); if (i === 2 || i === all.length - 1) stage.lampOut(i === 2 ? 2 : 1, true); } })); await wait(900); } if (gone()) return;
@@ -139,17 +143,19 @@ async function hook(next) {
 // ---------------------------------------------------------------- the song so far, and who you are now
 export async function end() {
   const gone = stale(), r = run(); if (!stage.bowl || stage.shut > 0.5 || !stage.cast.includes(stage.bowl)) { closeSheet(); cast = {}; const day = r.big?.tier === 'day'; audio.music(r.big?.tier === 'candle' ? 'tavern' : 'ending'); await turnTo(day ? 'dawn' : 'square', WIDE); if (gone()) return; await gather(r.big?.tier || 'lamp'); if (gone()) return; shine(r.big?.tier || 'lamp'); }
-  hud('Chapter One', 'The end, for now'); if (!r.sung) { r.sung = true; data.played++; save(); } song();
+  finale();
 }
+export function finale() { const r = run(); hud(`Chapter ${NUMBER[r.chapter]}`, 'The end, for now'); if (!r.sung) { r.sung = true; data.played++; save(); } song(); }
 function song() {
-  const v = verses(run()); let n = 0; [0, 1, 2, 3].forEach((i) => setTimeout(() => snd('pen'), i * 380));
-  sheet(`<p class="chapter">The Ballad of ${esc(run().hero.name)}</p><div class="ballad">${v.map((s) => `<p>${s.map((l) => `<span style="animation-delay:${(0.1 + n++ * 0.24).toFixed(2)}s">${esc(l)}</span>`).join('')}</p>`).join('')}</div>${run().hero.level < 2 ? button(`${ic('round-star')} And after that?`) : button('Go on')}`, { on: () => (run().hero.level < 2 ? grow() : last()) }, { cls: 'end song', sound: 'page', near: WIDE });
+  const r = run(), v = verses(r), more = r.hero.level <= r.chapter; let n = 0; [0, 1, 2, 3].forEach((i) => setTimeout(() => snd('pen'), i * 380));
+  sheet(`<p class="chapter">The Ballad of ${esc(run().hero.name)}</p><div class="ballad">${v.map((s) => `<p>${s.map((l) => `<span style="animation-delay:${(0.1 + n++ * 0.24).toFixed(2)}s">${esc(l)}</span>`).join('')}</p>`).join('')}</div>${more ? button(`${ic('round-star')} And after that?`) : button('Go on')}`, { on: () => (more ? grow() : last()) }, { cls: 'end song', sound: 'page', near: WIDE });
 }
 function grow() {
   const u = levelUp(run()); save(); audio.grand(); if (stage.hero) { stage.burst(stage.hero.chest(), 'spark', 30, { up: 5, out: 3 }); stage.hero.hop(0.8); } const row = (n, a, b) => `<div><span>${n}</span><i>${a}</i><em aria-label="to">→</em><b>${b}</b></div>`;
-  sheet(`<p class="chapter">Level 2</p><h2>A bit more of you comes back</h2><div class="grow">${row('Hit Points', u.from.hp, u.to.hp)}${row(u.ability, plus(u.was), plus(u.now))}${row('Embers', u.from.embers, u.to.embers)}</div><p class="story">There’s something else, too, right at the back of your mind. A door. Somebody singing on the other side of it.</p>${button('Go on')}`, { on: last }, { near: WIDE, cls: 'end' });
+  sheet(`<p class="chapter">Level ${run().hero.level}</p><h2>A bit more of you comes back</h2><div class="grow">${row('Hit Points', u.from.hp, u.to.hp)}${row(u.ability, plus(u.was), plus(u.now))}${row('Embers', u.from.embers, u.to.embers)}</div><p class="story">${book(run()).GROW}</p>${button('Go on')}`, { on: last }, { near: WIDE, cls: 'end' });
 }
 function last() {
-  sheet(`<h2>The end of Chapter One</h2><p class="story">That’s as far as the book goes for now. ${esc(run().hero.name)} is saved, just as they are, for the next part.</p><div class="stack"><button class="btn" data-act="song">${ic('musical-notes')} Hear it again</button><div class="row"><button class="btn quiet" data-act="again">${ic('open-book')} Play it again</button><button class="btn quiet" data-act="new">${ic('quill')} Another hero</button></div><button class="btn quiet" data-act="home">${ic('book-cover')} Close the book</button></div>`,
-    { song, again: () => openBook({ fresh: true }), new: async () => { await leave(); data.draft = null; data.step = 0; data.battle = null; save(); make(); }, home: () => leave().then(title) }, { near: WIDE, cls: 'end' });
+  const r = run(), n = r.chapter, on = !!CHAPTERS[n + 1], again = () => { if (n === 1) { openBook({ fresh: true }); return; } data.run = replay(r); data.battle = null; go(data.run.at); };
+  sheet(`<h2>The end of Chapter ${NUMBER[n]}</h2><p class="story">${on ? `${esc(r.hero.name)} is saved, just as they are. There’s another page.` : `That’s as far as the book goes for now. ${esc(r.hero.name)} is saved, just as they are, for the next part.`}</p><div class="stack">${on ? `<button class="btn" data-act="next">${ic('open-book')} On to Chapter ${NUMBER[n + 1]}</button>` : ''}<button class="btn ${on ? 'quiet' : ''}" data-act="song">${ic('musical-notes')} Hear it again</button><div class="row"><button class="btn quiet" data-act="again">${ic('open-book')} Play Chapter ${NUMBER[n]} again</button><button class="btn quiet" data-act="new">${ic('quill')} Another hero</button></div><button class="btn quiet" data-act="home">${ic('book-cover')} Close the book</button></div>`,
+    { song, again, next: () => { data.run = turnChapter(r); data.battle = null; go(data.run.at); }, new: async () => { await leave(); data.draft = null; data.step = 0; data.battle = null; save(); make(); }, home: () => leave().then(title) }, { near: WIDE, cls: 'end' });
 }

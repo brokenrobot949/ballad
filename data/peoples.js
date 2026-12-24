@@ -57,6 +57,22 @@ export const CAST = {
   folk4: [['base/halfling_female', '#5e3820'], 'body/skirt_onep_grey', ['hair/knot_red', '#2c2622']], folk5: [['base/elf_male', '#cf9a70'], 'legs/pants_blue', 'body/shirt_vest', ['hair/long_white', '#e6bf55']], folk6: [['base/demonspawn_red_female', '#8e4f9e'], ['body/dress_white', '#b8443a'], ['hair/arwen', '#2c2622'], 'own/horns'],
   rider: ['cloak/red', ['base/human_male', '#8c5631'], 'legs/pants_black', 'boots/middle_brown_3', 'body/jacket_2', ['hair/short_yellow', '#2c2622'], 'head/feather_red', 'hand_right/misc/horn'],
   moth: [['monster/animals/ghost_moth_new', '#8d86a8']], snuffer: ['monster/demons/shadow_demon', 'own/snuffer'], dark: ['monster/demons/shadow_fiend_new'],
+  // Chapter Two
+  peddler: ['cloak/brown', ['base/human_female', '#d99a6c'], ['body/dress_white', '#3f6fc4'], ['hair/knot_red', '#8a5427'], 'head/straw'],
+  troll: ['monster/troll', 'own/daisies'], hound: ['monster/animals/hound'], dog: ['monster/animals/jackal_new', 'own/dog-crown'],
+  captain: ['cloak/blue', ['base/human_female', '#a06a45'], 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate_and_cloth', ['hair/short_yellow', '#2c2622'], 'hand_right/lance'],
+  tallow: [['base/halfling_male', '#ffd9bd'], 'legs/pants_black', 'boots/middle_brown', 'body/shirt_vest', ['hair/short_white', '#5b3a22'], ['beard/pj', '#5b3a22'], 'hand_right/misc/light_yellow'],
+  flitch: [['base/dwarf_female', '#8c5631'], 'body/robe_black', ['hair/fem_white', '#a7a9ad'], 'hand_left/misc/book_white'],
+  nib: [['base/halfling_male', '#8c5631'], 'legs/pants_black', 'boots/middle_brown', 'body/coat_black', 'head/cap_black_1'],
+  nine1: ['cloak/red', ['base/human_male', '#f2b58f'], 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'beard/long_white', 'head/crown_gold_2'],
+  nine2: ['cloak/red', ['base/dwarf_male', '#d99a6c'], 'legs/pants_brown', 'body/leather_heavy', ['beard/long_white', '#2c2622'], 'head/crown_gold_1'], nine3: ['cloak/yellow', ['base/orc_female', '#8fae5a'], ['body/dress_white', '#d9b65c'], ['hair/pigtail_red', '#2c2622'], 'head/crown_gold_1', 'own/tusks'],
+  nine4: ['cloak/red', ['base/elf_male', '#a06a45'], 'legs/leg_armor_1', ['hair/long_white', '#e6bf55'], 'head/crown_gold_3'], nine5: ['cloak/red', ['base/elf_male', '#a06a45'], 'legs/pants_blue', 'body/plate', ['hair/long_white', '#e6bf55'], 'head/crown_gold_3'], nine6: [['base/gnome_male', '#ffd9bd'], 'body/robe_yellow', 'beard/short_white', 'head/crown_gold_1'],
+  nine7: ['cloak/blue', ['base/halfling_female', '#b87748'], 'body/shirt_vest', 'legs/pants_brown', ['hair/pigtails_brown', '#c96a2a'], 'head/crown_gold_2'], nine8: ['cloak/red', ['base/human_female', '#8c5631'], 'legs/pants_darkgreen', 'body/chainmail', ['hair/fem_white', '#2c2622'], 'head/crown_gold_1'],
+  tam: [['base/human_male', '#ffd9bd'], 'body/robe_white', ['hair/pj', '#d9622a'], 'own/mitten'], bed1: [['base/human_female', '#8c5631'], ['body/dress_white', '#c9d2dc'], ['hair/long_white', '#2c2622']], bed2: [['base/dwarf_male', '#f2b58f'], ['body/dress_white', '#c9d2dc'], ['beard/long_white', '#c96a2a']], bed3: [['base/orc_male', '#8fae5a'], ['body/dress_white', '#c9d2dc'], 'own/tusks'],
+  dorrie: ['cloak/red', ['base/human_female', '#b87748'], 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', ['hair/fem_white', '#b9bbc0'], 'hand_left/shield_kite_3'], aldous: ['cloak/red', 'base/human_male', 'legs/leg_armor_1', 'boots/middle_gray', 'body/plate', 'hair/short_yellow', 'own/chin', 'head/crown_gold_1', 'hand_left/shield_kite_3', 'hand_right/great_sword'],
+  cutter: ['cloak/black', ['base/human_male', '#3a3448'], 'legs/pants_black', 'boots/middle_gray', ['body/coat_black', '#3d3654'], 'head/hat_black', 'own/eyes', 'own/scissors'],
 };
+// How some of them are drawn: pale (their color's gone) or ink (cut out of black paper).
+export const DRAWN = { peddler: 'pale', nib: 'pale', tam: 'pale', bed1: 'pale', bed2: 'pale', bed3: 'pale', hound: 'ink', cutter: 'ink' };
 // What a hero wears until there's a class to dress them.
 export const PLAIN = ['legs/pants_brown', 'body/pj'];

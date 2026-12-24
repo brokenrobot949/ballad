@@ -3,6 +3,7 @@ import { PEOPLES, PLAIN, HAIR, HAIR_COLORS, BEARDS, CLOAKS } from '../../data/pe
 import { CLASSES, ABILITIES, SKILLS } from '../../data/classes.js';
 import { BACKGROUNDS, VOWS, NAMES, PRONOUNS } from '../../data/past.js';
 import { MOVES } from '../../data/moves.js';
+import { PATHS } from '../../data/paths.js';
 import { int, pick } from './rng.js';
 
 export const SPREAD = [3, 2, 1, 1, 0, -1];
@@ -12,14 +13,25 @@ export const sides = (d) => +d.split('d')[1], count = (d) => +d.split('d')[0];
 
 export function blank(rng) { return { people: '', cls: '', past: '', vow: '', name: '', pro: 'they', level: 1, order: null, look: { build: 0, tone: 1, hair: 'shaggy', hairColor: 1, beard: 'none', outfit: 0, hat: -1, cloak: 'none' }, rng: rng >>> 0 }; }
 
+// The specialty, and what it does. At the height of your powers a hundred years ago it was all just you, so it doesn't count there.
+export const pathOf = (h) => ((h.level || 1) < 10 && PATHS[h.path]) || {};
+// Everything you know that takes up room. You can have six of them ready; anything that waits its turn, or came with you, is always there.
+export const READY = 6;
+export const known = (h) => { const c = CLASSES[h.cls], p = pathOf(h); return [...c.moves, ...(h.learned || []), ...(p.move ? [p.move] : [])]; };
+export const roomy = (id) => MOVES[id].use === 'auto';
+export function readied(h) {
+  const all = known(h), take = all.filter((id) => !roomy(id)); if (take.length <= READY) return all; const own = (h.ready || []).filter((id) => take.includes(id));
+  const list = own.length ? own.slice(0, READY) : take.filter((id) => !CLASSES[h.cls].spareMoves.includes(id)).slice(0, READY); return all.filter((id) => roomy(id) || list.includes(id));
+}
+
 export function sheetOf(h) {
   const c = CLASSES[h.cls], p = PEOPLES[h.people], b = BACKGROUNDS[h.past], order = h.order || c.order, mod = {}, { l, full, prof, best, next } = upTo(h);
   order.forEach((a, i) => { mod[a] = SPREAD[i] + (i === 0 ? best : i === 1 ? next : 0); });
   const skills = [];
   for (const s of [...c.skills, ...b.skills, ...c.spare]) if (!skills.includes(s) && skills.length < 4) skills.push(s);
   const hp = c.die + (full - 1) * (c.die / 2 + 1) + mod.con * full + (h.people === 'dwarf' ? 2 * l : 0);
-  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : 0);
-  const moves = l >= 10 ? [...c.epic] : [...c.moves, ...(h.learned || [])]; if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
+  const ac = c.armor.base + Math.min(c.armor.dex, mod.dex) + c.armor.shield + (l >= 10 ? 3 : h.charm ? 1 : 0);          // charm: your old cloak, which was never quite an ordinary one
+  const moves = l >= 10 ? [...c.epic] : readied(h); if (h.people === 'dragonborn' && l < 10) moves.push('breath'); moves.push('dodge');
   return { mod, skills, hp, ac, prof, embers: 2 + l, moves, attack: mod[c.attack] + prof, color: c.color, gift: p.gift, size: p.size };
 }
 export const callName = (h, id) => (h.weapon && id === CLASSES[h.cls].main ? h.weapon : MOVES[id].name);          // the weapon you named goes by its name
@@ -28,14 +40,15 @@ const NIMBLE = ['athletics', 'acrobatics'], TALK = ['persuasion', 'intimidation'
 export const bestOf = (h, id) => (id === 'nimble' || id === 'best' ? (id === 'best' ? TALK : NIMBLE).map((k) => skillOf(h, k)).sort((a, c) => c.bonus - a.bonus)[0] : skillOf(h, id));      // some things can be done two ways, and you use the one you're better at
 export function skillOf(h, id, s = sheetOf(h)) {                  // the bonus for a skill, and where it comes from
   const [name, a] = SKILLS[id], parts = [[ABILITIES[a], s.mod[a]]]; if (s.skills.includes(id)) parts.push(['Training', s.prof]);
-  return { id, name, parts, bonus: parts.reduce((n, x) => n + x[1], 0), adv: h.people === 'gnome' && WITS.includes(id) ? ['Cunning'] : [] };
+  return { id, name, parts, bonus: parts.reduce((n, x) => n + x[1], 0), adv: [...(h.people === 'gnome' && WITS.includes(id) ? ['Cunning'] : []), ...((pathOf(h).keen || []).includes(id) ? [pathOf(h).name] : [])] };
 }
 
 // The layers of the paper figure, from the back to the front. A layer is a name, or [name, color] to paint it.
 export function figure(h) {
-  const L = h.look, out = [];
+  const L = h.look, out = [], path = pathOf(h);
   if (!h.people) return out;
   const p = PEOPLES[h.people], c = h.cls && CLASSES[h.cls], tone = p.tones[L.tone % p.tones.length], hair = HAIR_COLORS[L.hairColor];
+  if (path.back) out.push(...path.back);
   if (CLOAKS[L.cloak]) out.push(CLOAKS[L.cloak]);
   out.push([p.base[L.build], tone]);
   if (c) out.push(...c.outfits[L.outfit]); else out.push(...PLAIN);
@@ -44,7 +57,7 @@ export function figure(h) {
   for (const o of p.over || []) out.push([o, tone]);
   if (c && p.hair && L.hat >= 0) out.push(c.hats[L.hat]);
   if (p.plain) out.push(...p.plain);
-  if (c) out.push(...c.hold);
+  if (c) out.push(...(path.hold || c.hold));
   return out;
 }
 

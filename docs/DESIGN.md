@@ -1,6 +1,6 @@
 # The Ballad of ____
 
-Design draft 3, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 and 2 of the build order are made: Chapter One is playable from start to finish. The title and all names are still working ones.
+Design draft 3, December 23, 2026. **Rob has chosen the story: the hero who already died.** Steps 1 and 2 of the build order are made and Chapter Two is built: two chapters are playable from start to finish. The title and all names are still working ones.
 
 ![Concept sheet: twelve paper heroes, and one hero growing from level 1 to level 10](concept/heroes.jpg)
 
@@ -163,7 +163,7 @@ Each step ends with something to play and a reason to stop or go on.
 
 1. **The look and the roll.** Make a hero, watch the figure get pasted together, and fight one goblin. *Is it fun to make a hero and roll the die?* **Built December 23, 2026.**
 2. **Chapter One, start to finish.** The prologue, four classes, three fights, a camp page and a Big Roll. This goes on GitHub. *Do you want Chapter Two?* **Built and put online December 23, 2026; waiting for Rob to play it.**
-3. **Act I,** and four more classes.
+3. **Act I,** and four more classes. **Chapter Two built and put online December 23, 2026,** with a specialty for each class. Chapter Three and the four classes are next.
 4. **Act II,** the standing map and all four realms.
 5. **Act III,** the endings, the last four classes and the shelf.
 
@@ -221,7 +221,47 @@ On Hero, fights last about four rounds, five to six for the boss. By class, the 
 
 **Also in:** playing offline, the home-screen icon, and picking up on the page where you stopped.
 
-**Left for step 3 on purpose:** subclasses, swapping moves at camp (there's only one to choose so far), saving the song as a picture, titles, and clothes and gear you find.
+**Left for step 3 on purpose:** subclasses and swapping moves at camp (both now in Chapter Two), saving the song as a picture, titles, and clothes and gear you find.
+
+## What Chapter Two has in it
+
+Built December 23, 2026: the first half of step 3. Only the shape is here; who and why are in the spoilers file.
+
+| Page | What you do |
+| --- | --- |
+| The Two Doors | **Choose a specialty.** Two doors for each class; you go through one |
+| The South Road | Two days on foot, and the first person the dark has got to |
+| Highmarch Bridge | A toll-keeper. Pay, talk, sneak or fight |
+| The Night Market | Seven people to talk to and three flaps to lift. **Three whistles** and the guards come for you |
+| Somewhere Quiet | A cellar, and the other people in it |
+| The House of the Dawn | You find whoever's using your name |
+| The end of the ward | A fight against a pack |
+| Backstage | A long rest, a second old move, your old cloak, and **your six moves to choose** |
+| The Dawnday Pageant | The boss, in the middle of a play |
+| The End of the Play | A choice about your name, then **the Big Roll** |
+| The song | New verses, then level 3 |
+
+**Specialties:** Fighter: Champion or Standard-Bearer. Rogue: Thief or Shadowfoot. Cleric: Life or Dawnkeeper. Wizard: Evoker or Scribe. One of each pair changes what you do every turn, and the other mostly makes you better at it.
+
+**New rules**
+
+- **Chapter One is remembered.** Who you helped, whether Pockets is a friend and how Bell Hill ended all change what people say, who turns up and how many dice you bring.
+- **Whistles instead of lamps.** In Chapter One time runs out. Here you can talk to everybody, but being noticed is what costs you. Being caught isn't a dead end.
+- **Some choices cost an Ember** instead of a roll.
+- **Three on your side** in the boss fight. You choose who the third is.
+- **Big Roll:** 42 is a sunrise and 31 is a glow. Most heroes bring eight to twelve friend dice.
+
+**Wins in a hundred,** from thousands of computer-played fights (`node tools/sim.mjs 1000 diff2`):
+
+| | Bridge | Ward | Pageant |
+| --- | --- | --- | --- |
+| Story | 99 | 99+ | 99+ |
+| Hero | 96 | 98 | 92 |
+| Legend | 84 | 90 | 74 |
+
+On Hero the fights last about five to six and a half rounds. The thief finds the Pageant easiest (99+), and the Life cleric, Standard-Bearer and Evoker hardest (89). Life clerics also take the longest, at about eight rounds. The Big Roll is a sunrise a bit under six times in ten and falls flat about one time in ten.
+
+**Left for Chapter Three:** four more classes, saving the song as a picture, titles, and more gear to find.
 
 ## Practical notes
 

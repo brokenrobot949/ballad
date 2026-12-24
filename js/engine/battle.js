@@ -4,22 +4,23 @@
 //   scene   the hero is choosing how to walk up        told    that's happened: ready to start
 //   you     the hero's turn                            choose  a roll failed and something could save it
 //   defend  the foe has swung: roll to defend          death   the hero is down
-//   over    b.end says how: beat, statue, mercy, lost
+//   over    b.end says how: beat, statue, mercy, paid, lost
 import { MOVES, STEPS, CARDS, FRIENDS } from '../../data/moves.js';
 import { FOES, DIFF } from '../../data/foes.js';
 import { CLASSES, ABILITIES } from '../../data/classes.js';
 import { VOWS } from '../../data/past.js';
 import { FIGHTS } from '../../data/fights.js';
-import { sheetOf, skillOf, bestOf, callName } from './hero.js';
+import { sheetOf, skillOf, bestOf, callName, pathOf } from './hero.js';
 import { die, throwDice, sum, test, settle, again } from './d20.js';
 
 const EASY = 10;
-// from: what the hero brings with them, { hero, hp, embers, insp, friends, diff }. Anything missing starts full.
+// from: what the hero brings with them, { hero, hp, embers, insp, friends, diff, team, items }. Anything missing starts full.
+const beside = (from, F, id) => (F.friends ? F.friends : F.with === 'chosen' ? ['dorrie', from.team || 'bram'] : F.with ? [...F.with] : F.approach && id !== 'tomb' ? (from.friends || []).filter((f) => f !== 'dorrie') : []);
 export function newBattle(from, id, seed) {
   const F = FIGHTS[id], hero = { ...from.hero, level: F.level || from.hero.level || 1 }, s = sheetOf(hero), f = FOES[F.foe], own = !F.level, d = DIFF[(own && from.diff) || 'hero'], each = f.each ? Math.max(1, Math.round(f.each * d.hp)) : 0, hp = each ? each * f.count : Math.round(f.hp * d.hp);
-  return { v: 2, id, hero, rng: seed >>> 0, phase: F.approach ? 'scene' : 'told', round: 0, atk: f.atk + d.atk, far: !!F.far, free: false, foe: { id: F.foe, hp, max: hp, each, turn: 0, prone: false, frightened: 0, stunned: false, burning: 0 },
-    you: { hp: own && from.hp ? Math.min(s.hp, from.hp) : s.hp, max: s.hp, embers: own && from.embers !== null && from.embers !== undefined ? from.embers : s.embers, prone: false, caught: false, insp: own ? !!from.insp : false, bless: false, dodge: false, shield: false, hidden: false, up: '', guard: 0, cover: false, spirit: 0, step: 0, action: 0, bonus: 0, sneaked: false, used: {}, mates: {}, good: 0, bad: 0 },
-    friends: F.friends || (F.approach && id !== 'tomb' ? [...(from.friends || [])] : []), next: F.first || '', lit: false, warm: false, wait: null, end: '', tale: { approach: '', approachOk: false, end: '', killer: '', rose: false, twenties: 0, ones: 0, props: [], help: [], vows: 0 } };
+  return { v: 2, id, hero, rng: seed >>> 0, phase: F.approach ? 'scene' : 'told', round: 0, atk: f.atk + d.atk, far: !!F.far, free: false, foe: { id: F.foe, hp, max: hp, each, turn: 0, prone: false, frightened: 0, stunned: false, burning: 0, bare: false, small: 0, noShadow: 0, seared: false },
+    you: { hp: own && from.hp ? Math.min(s.hp, from.hp) : s.hp, max: s.hp, embers: own && from.embers !== null && from.embers !== undefined ? from.embers : s.embers, prone: false, caught: false, insp: own ? !!from.insp || !!pathOf(hero).noted : false, bless: false, dodge: false, shield: false, hidden: false, up: '', guard: 0, cover: false, spirit: 0, faded: false, ward: 0, coat: '', line: 0, flourish: false, potion: own ? from.items?.potion || 0 : 0, step: 0, action: 0, bonus: 0, sneaked: false, used: {}, mates: {}, good: 0, bad: 0 },
+    friends: beside(from, F, id), last: null, next: F.first || '', lit: false, warm: false, wait: null, end: '', tale: { approach: '', approachOk: false, end: '', killer: '', rose: false, twenties: 0, ones: 0, props: [], help: [], vows: 0 } };
 }
 export const fight = (b) => FIGHTS[b.id];
 export const foeOf = (b) => FOES[b.foe.id];
@@ -57,7 +58,9 @@ export function keepsVow(h, tags) { return tags.some((t) => VOWS[h.vow].tags.inc
 function vow(b, tags, ev) { if (!keepsVow(b.hero, tags)) return; b.tale.vows++; if (!b.you.insp) { b.you.insp = true; ev.push({ t: 'insp', on: true, vow: VOWS[b.hero.vow].name }); } }
 export function approach(b, id) {
   if (b.phase !== 'scene') return [];
-  const a = fight(b).approach[id], k = skillOf(b.hero, a.skill), ev = []; b.tale.approach = id; vow(b, a.tags, ev);
+  const a = fight(b).approach[id], ev = []; b.tale.approach = id; vow(b, a.tags, ev);
+  if (a.pays) { b.tale.approachOk = true; ev.push({ t: 'pay' }); return over(b, 'paid', ev); }
+  const k = bestOf(b.hero, a.skill);
   const r = test(b, ev, { label: k.name, parts: k.parts, target: a.target, adv: k.adv }); r.what = 'check';
   return offer(b, r, { k: 'approach', id }, ev);
 }
@@ -66,34 +69,36 @@ function approached(b, id, r, ev) {
   ev.push({ t: 'told', text: r.ok ? a.yes : a.no, line: r.ok ? a.yesSay : a.noSay });
   if (e.fear) { b.foe.frightened = e.fear; ev.push({ t: 'cond', to: 'foe', id: 'frightened', on: true }); }
   if (e.warm) b.warm = true; if (e.upper) b.you.up = e.upper; if (e.loose) b.you.used.wobble = 1; if (e.help) b.tale.help.push(e.help);
+  if (e.dark) b.foe.noShadow = e.dark; if (e.fewer) { b.foe.hp -= b.foe.each * e.fewer; b.foe.max = b.foe.hp; ev.push({ t: 'fewer', left: standing(b) }); }
   b.next = e.first || ''; b.phase = 'told'; return ev;
 }
 // Who goes first? Sometimes that's already settled.
 export function start(b) {
   const ev = []; if (b.phase !== 'told') return ev; ev.push({ t: 'fight' });
   if (b.next) return begin(b, b.next, ev);
-  const s = sheetOf(b.hero), r = test(b, ev, { label: 'Who goes first?', parts: [['Dexterity', s.mod.dex]], target: EASY + foeOf(b).first, adv: b.hero.people === 'elf' ? ['Quick as Light'] : [] }); r.what = 'first';
+  const s = sheetOf(b.hero), r = test(b, ev, { label: 'Who goes first?', parts: [['Dexterity', s.mod.dex]], target: EASY + foeOf(b).first, adv: [...(b.hero.people === 'elf' ? ['Quick as Light'] : []), ...(pathOf(b.hero).quick ? [pathOf(b.hero).name] : [])] }); r.what = 'first';
   return offer(b, r, { k: 'first' }, ev);
 }
 function begin(b, who, ev) { ev.push({ t: 'first', who }); return who === 'you' ? yourTurn(b, ev) : foeTurn(b, ev); }
 
 // ---------------------------------------------------------------- your turn
 function yourTurn(b, ev) {
-  const y = b.you; b.round++; b.phase = 'you'; Object.assign(y, { action: 1, bonus: 1, step: ranged(b) ? 1 : 0, sneaked: false, dodge: false, shield: false, guard: 0, mates: {} });
+  const y = b.you; b.round++; b.phase = 'you'; Object.assign(y, { action: 1, bonus: 1, step: ranged(b) ? 1 : 0, sneaked: false, dodge: false, shield: false, guard: 0, line: 0, mates: {} }); b.last = null;
   ev.push({ t: 'turn', who: 'you', round: b.round });
   if (y.prone) { y.prone = false; y.bonus = 0; ev.push({ t: 'cond', to: 'you', id: 'prone', on: false }); }
   return ev;
 }
+const notes = (b, id) => ((pathOf(b.hero).notes || []).includes(id) ? modOf(b, {}) : 0);
 export const modOf = (b, m) => sheetOf(b.hero).mod[m.by || CLASSES[b.hero.cls].attack];
 export const bloodied = (b) => b.foe.hp > 0 && b.foe.hp <= b.foe.max / 2;
 
 // What could be done right now, and if not, why not.
 export function moves(b) {
-  const y = b.you, F = fight(b), list = [...sheetOf(b.hero).moves, ...(F.props || [])]; if (y.caught) list.unshift('breakFree'); if (F.mercy && bloodied(b)) list.push('mercy');
+  const y = b.you, F = fight(b), list = [...sheetOf(b.hero).moves, ...(F.props || [])], path = pathOf(b.hero); if (y.potion) list.push('potion'); if (y.faded) list.unshift('warm'); if (y.caught) list.unshift('breakFree'); if (F.mercy && bloodied(b)) list.push('mercy');
   return list.map((id) => {
-    const m = MOVES[id], cost = m.cost || 0; let why = '';
+    const m = MOVES[id].prop && path.nimble ? { ...MOVES[id], use: 'free' } : MOVES[id], cost = m.cost || 0, f = b.foe; let why = '';
     if (m.once && y.used[id]) why = 'Used'; else if (m.use === 'auto') why = 'Waits'; else if (m.use === 'action' && !y.action) why = 'No action left'; else if (m.use === 'bonus' && !y.bonus) why = 'No bonus action left';
-    else if (cost > y.embers) why = 'Not enough Embers'; else if (m.near && b.far) why = 'Too far. Close in'; else if (m.heal && y.hp >= y.max) why = 'You’re not hurt'; else if (m.bless && y.bless) why = 'Already blessed'; else if (m.hide && y.hidden) why = 'Already hidden'; else if (m.extra && y.action) why = 'Use your action first'; else if (m.stun && b.foe.stunned) why = 'It’s already out'; else if (m.spirit && y.spirit) why = 'Already swinging'; else if (m.aim && y.up) why = 'You’re already set'; else if (m.misty && (b.far || y.caught)) why = y.caught ? 'You’re under the cap' : 'Already Far';
+    else if (cost > y.embers) why = 'Not enough Embers'; else if (m.near && b.far) why = 'Too far. Close in'; else if (m.heal && y.hp >= y.max) why = 'You’re not hurt'; else if (m.bless && y.bless) why = 'Already blessed'; else if (m.hide && y.hidden) why = 'Already hidden'; else if (m.extra && y.action) why = 'Use your action first'; else if (m.stun && b.foe.stunned) why = 'It’s already out'; else if (m.spirit && y.spirit) why = 'Already swinging'; else if (m.aim && y.up) why = 'You’re already set'; else if (m.misty && (b.far || y.caught)) why = y.caught ? 'You’re under the cap' : 'Already Far'; else if (m.healTo && y.hp >= Math.ceil(y.max * m.healTo)) why = 'Not hurt enough'; else if (m.coat && y.coat) why = 'It’s on the blade'; else if ((m.ward && y.ward) || (m.line && y.line)) why = 'Already up'; else if (m.double && y.cover) why = 'Somebody’s got you'; else if (m.steal && f.bare) why = 'You’ve got it'; else if (m.shrink && f.small) why = 'Already small'; else if (m.noShadow && f.noShadow > 1) why = 'No shadow';
     return { ...m, id, name: callName(b.hero, id), cost, target: id === 'mercy' ? F.mercy : m.target, ok: b.phase === 'you' && !why, why };
   });
 }
@@ -102,14 +107,14 @@ export function step(b) {                                               // the o
   return { ...STEPS[id], id, short: id === 'fallBack' && clear ? clear : STEPS[id].short, swing: id === 'fallBack' && !clear, ok: !why, why };
 }
 export function mates(b) {                                              // what the people beside you are offering
-  const y = b.you; return b.friends.map((who) => ({ who, name: FRIENDS[who].name, cards: FRIENDS[who].cards.map((id) => { const c = CARDS[id], why = y.mates[who] ? 'Done for now' : c.once && y.used[id] ? 'Used' : c.prone && b.foe.prone ? 'Already Prone' : c.aim && y.up ? 'Already set' : ''; return { ...c, id, ok: b.phase === 'you' && !why, why }; }) }));
+  const y = b.you; return b.friends.map((who) => ({ who, name: FRIENDS[who].name, cards: FRIENDS[who].cards.map((id) => { const c = CARDS[id], why = y.mates[who] ? 'Done for now' : c.once && (y.used[id] || 0) >= (pathOf(b.hero).twice ? 2 : 1) ? 'Used' : c.cover && y.cover ? 'Already set' : c.fear && b.foe.frightened ? 'Already Frightened' : c.prone && b.foe.prone ? 'Already Prone' : c.aim && y.up ? 'Already set' : ''; return { ...c, id, ok: b.phase === 'you' && !why, why }; }) }));
 }
 export const anythingLeft = (b) => moves(b).some((m) => m.ok) || mates(b).some((f) => f.cards.some((c) => c.ok));
 // What the next attack would get, for the screen and for the roll itself.
 export function edge(b, m) {
   const adv = [], dis = [], f = b.foe, y = b.you, it = foeOf(b).many ? 'They’re' : 'It’s';
   if (m.vs !== 'will') { if (f.prone) adv.push(`${it} Prone`); if (f.stunned) adv.push(`${it} Stunned`); if (b.lit) adv.push('Guiding Bolt'); if (y.hidden) adv.push('Hidden'); if (y.up) adv.push(y.up); }
-  if (m.adv) adv.push(m.adv); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained');
+  if (m.adv) adv.push(m.adv); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained'); if (y.faded) dis.push('Faded');
   return { adv, dis };
 }
 export function walk(b) {
@@ -120,8 +125,8 @@ export function walk(b) {
 }
 export function mate(b, id) {
   const c = mates(b).flatMap((f) => f.cards).find((x) => x.id === id), ev = [], y = b.you; if (!c || !c.ok) return ev;
-  y.mates[c.who] = 1; if (c.once) y.used[id] = 1; ev.push({ t: 'mate', id, who: c.who });
-  if (c.aim) y.up = c.aim; if (c.guard) y.guard = c.guard; if (c.cover) y.cover = true; if (c.prone) knock(b, ev);
+  y.mates[c.who] = 1; if (c.once) y.used[id] = (y.used[id] || 0) + 1; ev.push({ t: 'mate', id, who: c.who });
+  if (c.aim) y.up = c.aim; if (c.guard) y.guard = c.guard; if (c.cover) y.cover = c.who; if (c.flourish) y.flourish = true; if (c.fear) { b.foe.frightened = c.fear; ev.push({ t: 'cond', to: 'foe', id: 'frightened', on: true }); } if (c.prone) knock(b, ev);
   if (c.dmg) { const dice = throwDice(b, c.dmg); ev.push({ t: 'dice', dice, plus: 0, label: FRIENDS[c.who].name }); hurtFoe(b, sum(dice), 'cut', ev); return after(b, ev); }
   return ev;
 }
@@ -134,38 +139,50 @@ export function act(b, id) {
   if (m.aim) { y.up = 'Steady aim'; y.step = 0; ev.push({ t: 'dodge', k: 'aim' }); return ev; }
   if (m.spirit) { y.spirit = 3; ev.push({ t: 'bless', k: 'spirit' }); return ev; }
   if (m.misty) { y.dodge = true; ev.push({ t: 'shield', k: 'misty' }); if (ranged(b)) { b.far = true; ev.push({ t: 'step', who: 'you', far: true, quiet: true }); } return ev; }
-  if (m.heal) { const dice = throwDice(b, m.heal), plus = m.plus === 'mod' ? modOf(b, m) : m.plus, n = Math.min(y.max - y.hp, sum(dice) + plus); y.hp += n; ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'heal', n, hp: y.hp }); return ev; }
+  if (m.warm) { color(b, ev, 'warm'); return ev; }
+  if (m.dark) { y.hidden = true; ev.push({ t: 'hide', ok: true, k: 'pinchOut' }); return ev; }
+  if (m.line) { y.line = m.line; ev.push({ t: 'dodge', k: 'holdLine' }); return ev; }
+  if (m.coat) { y.coat = m.coat; ev.push({ t: 'dodge', k: 'vial' }); return ev; }
+  if (m.ward) { y.ward = m.ward; ev.push({ t: 'bless', k: 'faith' }); return ev; }
+  if (m.double) { y.cover = 'mirror'; ev.push({ t: 'shield', k: 'mirror' }); return ev; }
+  if (m.healTo) { const n = Math.ceil(y.max * m.healTo) - y.hp; y.hp += n; ev.push({ t: 'say', k: 'preserve' }, { t: 'heal', n, hp: y.hp }); color(b, ev); return ev; }
+  if (m.heal) { const more = pathOf(b.hero).mend, dice = throwDice(b, m.heal), plus = (m.plus === 'mod' ? modOf(b, m) : m.plus) + (more ? more + b.hero.level : 0), n = Math.min(y.max - y.hp, sum(dice) + plus); y.hp += n; if (id === 'potion') { y.potion--; ev.push({ t: 'say', k: 'potion' }); } ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'heal', n, hp: y.hp }); color(b, ev); return ev; }
   if (m.skill) {
-    const k = bestOf(b.hero, m.skill), adv = [...k.adv]; if (m.mercy && b.warm) adv.push(b.id === 'tomb' ? 'You asked nicely' : 'You asked first'); if (m.prop && y.used.wobble) adv.push('It’s loose'); if (m.mercy) vow(b, ['spare', 'kind'], ev);
+    const k = bestOf(b.hero, m.skill), adv = [...k.adv]; if (m.mercy && b.warm) adv.push(fight(b).kindly || (b.id === 'tomb' ? 'You asked nicely' : 'You asked first')); if (m.prop && y.used.wobble) adv.push('It’s loose'); if (m.prop && pathOf(b.hero).nimble) adv.push('Thief'); if (m.mercy) vow(b, ['spare', 'kind'], ev);
     const r = test(b, ev, { label: k.name, parts: k.parts, target: m.target, adv, dmg: m.dmg ? { dice: throwDice(b, m.dmg), plus: 0 } : null }); r.what = 'check'; return offer(b, r, { k: 'move', id }, ev);
   }
-  if (!m.vs) { const dice = throwDice(b, m.dmg); ev.push({ t: 'dice', dice, plus: m.flat, label: m.name }, { t: 'strike', id, ok: true }); hurtFoe(b, sum(dice) + m.flat, m.look, ev); return after(b, ev); }          // never misses
-  const mod = modOf(b, m), { adv, dis } = edge(b, m), sneak = m.sneak && !y.sneaked && adv.length && !dis.length;
-  const dmg = m.dmg ? { dice: [...throwDice(b, m.dmg), ...(sneak ? [{ s: 6, n: die(b, 6), sneak: true }] : [])], plus: m.add ? mod : m.plus || 0 } : null;
-  const r = test(b, ev, { label: m.name, parts: [[ABILITIES[m.by || CLASSES[b.hero.cls].attack], mod], ['Training', sheetOf(b.hero).prof]], target: foeOf(b)[m.vs], vs: m.vs, adv, dis, extra: blessing(b), dmg }); r.attack = true; r.what = 'attack'; r.sneak = !!sneak; settle(r);
-  y.hidden = false; y.up = ''; b.lit = false;
+  if (m.dmg) b.last = { name: m.name, dmg: m.dmg, plus: (m.add ? modOf(b, m) : m.plus || m.flat || 0) + notes(b, id) };          // something may be watching what you do
+  if (!m.vs) { const dice = throwDice(b, m.dmg), plus = m.flat + notes(b, id); ev.push({ t: 'dice', dice, plus, label: m.name }, { t: 'strike', id, ok: true }); hurtFoe(b, sum(dice) + plus, m.look, ev); return after(b, ev); }          // never misses
+  const mod = modOf(b, m), { adv, dis } = edge(b, m), sneak = m.sneak && !y.sneaked && adv.length && !dis.length, sly = sneak ? (y.hidden && pathOf(b.hero).lurk ? 2 : 1) : 0, wet = y.coat && m.dmg ? throwDice(b, y.coat).map((d) => ({ ...d, sneak: true })) : [];
+  const dmg = m.dmg ? { dice: [...throwDice(b, m.dmg), ...Array.from({ length: sly }, () => ({ s: 6, n: die(b, 6), sneak: true })), ...wet], plus: (m.add ? mod : m.plus || 0) + notes(b, id) } : null;
+  const r = test(b, ev, { label: m.name, parts: [[ABILITIES[m.by || CLASSES[b.hero.cls].attack], mod], ['Training', sheetOf(b.hero).prof]], target: foeOf(b)[m.vs], vs: m.vs, adv, dis, extra: [...blessing(b), ...(y.flourish ? [{ s: 4, n: die(b, 4), name: 'Flourish' }] : [])], dmg }); r.attack = true; r.what = 'attack'; r.sneak = !!sneak; r.crit = pathOf(b.hero).crit; settle(r);
+  y.flourish = false; y.hidden = false; y.up = ''; b.lit = false;
   return offer(b, r, { k: 'move', id }, ev);
 }
 function landed(b, id, r, ev) {
   const m = MOVES[id], y = b.you, f = b.foe; if (b.phase === 'choose') b.phase = 'you';
   if (m.mercy) { ev.push({ t: 'talk', ok: r.ok }); return r.ok ? over(b, 'mercy', ev) : after(b, ev); }
+  if (m.steal) { if (r.ok) b.foe.bare = true; ev.push({ t: 'say', k: r.ok ? 'stealYes' : 'stealNo' }); if (r.ok) ev.push({ t: 'cond', to: 'foe', id: 'bare', on: true }); return ev; }
   if (m.hide) { y.hidden = r.ok; ev.push({ t: 'hide', ok: r.ok }); return ev; }
   if (m.free) { if (r.ok) { y.caught = false; ev.push({ t: 'cond', to: 'you', id: 'caught', on: false }); } else ev.push({ t: 'say', k: 'snag' }); return ev; }
-  if (m.prop) { ev.push({ t: 'prop', id, ok: r.ok }); if (r.ok) { y.used[id] = 1; b.tale.props.push(id); hurtFoe(b, sum(r.dmg.dice), m.look, ev, id); if (m.prone) knock(b, ev); if (m.burn) ignite(b, ev); if (m.stun) stun(b, ev); } else y.used.wobble = 1; return after(b, ev); }
-  const crit = r.ok && r.nat === 20; ev.push({ t: 'strike', id, ok: r.ok, crit });
+  if (m.prop) { ev.push({ t: 'prop', id, ok: r.ok }); if (r.ok) { y.used[id] = 1; b.tale.props.push(id); if (m.noShadow) b.foe.noShadow = 99; if (r.dmg) hurtFoe(b, sum(r.dmg.dice), m.look, ev, id); if (m.prone) knock(b, ev); if (m.burn) ignite(b, ev); if (m.stun) stun(b, ev); } else y.used.wobble = 1; return after(b, ev); }
+  const path = pathOf(b.hero), crit = r.ok && r.nat >= (r.crit || 20), part = !r.ok && (m.half || (path.sure && id === 'fireBolt')), burn = m.burn || (path.flare && (id === 'sacredFlame' || id === 'guidingBolt')); ev.push({ t: 'strike', id, ok: r.ok, crit, part });
+  if (r.ok && m.shrink) { f.small = m.shrink; ev.push({ t: 'cond', to: 'foe', id: 'small', on: true }); return after(b, ev); } if (!r.ok && m.shrink) return ev;
   if (r.ok) {
-    if (r.sneak) y.sneaked = true; if (m.stun) { stun(b, ev); return after(b, ev); }
+    if (r.sneak) y.sneaked = true; if (r.dmg) y.coat = ''; if (m.stun) { stun(b, ev); return after(b, ev); }
     let n = sum(r.dmg.dice) + r.dmg.plus;
-    if (crit) { const more = r.dmg.dice.map((d) => ({ s: d.s, n: die(b, d.s) })); ev.push({ t: 'dice', dice: more, plus: 0, label: 'Natural 20: roll the damage again' }); n += sum(more); }
-    hurtFoe(b, n, m.look, ev); if (m.prone) knock(b, ev); if (m.lit && f.hp > 0) b.lit = true; if (m.burn || (crit && m.look === 'fire')) ignite(b, ev);
+    if (crit) { const more = r.dmg.dice.map((d) => ({ s: d.s, n: die(b, d.s) })); ev.push({ t: 'dice', dice: more, plus: 0, label: `Natural ${r.nat}: roll the damage again` }); n += sum(more); if (path.spark && y.embers < sheetOf(b.hero).embers) { y.embers++; ev.push({ t: 'ember', n: y.embers }); } }
+    hurtFoe(b, n, m.look, ev); if (m.prone) knock(b, ev); if (m.lit && f.hp > 0) b.lit = true; if (burn || (crit && m.look === 'fire')) ignite(b, ev); if (LIGHT.includes(m.look)) color(b, ev);
     if (m.push && ranged(b) && f.hp > 0 && !b.far) { b.far = true; ev.push({ t: 'step', who: 'foe', far: true }); }
-  } else if (m.half) hurtFoe(b, Math.floor((sum(r.dmg.dice) + r.dmg.plus) / 2), m.look, ev); else if (m.graze) { ev.push({ t: 'say', k: 'graze' }); hurtFoe(b, m.add ? modOf(b, m) : m.plus, m.look, ev); }
+  } else if (part) hurtFoe(b, Math.floor((sum(r.dmg.dice) + r.dmg.plus) / 2), m.look, ev); else if (m.graze) { ev.push({ t: 'say', k: 'graze' }); hurtFoe(b, m.add ? modOf(b, m) : m.plus, m.look, ev); }
   return after(b, ev);
 }
+const LIGHT = ['fire', 'holy', 'breath', 'meteor'];
+function color(b, ev, k = 'warmed') { if (!b.you.faded) return; b.you.faded = false; ev.push({ t: 'say', k }, { t: 'cond', to: 'you', id: 'faded', on: false }); }          // it comes back with healing, or with fire
 function knock(b, ev) { if (b.foe.hp > 0 && !b.foe.prone) { b.foe.prone = true; ev.push({ t: 'cond', to: 'foe', id: 'prone', on: true }); } }
 function stun(b, ev) { if (b.foe.hp > 0 && !b.foe.stunned) { b.foe.stunned = true; ev.push({ t: 'cond', to: 'foe', id: 'stunned', on: true }); } }
 function ignite(b, ev) { if (b.foe.hp > 0) { b.foe.burning = 2; ev.push({ t: 'cond', to: 'foe', id: 'burning', on: true }); } }
-function hurtFoe(b, n, look, ev, by = '') { const f = b.foe, was = f.hp, stood = standing(b); f.hp = Math.max(0, f.hp - n); ev.push({ t: 'harm', to: 'foe', n, hp: f.hp, look, fell: stood - standing(b), left: standing(b) }); if (f.hp === 0) b.tale.killer = by; else if (was > f.max / 2 && f.hp <= f.max / 2) ev.push({ t: 'bloodied' }); }
+function hurtFoe(b, n, look, ev, by = '') { const f = b.foe, was = f.hp, stood = standing(b); if (LIGHT.includes(look)) f.seared = true; f.hp = Math.max(0, f.hp - n); ev.push({ t: 'harm', to: 'foe', n, hp: f.hp, look, fell: stood - standing(b), left: standing(b) }); if (f.hp === 0) b.tale.killer = by; else if (was > f.max / 2 && f.hp <= f.max / 2) ev.push({ t: 'bloodied' }); }
 function after(b, ev) {
   if (b.phase === 'over') return ev;
   if (b.foe.hp <= 0) { vow(b, ['finish'], ev); return over(b, fight(b).endings[b.tale.killer] ? b.tale.killer : 'beat', ev); }
@@ -179,21 +196,27 @@ export function endTurn(b) {
 
 // ---------------------------------------------------------------- its turn
 const turnOf = (b, n) => { const t = foeOf(b).turns; return t[n % t.length]; };
-export const intent = (b) => turnOf(b, b.foe.turn);
+export function intent(b) {                                           // what's coming next. Your shadow does whatever you did last, and nothing if you hurt nobody
+  const a = turnOf(b, b.foe.turn); if (!a.copy) return a; if (b.foe.noShadow) return { ...turnOf(b, 0), instead: true };
+  return b.last ? { ...a, dmg: b.last.dmg, plus: b.last.plus, from: b.last.name } : { ...a, idle: true };
+}
+function passed(b) { const f = b.foe; if (turnOf(b, f.turn).copy && f.noShadow > 0 && f.noShadow < 9) f.noShadow--; f.turn++; }
 export const swinging = (b) => (b.free ? turnOf(b, 0) : intent(b));          // turn your back on something and it does the first thing it knows
-export const diceOf = (b, a) => (a.per ? Math.max(1, Math.ceil(standing(b) / 2)) + a.per : a.dmg);
+export const diceOf = (b, a) => (a.per ? Math.max(1, Math.ceil(standing(b) / (foeOf(b).every ? 1 : 2))) + a.per : a.dmg);
 export const lands = (b, a) => !b.far || a.reach === 'far';                  // would it reach you from where you are?
 function foeTurn(b, ev) {
-  const f = b.foe, a = intent(b); ev.push({ t: 'turn', who: 'foe' });
+  const f = b.foe, a = intent(b), regen = foeOf(b).regen; ev.push({ t: 'turn', who: 'foe' });
+  if (regen && (f.burning || f.seared)) ev.push({ t: 'say', k: 'noRegen' }); else if (regen && f.hp < f.max) { const n = Math.min(regen, f.max - f.hp); f.hp += n; ev.push({ t: 'regen', n, hp: f.hp }); } f.seared = false;
   if (f.burning) { const n = die(b, 4); f.burning--; ev.push({ t: 'burn' }); hurtFoe(b, n, 'fire', ev); if (!f.burning) ev.push({ t: 'cond', to: 'foe', id: 'burning', on: false }); if (f.hp <= 0) return after(b, ev); }
   if (f.stunned) { f.stunned = false; f.prone = false; ev.push({ t: 'skip' }, { t: 'cond', to: 'foe', id: 'stunned', on: false }); return yourTurn(b, ev); }
-  if (!lands(b, a)) { if (a.heavy) { ev.push({ t: 'wasted' }); f.turn++; settleDown(b, ev); b.far = false; ev.push({ t: 'step', who: 'foe', far: false, quiet: true }); return yourTurn(b, ev); } b.far = false; ev.push({ t: 'step', who: 'foe', far: false }); }
-  b.phase = 'defend'; ev.push({ t: 'windup', name: a.name, heavy: !!a.heavy }); return ev;
+  if (a.idle) { ev.push({ t: 'idle' }); passed(b); settleDown(b, ev); return yourTurn(b, ev); }
+  if (!lands(b, a)) { if (a.heavy) { ev.push({ t: 'wasted' }); passed(b); settleDown(b, ev); b.far = false; ev.push({ t: 'step', who: 'foe', far: false, quiet: true }); return yourTurn(b, ev); } b.far = false; ev.push({ t: 'step', who: 'foe', far: false }); }
+  b.phase = 'defend'; ev.push({ t: 'windup', name: a.name, heavy: !!a.heavy, copy: !!a.copy, instead: !!a.instead }); return ev;
 }
 function settleDown(b, ev) { const f = b.foe; if (f.prone) { f.prone = false; ev.push({ t: 'cond', to: 'foe', id: 'prone', on: false }); } if (f.frightened) { f.frightened--; if (!f.frightened) ev.push({ t: 'cond', to: 'foe', id: 'frightened', on: false }); } }
 export function guard(b) {               // what you'd defend with, for the screen and for the roll
   const y = b.you, f = b.foe, adv = [], dis = [], parts = [['Armor', sheetOf(b.hero).ac - 10]], it = foeOf(b).many ? 'They’re' : 'It’s';
-  if (y.shield) parts.push(['Shield', 5]); if (y.guard) parts.push(['Bram', y.guard]);
+  if (y.shield) parts.push(['Shield', 5]); if (y.guard) parts.push(['Bram', y.guard]); if (y.ward) parts.push(['Shield of Faith', y.ward]); if (y.line) parts.push(['Hold the line', y.line]);
   if (y.dodge) adv.push('Dodging'); if (y.hidden) adv.push('You’re hidden'); if (f.prone) adv.push(`${it} Prone`); if (f.frightened) adv.push(`${it} Frightened`); if (y.prone) dis.push('You’re Prone'); if (y.caught) dis.push('Restrained');
   return { parts, adv, dis, target: 12 + b.atk };
 }
@@ -203,20 +226,27 @@ export function defend(b) {
   r.attack = true; r.what = 'defend'; settle(r); return offer(b, r, { k: 'defend' }, ev);
 }
 function defended(b, r, ev) {
-  const y = b.you, f = b.foe, a = swinging(b), h = b.hero, free = b.free, half = b.half; b.half = false; b.free = false; y.hidden = false; if (!free) { f.turn++; settleDown(b, ev); }
+  const y = b.you, f = b.foe, a = swinging(b), h = b.hero, free = b.free, half = b.half; b.half = false; b.free = false; y.hidden = false; const weak = f.bare || f.small > 0, bare = f.bare; if (!free) { passed(b); settleDown(b, ev); }
+  if (f.bare) { f.bare = false; ev.push({ t: 'cond', to: 'foe', id: 'bare', on: false }); } if (f.small && !--f.small) ev.push({ t: 'cond', to: 'foe', id: 'small', on: false });
   const next = () => { if (!free) return yourTurn(b, ev); b.phase = 'you'; if (!y.caught && !y.prone) { b.far = true; ev.push({ t: 'step', who: 'you', far: true }); } return ev; };
-  ev.push({ t: 'swing', ok: r.ok, heavy: !!a.heavy, crit: r.nat === 1, name: a.name, cover: !r.ok && y.cover });
-  if (r.ok) { if (r.nat === 20) { ev.push({ t: 'say', k: 'trip' }); knock(b, ev); } return next(); }
-  if (y.cover) { y.cover = false; ev.push({ t: 'cover' }); return next(); }
+  ev.push({ t: 'swing', ok: r.ok, heavy: !!a.heavy, crit: r.nat === 1, name: a.name, cover: !r.ok && !!y.cover, copy: !!a.copy });
+  if (r.ok) {
+    if (r.nat === 20) { ev.push({ t: 'say', k: 'trip' }); knock(b, ev); }
+    if (y.line && !b.far && !free) { const dice = throwDice(b, MOVES.holdLine.riposte), plus = modOf(b, {}); ev.push({ t: 'riposte' }, { t: 'dice', dice, plus, label: 'You hit back' }); hurtFoe(b, sum(dice) + plus, 'cut', ev); if (f.hp <= 0) { b.phase = 'you'; return after(b, ev); } }
+    return next();
+  }
+  if (y.cover) { const by = y.cover; y.cover = false; ev.push({ t: 'cover', by }); return next(); }
   let n = sum(r.dmg.dice) + r.dmg.plus;
   if (r.nat === 1) { const more = r.dmg.dice.map((d) => ({ s: d.s, n: die(b, d.s) })); ev.push({ t: 'dice', dice: more, plus: 0, foe: true, label: 'Natural 1: it hits twice as hard' }); n += sum(more); }
-  if (half) n = Math.floor(n / 2);
+  if (half) n = Math.floor(n / 2); if (weak) n = Math.floor(n / 2);
   if (h.people === 'goliath' && !y.used.stone) { const d = die(b, 12); y.used.stone = 1; ev.push({ t: 'dice', dice: [{ s: 12, n: d }], plus: 0, label: 'Stone’s Endurance' }); n = Math.max(0, n - d); ev.push({ t: 'gift', name: 'Stone’s Endurance', text: `${d} less damage.` }); }
   y.hp = Math.max(0, y.hp - n); ev.push({ t: 'harm', to: 'you', n, hp: y.hp, look: 'cut' });
   if (y.hp === 0 && fight(b).safe) { y.hp = Math.ceil(y.max / 2); ev.push({ t: 'say', k: 'saved' }, { t: 'heal', n: y.hp, hp: y.hp }); }
   if (y.hp === 0 && h.people === 'orc' && !y.used.relentless) { y.used.relentless = 1; y.hp = 1; ev.push({ t: 'gift', name: 'Relentless', text: 'Not yet. 1 Hit Point.' }, { t: 'heal', n: 1, hp: 1 }); }
   if (h.people === 'tiefling' && !y.used.rebuke && n > 0) { const d = die(b, 10); y.used.rebuke = 1; ev.push({ t: 'gift', name: 'Hellish Rebuke', text: 'It wishes it hadn’t.' }, { t: 'dice', dice: [{ s: 10, n: d }], plus: 0, label: 'Hellish Rebuke' }); hurtFoe(b, d, 'fire', ev); if (f.hp <= 0) { if (y.hp === 0) y.hp = 1; b.phase = 'you'; return after(b, ev); } }
   if (y.hp === 0) { y.good = y.bad = 0; b.phase = 'death'; ev.push({ t: 'down' }); return ev; }
+  if (bare) return next();
+  if (a.fades && !free && !y.faded) { y.faded = true; ev.push({ t: 'say', k: 'fade' }, { t: 'cond', to: 'you', id: 'faded', on: true }); }
   if (a.eats && !free && y.embers > 0) { y.embers--; ev.push({ t: 'say', k: 'eat' }, { t: 'ember', n: y.embers }); }
   if (a.prone && !free) { y.prone = true; ev.push({ t: 'cond', to: 'you', id: 'prone', on: true }); }
   if (a.catches && !free && !y.caught) { y.caught = true; ev.push({ t: 'cond', to: 'you', id: 'caught', on: true }); }
@@ -231,7 +261,7 @@ export function hold(b) {
 function deathSave(b, r, ev) {
   const y = b.you; b.phase = 'death'; if (r.ok) y.good += r.nat === 20 ? 3 : 1; else y.bad += r.nat === 1 ? 2 : 1; y.good = Math.min(3, y.good); y.bad = Math.min(3, y.bad);
   ev.push({ t: 'save', good: y.good, bad: y.bad, ok: r.ok });
-  if (y.good >= 3) { y.hp = Math.ceil(y.max / 2); y.prone = y.caught = false; y.up = foeOf(b).many ? 'They thought you were finished' : 'It thought you were finished'; b.tale.rose = true; ev.push({ t: 'up', hp: y.hp }); return yourTurn(b, ev); }
+  if (y.good >= 3) { y.hp = Math.ceil(y.max / 2); y.prone = y.caught = y.faded = false; y.up = foeOf(b).many ? 'They thought you were finished' : 'It thought you were finished'; b.tale.rose = true; ev.push({ t: 'up', hp: y.hp }); return yourTurn(b, ev); }
   return y.bad >= 3 ? over(b, 'lost', ev) : ev;
 }
 function over(b, how, ev) { b.phase = 'over'; b.end = b.tale.end = how; ev.push({ t: 'end', how }); return ev; }

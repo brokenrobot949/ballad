@@ -13,7 +13,7 @@ export function test(o, ev, { label, parts, target, adv = [], dis = [], extra = 
 export function settle(r) {
   r.nat = r.mode === 'adv' ? Math.max(...r.d) : r.mode === 'dis' ? Math.min(...r.d) : r.d[0];
   r.total = r.nat + r.parts.reduce((n, p) => n + p[1], 0) + sum(r.extra);
-  r.ok = r.attack ? (r.nat === 20 || (r.nat !== 1 && r.total >= r.target)) : r.raw ? r.nat >= r.target : r.total >= r.target;
+  r.ok = r.attack ? (r.nat >= (r.crit || 20) || (r.nat !== 1 && r.total >= r.target)) : r.raw ? r.nat >= r.target : r.total >= r.target;
   return r;
 }
 export function again(o, r, ev) { const i = r.d.indexOf(Math.min(...r.d)); r.d[i] = d20(o, ev); r.fresh = i; return settle(r); }          // Inspiration: roll the worse die again

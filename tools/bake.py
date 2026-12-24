@@ -1,5 +1,5 @@
 """Bakes assets/img/layers.png (32 px cells, 24 across) and data/layers.js: every piece of clothing, hair and body the paper figures are
-pasted together from. It finds what to bake by reading the names in data/peoples.js and data/classes.js.
+pasted together from. It finds what to bake by reading the names in data/peoples.js, data/classes.js and data/paths.js.
 Dev only.  python tools/bake.py "<Dungeon Crawl Stone Soup Full>"      (needs Pillow)"""
 import sys, os, re, json
 from PIL import Image
@@ -36,8 +36,23 @@ def snuffer():        # a candle snuffer on a long pole, for the Snuffer
     for x in range(27, 32): im.putpixel((x, 9), K)
     return im
 OWN['own/snuffer'] = snuffer()
+def draw(rows, x0, y0, ink):       # a small picture, a letter for each color
+    im = Image.new('RGBA', (32, 32))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c in ink: im.putpixel((x0 + x, y0 + y), ink[c] + (255,))
+    return im
+INK = {'k': (0, 0, 0), 'w': (244, 240, 226), 's': (205, 210, 220), 'g': (130, 136, 150), 'y': (246, 200, 70), 'o': (196, 140, 40), 'r': (200, 52, 44), 'd': (140, 30, 30), 'b': (122, 84, 48), 'f': (255, 217, 189), 'v': (74, 140, 60)}
+OWN['own/banner'] = draw(['kk' + ' ' * 9, 'kbkkkkkkkk ', 'kbkrrryrrrk', 'kbkrryyyrrk', 'kbkrrryrrrk', 'kbkrdrrrdk ', 'kbkdkkdkk  ', 'kbkk kk    '] + ['kbk'] * 22, 1, 0, INK)
+OWN['own/quill'] = draw(['       kkk', '     kkwwk', '    kwwwsk', '   kwwwsk ', '   kwwsk  ', '  kwwssk  ', '  kwssk   ', '  kssk    ', '  kgk     ', ' kgk      ', ' kgk      ', ' kk       '][::1], 1, 4, INK).transpose(Image.Transpose.FLIP_LEFT_RIGHT).transform((32, 32), Image.Transform.AFFINE, (1, 0, 20, 0, 1, 0))
+OWN['own/scissors'] = draw([' kk     kk '] + ['kwsk   kwsk'] * 5 + [' kwsk  kwsk', ' kwsk kwsk ', ' kwsk kwsk ', '  kwskkwsk ', '  kwskwsk  ', '  kwswwsk  ', '   kwgsk   ', '   kwgsk   ', '    kwsk   ', '   kgskgk  ', '  kgkkkkgk ', ' kgk   kgk ', ' kgk   kgk ', ' kgk   kgk ', '  kgk kgk  ', '   kk  kk  '], 20, 3, INK)
+OWN['own/eyes'] = draw(['w  w'], 14, 7, {'w': (232, 228, 255)})
+OWN['own/daisies'] = draw([' w         w ', 'wywv     vwyw', ' w  w v w  w ', '   wywvwyw   ', '    w   w    '], 9, 12, INK)
+OWN['own/dog-crown'] = draw(['k k k k', 'ykyky k', 'kyyyyyk', ' kkkkk '], 3, 4, INK)
+OWN['own/mitten'] = draw([' kkk', 'krrk', 'krrk', ' kk '], 9, 15, INK)
+OWN['own/chin'] = draw(['k    k', 'kffffk', 'kffffk', ' kkkk '], 13, 8, INK)
 names = []
-for f in ('peoples', 'classes'):
+for f in ('peoples', 'classes', 'paths'):
     for n in re.findall(r"'([a-z_]+/[A-Za-z0-9_/-]+)'", open(f'{GAME}/data/{f}.js', encoding='utf8').read()):
         if n not in names: names.append(n)
 names.sort()

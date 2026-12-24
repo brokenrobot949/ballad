@@ -14,8 +14,8 @@ const cutout = (map, o = {}) => paper(map, { alphaTest: 0.5, alphaToCoverage: tr
 
 // ---------------------------------------------------------------- a paper figure on a round card base
 class Mini {
-  constructor(stage, layers, { size = 1, color = '#8a6a48', stone = false, burned = false, night = false, fly = 0 } = {}) {
-    this.night = night; this.s = stage; this.size = size; this.stone = stone; this.burned = burned; this.fly = fly; this.home = V(0, 0, 0); this.g = new THREE.Group(); this.body = new THREE.Group(); this.g.add(this.body);
+  constructor(stage, layers, { size = 1, color = '#8a6a48', stone = false, burned = false, night = false, fly = 0, pale = false, ink = false } = {}) {
+    this.night = night; this.pale = pale; this.ink = ink; this.s = stage; this.size = size; this.stone = stone; this.burned = burned; this.fly = fly; this.home = V(0, 0, 0); this.g = new THREE.Group(); this.body = new THREE.Group(); this.g.add(this.body);
     this.sway = Math.random() * 7; this.off = 0; this.flat = false; this.lay = 0;
     this.dress(layers); const r = 0.58 * Math.min(1.25, size) * (stone ? 1.15 : 1), h = stone ? 0.5 : 0.11;
     this.baseMat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
@@ -23,13 +23,14 @@ class Mini {
     this.body.position.set(0, this.lift, stone ? 0 : 0.16); this.body.rotation.x = stone ? 0 : -0.14; stage.world.add(this.g);
   }
   dress(layers) {
-    const f = figure(layers, { stone: this.stone, night: this.night }), k = 2.15 * this.size / 256, S = f.S * k; this.h = (f.foot * f.S - f.box[1]) * k; this.w = f.box[2] * k;
+    const f = figure(layers, { stone: this.stone, night: this.night, pale: this.pale, ink: this.ink }), k = 2.15 * this.size / 256, S = f.S * k; this.h = (f.foot * f.S - f.box[1]) * k; this.w = f.box[2] * k;
     for (const c of [...this.body.children]) { this.body.remove(c); c.geometry.dispose(); c.material.map.dispose(); c.material.dispose(); }
     const geo = new THREE.PlaneGeometry(S, S); geo.translate(0, S / 2 - S * (1 - f.foot) - 0.03, 0);
     this.mat = this.burned ? cutout(texOf(f.flat), { color: 0x33200f }) : cutout(texOf(f.c)); this.mat.emissiveMap = this.mat.map; this.glow(); const back = new THREE.Mesh(geo, cutout(texOf(f.flat), { color: 0xcdbb98 })), front = new THREE.Mesh(geo, this.mat);
     front.position.z = 0.045; front.castShadow = true; this.body.add(back, front); this.layers = layers; if (this.lit) this.glow(...this.lit);
   }
   paint(c) { this.baseMat.color.set(c); }
+  color(on = true) { this.pale = !on; this.dress(this.layers); }          // the color comes back, or goes
   resize(size) { const a = this.size; if (a === size) return; this.size = size; this.dress(this.layers); const r = Math.min(1.25, size) / Math.min(1.25, this.first ||= a); this.base.scale.set(r, 1, r); }
   place(x, z) { this.home.set(x, FLOOR, this.s.z(z)); this.g.position.copy(this.home); return this; }
   top(k = 1) { return V(0, this.lift + this.h * k, 0).applyMatrix4(this.g.matrixWorld); }
@@ -74,13 +75,14 @@ export class Flock {
   hide() { this.all.forEach((m) => m.hide()); } enter(d = 0) { return this.each((m, i) => m.enter(d + i * 90)); } walk(x, z) { this.at = [x, z]; return this.each((m, i) => { const [a, b] = RING[this.all.indexOf(m)]; return wait(i * 50).then(() => m.walk(x + a, z + b)); }); }
   hop(...a) { return this.each((m, i) => wait(i * 40).then(() => m.hop(...a))); } shake(...a) { return this.each((m) => m.shake(...a)); } dodge() { return this.each((m) => m.dodge()); } tint(...a) { this.each((m) => m.tint(...a)); } glow(...a) { this.up.forEach((m) => m.glow(...a)); } fall() { return this.each((m, i) => wait(i * 60).then(() => m.fall())); } stand() { return this.each((m) => m.stand()); } puff() { return this.each((m) => m.puff()); } cast() { return this.each((m) => m.cast()); }
   lunge(to, ms) { const runs = this.up.map((m, i) => new Promise((ok) => setTimeout(() => ok(m.lunge(to, ms)), i * 45 / clock.speed))); return { hit: runs[0].then((r) => r.hit), all: Promise.all(runs.map((p) => p.then((r) => r.all))) }; }
+  resize(n) { this.all.forEach((m) => m.resize(n)); }
   async cull(left) { const out = this.up.splice(Math.max(0, left)); await Promise.all(out.map((m, i) => wait(i * 80).then(async () => { m.flat = false; await m.fall(); await m.leave(); m.hide(); }))); }
 }
 
 // ---------------------------------------------------------------- a cut-out that isn't a person: a tent, a bell, a lamp on a hook
 class Thing {
-  constructor(stage, id, x, z, { y = 0, s = 1, hang = false } = {}) {
-    this.s = stage; this.id = id; this.y = y; const c = thing(id), k = s / 110, w = c.width * k, h = this.h = c.height * k, geo = new THREE.PlaneGeometry(w, h); geo.translate(0, hang ? -h / 2 : h / 2, 0); this.mat = cutout(texOf(c)); this.mat.emissiveMap = this.mat.map; this.mat.emissive.set('#fff'); this.mat.emissiveIntensity = 0.12;
+  constructor(stage, id, x, z, { y = 0, s = 1, hang = false, hinge = '' } = {}) {          // hinge: left or right, for doors, or top, for flaps
+    this.s = stage; this.id = id; this.y = y; const c = thing(id), k = s / 110, w = c.width * k, h = this.h = c.height * k, geo = new THREE.PlaneGeometry(w, h); geo.translate(hinge === 'left' ? w / 2 : hinge === 'right' ? -w / 2 : 0, hang || hinge === 'top' ? -h / 2 : h / 2, 0); this.w = w; this.hinge = hinge; this.mat = cutout(texOf(c)); this.mat.emissiveMap = this.mat.map; this.mat.emissive.set('#fff'); this.mat.emissiveIntensity = 0.12;
     const m = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; this.body = new THREE.Group(); this.body.add(m); this.g = new THREE.Group(); this.g.add(this.body); this.home = V(0, 0, 0); this.at = [x, z]; this.place(x, z); stage.world.add(this.g);
   }
   place(x, z) { this.home.set(x, FLOOR + this.y, this.s.z(z)); this.g.position.copy(this.home); return this; }
@@ -89,6 +91,8 @@ class Thing {
   leave() { return tween(260, (k) => { this.body.rotation.x = -1.5 * k; }, ease.in); }
   remove() { this.g.removeFromParent(); this.gone = true; }
   swing(n = 0.2, ms = 900, turns = 3) { return tween(ms, (k) => { this.body.rotation.z = Math.sin(k * Math.PI * 2 * turns) * n * (1 - k); }, ease.lin); }
+  open(k1 = 1, ms = 700) { const k0 = this.wide || 0; this.wide = k1; return tween(ms, (k) => { const v = lerp(k0, k1, k); if (this.hinge === 'top') this.body.rotation.x = -v * 2.1; else this.body.rotation.y = (this.hinge === 'left' ? -1 : 1) * v * 1.9; }, ease.io); }
+  raise(dy, ms = 1200) { const p = this.g.position, y = p.y; this.home.y = y + dy; return tween(ms, (k) => { p.y = y + dy * k; }, ease.io); }
   drop(to, ms = 460) { const p = this.g.position, a = p.clone(); return tween(ms, (k) => { p.set(lerp(a.x, to.x, k), lerp(a.y, FLOOR + 1.2, k * k), lerp(a.z, to.z + 0.3, k)); this.body.rotation.z = k * 1.3; }, ease.lin).then(() => this.hide()); }
 }
 
@@ -226,7 +230,7 @@ class Stage {
   // ---------------------------------------------------------------- bits of paper, sparks and stone
   fxInit() {
     const spr = (draw, s = 64) => { const c = canvas(s), g = c.getContext('2d'); draw(g, s); return texOf(c); }, ic = (n, f) => spr((g) => { g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 4; drawIcon(g, n, 6, 6, 52, f); }), ball = (a, b, c) => spr((g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 30); r.addColorStop(0, a); r.addColorStop(0.32, b); r.addColorStop(1, c); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }), bit = (f) => spr((g) => { g.fillStyle = f; g.beginPath(); g.moveTo(10, 14); g.lineTo(52, 8); g.lineTo(56, 44); g.lineTo(18, 54); g.fill(); g.strokeStyle = 'rgba(60,40,20,.3)'; g.lineWidth = 2; g.stroke(); });
-    this.kinds = { spark: ball('#fffbe6', 'rgba(255,214,110,.9)', 'rgba(255,150,40,0)'), ember: ball('#ffe9a0', 'rgba(255,120,30,.9)', 'rgba(200,40,0,0)'), arcane: ball('#fff', 'rgba(170,140,255,.9)', 'rgba(90,60,255,0)'), holy: ball('#fff', 'rgba(255,240,170,.95)', 'rgba(255,220,90,0)'), paper: bit('#f7efdc'), red: bit('#c8402f'), stone: bit('#c9c2b2'), heart: ic('hearts', '#e85a6a'), star: ic('round-star', '#ffd75e'), zzz: ic('night-sleep', '#b9c6ff'), smoke: ball('rgba(190,190,205,.7)', 'rgba(120,120,140,.45)', 'rgba(80,80,100,0)'), dark: ball('#2a1a3e', 'rgba(20,10,34,.9)', 'rgba(10,4,20,0)'), dust: bit('#b9b2cc'), petal: bit('#ffd9e2'), note: ic('musical-notes', '#ffe39a') };
+    this.kinds = { spark: ball('#fffbe6', 'rgba(255,214,110,.9)', 'rgba(255,150,40,0)'), ember: ball('#ffe9a0', 'rgba(255,120,30,.9)', 'rgba(200,40,0,0)'), arcane: ball('#fff', 'rgba(170,140,255,.9)', 'rgba(90,60,255,0)'), holy: ball('#fff', 'rgba(255,240,170,.95)', 'rgba(255,220,90,0)'), paper: bit('#f7efdc'), red: bit('#c8402f'), stone: bit('#c9c2b2'), heart: ic('hearts', '#e85a6a'), star: ic('round-star', '#ffd75e'), zzz: ic('night-sleep', '#b9c6ff'), smoke: ball('rgba(190,190,205,.7)', 'rgba(120,120,140,.45)', 'rgba(80,80,100,0)'), dark: ball('#2a1a3e', 'rgba(20,10,34,.9)', 'rgba(10,4,20,0)'), dust: bit('#b9b2cc'), petal: bit('#ffd9e2'), note: ic('musical-notes', '#ffe39a'), axe: ic('sharp-axe', '#efe9dc'), white: bit('#f4f2fa') };
     this.bits = []; for (let i = 0; i < 110; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false })); s.visible = false; this.world.add(s); this.bits.push({ s, on: false, v: V(0, 0, 0) }); }
     this.heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.kinds.spark, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.heart.visible = false; this.world.add(this.heart);
   }

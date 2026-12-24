@@ -46,14 +46,17 @@ export const PAD = 16;
 const done = new Map();
 // A paper figure cut out of card. The whole 32 px square is kept, so a figure stays put when its clothes change.
 // { c: picture, flat: the bare card behind it, foot: where the feet are (0-1 down the picture), box: what's drawn, in picture pixels }
+// pale: the color has gone out of them. ink: cut out of black paper, though anything silver stays silver.
 // stone: carved. night: cut out of the night sky, with only the eyes left as they were.
-export function figure(layers, { stone = false, night = false } = {}) {
-  const key = JSON.stringify(layers) + stone + night; if (done.has(key)) return done.get(key);
+export function figure(layers, { stone = false, night = false, pale = false, ink: black = false } = {}) {
+  const key = JSON.stringify(layers) + stone + night + pale + black; if (done.has(key)) return done.get(key);
   const c0 = canvas(32), g0 = c0.getContext('2d', { willReadFrequently: true }); for (const l of layers) g0.drawImage(layer(l), 0, 0);
   const im = g0.getImageData(0, 0, 32, 32), d = im.data; let x0 = 32, x1 = 0, y0 = 32, y1 = 0;
   for (let i = 0; i < 1024; i++) {
     const o = i * 4; if (d[o + 3] > 100) { const x = i % 32, y = i >> 5; x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); d[o + 3] = 255; } else d[o + 3] = 0;
     if (night && d[o + 3]) { const v = lum(d[o], d[o + 1], d[o + 2]) / 255; if (!(d[o] > 110 && d[o] > d[o + 1] * 1.9)) { const k = v > 0.5 ? 1.55 : v > 0.2 ? 1.15 : 0.85; d[o] = 34 * k; d[o + 1] = 24 * k; d[o + 2] = 66 * k; } else { d[o] = 255; d[o + 1] = 150; d[o + 2] = 60; } }
+    if (pale && d[o + 3]) { const v = lum(d[o], d[o + 1], d[o + 2]) / 255, red = layers.includes('own/mitten') && d[o] > 170 && d[o + 1] < 70, k = v < 0.07 ? 0.62 : 0.86 + v * 0.14; if (!red) { d[o] = 246 * k; d[o + 1] = 244 * k; d[o + 2] = 248 * k; } }
+    if (black && d[o + 3]) { const v = lum(d[o], d[o + 1], d[o + 2]) / 255; if (black === 'flat') { d[o] = 24 + v * 20; d[o + 1] = 21 + v * 18; d[o + 2] = 38 + v * 30; } else if (d[o] > 150 && d[o + 1] < 60) { d[o] = 214; d[o + 1] = 208; d[o + 2] = 240; } else if (v < 0.72) { d[o] = 20 + v * 46; d[o + 1] = 18 + v * 42; d[o + 2] = 32 + v * 66; } }
     if (stone) { const v = lum(d[o], d[o + 1], d[o + 2]) / 255, k = 0.24 + v * 0.62; d[o] = 236 * k; d[o + 1] = 228 * k; d[o + 2] = 214 * k; }
   }
   if (x0 > x1) { x0 = y0 = 0; x1 = y1 = 32; }
@@ -62,7 +65,7 @@ export function figure(layers, { stone = false, night = false } = {}) {
   if (night) { const q = big.getContext('2d'), r = seeded(5); q.globalCompositeOperation = 'source-atop'; const w = q.createRadialGradient(128, 90, 10, 128, 120, 170); w.addColorStop(0, 'rgba(110,70,170,.35)'); w.addColorStop(1, 'rgba(6,2,20,.55)'); q.fillStyle = w; q.fillRect(0, 96, 256, 160); for (let i = 0; i < 70; i++) { q.fillStyle = r() < 0.3 ? '#ffe3a0' : '#e6e2ff'; q.globalAlpha = 0.4 + r() * 0.6; q.beginPath(); q.arc(r() * 256, 96 + r() * 160, 0.6 + r() * 1.3, 0, 7); q.fill(); } q.globalAlpha = 1; }
   const S = 256 + PAD * 2, c = canvas(S), g = c.getContext('2d'), flat = canvas(S), f = flat.getContext('2d');
   for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2; f.drawImage(big, PAD + Math.cos(t) * 10, PAD + Math.sin(t) * 10); }
-  f.globalCompositeOperation = 'source-in'; f.fillStyle = stone ? '#d8d0bf' : '#f7efdc'; f.fillRect(0, 0, S, S); g.drawImage(flat, 0, 0); g.drawImage(big, PAD, PAD);
+  f.globalCompositeOperation = 'source-in'; f.fillStyle = stone ? '#d8d0bf' : black ? '#8f8aa6' : '#f7efdc'; f.fillRect(0, 0, S, S); g.drawImage(flat, 0, 0); g.drawImage(big, PAD, PAD);
   const out = { c, flat, S, box: [PAD + x0 * 8 - 11, PAD + y0 * 8 - 11, (x1 - x0) * 8 + 22, (y1 - y0) * 8 + 22] }; out.foot = (out.box[1] + out.box[3]) / S;
   if (done.size > 160) done.delete(done.keys().next().value); done.set(key, out); return out;
 }

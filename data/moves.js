@@ -33,6 +33,20 @@ export const MOVES = {
   thunder: { name: 'Thunderwave', short: '2d8, shoves it back', icon: 'thunder-struck', use: 'action', cost: 1, vs: 'reflex', dmg: '2d8', half: true, push: true, look: 'thunder', text: '2d8 thunder damage, and it ends up Far. Half if you miss.' },
   misty: { name: 'Misty Step', short: 'Away, and hard to hit', icon: 'teleport', use: 'bonus', cost: 1, misty: true, look: 'arcane', text: 'You’re Far without it getting a swing, and you defend with advantage until your next turn.' },
 
+  // from behind the door you chose (data/paths.js)
+  holdLine: { name: 'Hold the line', short: '+2 to defend, hit back', icon: 'shield-reflect', use: 'bonus', cost: 1, line: 2, riposte: '1d8', look: 'hide', text: '+2 to defend until your next turn. If it misses you up close, you hit it for 1d8 + {m}.' },
+  lightFingers: { near: true, name: 'Light Fingers', short: 'Steal what it’s got', icon: 'hand', use: 'bonus', once: true, skill: 'stealth', target: 15, steal: true, look: 'hide', text: 'Stealth, Medium. Its next attack is bare-handed: half damage, and nothing else happens. Once a fight.' },
+  pinchOut: { name: 'Pinch it out', short: 'You’re hidden. No roll', icon: 'candle-holder', use: 'free', cost: 1, dark: true, hide: true, look: 'hide', text: 'Put out your own light for a moment. You’re hidden, without a roll.' },
+  preserve: { name: 'Preserve Life', short: 'Up to half, at least', icon: 'heart-plus', use: 'bonus', once: true, healTo: 0.5, look: 'heal', text: 'Go straight back up to half your Hit Points. Once a fight.' },
+  morning: { name: 'Morning', short: '5d6, half if you miss', icon: 'sunrise', use: 'action', cost: 2, vs: 'reflex', dmg: '5d6', half: true, burn: true, look: 'holy', text: '5d6 radiant damage and it burns. Half if you miss.' },
+  scorching: { name: 'Scorching Ray', short: '6d6, and it burns', icon: 'fire-ray', use: 'action', cost: 2, vs: 'ac', dmg: '6d6', burn: true, look: 'fire', text: '6d6 fire damage, and it burns.' },
+  smaller: { name: 'Write it smaller', short: 'Half damage, 3 attacks', icon: 'quill-ink', use: 'bonus', cost: 1, vs: 'will', shrink: 3, look: 'arcane', text: 'Its next three attacks do half damage. It’s also adorable.' },
+  // and one more of these comes back at the second camp
+  throwAxe: { name: 'Throwing axe', short: '1d6 + {m}, from anywhere', icon: 'sharp-axe', use: 'action', vs: 'ac', dmg: '1d6', add: true, look: 'throw', text: '1d6 + {m} damage, Near or Far.' },
+  vial: { name: 'Nasty little bottle', short: '2d6 on your next hit', icon: 'poison-bottle', use: 'bonus', cost: 1, coat: '2d6', look: 'hide', text: 'Your next hit does 2d6 more poison damage.' },
+  faith: { name: 'Shield of Faith', short: '+2 to defend, all fight', icon: 'aura', use: 'bonus', cost: 1, ward: 2, look: 'bless', text: '+2 to defend for the rest of the fight.' },
+  mirror: { name: 'Mirror Image', short: 'It hits a copy instead', icon: 'mirror-mirror', use: 'bonus', cost: 1, double: true, look: 'arcane', text: 'There are two of you for a while. The next hit lands on the wrong one.' },
+
   // a hundred years ago, at the height of your powers
   cuts20: { near: true, name: 'Four cuts', short: '4d8 + 20', icon: 'sword-spin', use: 'action', vs: 'ac', dmg: '4d8', plus: 20, look: 'cut', text: '4d8 + 20 damage.' },
   all20: { near: true, name: 'Everything you have', short: '8d8 + 20', icon: 'crossed-swords', use: 'action', cost: 4, vs: 'ac', dmg: '8d8', plus: 20, graze: true, look: 'cut', text: '8d8 + 20 damage.' },
@@ -51,6 +65,12 @@ export const MOVES = {
   statue: { name: 'Pull the statue', short: '2d6, knocks it down', icon: 'stone-bust', use: 'bonus', once: true, prop: true, skill: 'athletics', target: 10, dmg: '2d6', prone: true, look: 'statue', text: 'Athletics, Easy. 2d6 damage and it falls Prone.' },
   lamp: { name: 'Drop the lamp', short: '2d6, sets it on fire', icon: 'old-lantern', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', burn: true, look: 'fire', text: 'Athletics or Acrobatics, Easy. 2d6 fire damage and they burn.' },
   bell: { name: 'Ring the bell', short: '1d6, it loses a turn', icon: 'ringing-bell', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d6', stun: true, look: 'bell', text: 'Athletics or Acrobatics, Easy. 1d6 thunder damage and it’s Stunned.' },
+  brazier: { name: 'Tip the brazier', short: '1d8, sets it on fire', icon: 'camp-cooking-pot', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '1d8', burn: true, look: 'fire', text: 'Athletics or Acrobatics, Easy. 1d8 fire damage and it burns.' },
+  trolley: { name: 'Shove the tea trolley', short: '2d6, knocks them down', icon: 'coffee-cup', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d6 damage and they fall Prone.' },
+  trapdoor: { name: 'Pull the trapdoor', short: '2d6, knocks it down', icon: 'lever', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, dmg: '2d6', prone: true, look: 'cut', text: 'Athletics or Acrobatics, Easy. 2d6 damage and it falls Prone.' },
+  limelight: { name: 'Swing the limelight', short: 'You won’t have a shadow', icon: 'light-projector', use: 'bonus', once: true, prop: true, skill: 'nimble', target: 10, noShadow: true, look: 'holy', text: 'Athletics or Acrobatics, Easy. It can’t use your shadow for the rest of the fight.' },
+  potion: { name: 'Potion of Healing', short: 'Heal 2d4 + 2', icon: 'health-potion', use: 'bonus', once: true, heal: '2d4', plus: 2, look: 'heal', text: 'Get back 2d4 + 2 Hit Points. You’ve got one.' },
+  warm: { name: 'Warm yourself up', short: 'Your color comes back', icon: 'candle-light', use: 'bonus', warm: true, look: 'heal', text: 'You stop being Faded.' },
   breakFree: { name: 'Break free', short: 'Get out from under it', icon: 'breaking-chain', use: 'bonus', skill: 'nimble', target: 10, free: true, look: 'cut', text: 'Athletics or Acrobatics, Easy.' },
   mercy: { name: 'Offer it a way out', short: 'End it kindly', icon: 'open-palm', use: 'action', skill: 'best', target: 10, mercy: true, look: 'talk', text: 'Easy. End the fight without another blow.' },
 };
@@ -60,6 +80,9 @@ export const CONDITIONS = {
   stunned: { name: 'Stunned', icon: 'night-sleep', text: 'It loses its next turn, and attacks against it have advantage.' },
   caught: { name: 'Restrained', icon: 'breaking-chain', text: '', you: 'You’re under the cap. You attack and defend with disadvantage until you break free.' },
   burning: { name: 'Burning', icon: 'small-fire', text: 'It takes 1d4 fire damage at the start of its turn.' },
+  faded: { name: 'Faded', icon: 'ghost', text: '', you: 'Your color’s gone. You attack with disadvantage until you heal, warm yourself up, or hit something with fire or light.' },
+  bare: { name: 'Empty-handed', icon: 'hand', text: 'You’ve got its weapon. Its next attack does half damage, and nothing else.' },
+  small: { name: 'Small', icon: 'quill-ink', text: 'Its attacks do half damage.' },
 };
 // Walking about. It's free, once a turn.
 export const STEPS = {
@@ -73,5 +96,7 @@ export const CARDS = {
   stepIn: { who: 'bram', name: 'Step in', short: 'Takes the next hit', icon: 'shield', cover: true, once: true },
   lob: { who: 'pockets', name: 'Throw it', short: '1d4 damage', icon: 'swap-bag', dmg: '1d4' },
   ankles: { who: 'pockets', name: 'Trip it', short: 'It falls Prone', icon: 'falling', prone: true, once: true },
+  flourish: { who: 'dorrie', name: 'Flourish', short: '+1d4 to hit, next attack', icon: 'theater-curtains', flourish: true },
+  voice: { who: 'dorrie', name: 'The Voice', short: 'It’s Frightened, 2 turns', icon: 'shouting', fear: 2, once: true },
 };
-export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] } };
+export const FRIENDS = { friend: { name: 'Your friend', cards: ['shoulder'] }, bram: { name: 'Bram', cards: ['lampUp', 'stepIn'] }, pockets: { name: 'Pockets', cards: ['lob', 'ankles'] }, dorrie: { name: 'Dorrie', cards: ['flourish', 'voice'] } };

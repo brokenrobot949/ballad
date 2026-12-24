@@ -1,6 +1,7 @@
-// The four fights in Chapter One: where they are, who's there, how you can walk up to them, what gets said, and how they end.
+// The four fights in Chapter One (Chapter Two's are in fights2.js): where they are, who's there, how you can walk up to them, what gets said, and how they end.
 // approach: good and bad say what a roll does: first (who starts), upper (advantage on your first attack), fear (rounds), warm (easier to talk down), near, loose (the prop is easier), help (somebody for the Big Roll).
 // far: it starts out of reach. props: things on the page to use. mercy: the number to talk it down once it's half beaten.
+import { SECOND } from './fights2.js';
 const TOMB_WAYS = {
   sneak: { name: 'Creep up behind it', icon: 'footsteps', skill: 'stealth', target: 10, tags: ['bold'],
     yes: 'A hundred years dead and you can still cross a room. It never looks up.', no: 'You find the offering bowl with your foot. It rings like a dinner gong, and goes on ringing.',
@@ -121,6 +122,7 @@ export const FIGHTS = {
       mercy: { title: 'It unbuttons its coat', text: ['It does it itself, one button at a time, and stands there while the lights go past it, hundreds of them, home down the hill.', '“It’s coming, you know,” it says. “The long one. I only wanted them to be used to it.” It gives you its hook, handle first, and wishes you good night, and goes away down the other side.'] },
       lost: { title: 'It tucked you in', text: ['You wake up halfway down the hill, on Bram’s back. “It put a *blanket* on you,” he says. He sounds quite upset.', 'But you’ve got a piece of its coat in your fist, torn right across, and the lights have been coming out of the hole. Not all of them. Enough.'] },
     } },
+  ...SECOND,
 };
 // For anything a fight doesn't have its own words for.
 export const LINES = {
@@ -128,5 +130,8 @@ export const LINES = {
   closeIn: ['You close in.'], fallBack: ['You back off.', 'You give it some room.'], free: ['It takes a swing at you as you go.'], hurt: ['That hurts.'], miss: ['It misses.'], hit: ['That lands.'], spirit: ['The hammer swings on its own.'], aim: ['You breathe out, slowly.'], misty: ['You step sideways through nothing, and you’re over there.'], uncanny: ['You’re not quite where it hit you.'],
   hideYes: ['It loses you completely.'], hideNo: ['You’re glowing. It can see you.'], dodge: ['You set your feet.'], bless: ['Every light on the page leans toward you.'], surge: ['You remember how fast you used to be.'], shield: ['The air in front of you turns hard as a plate.'], graze: ['Even the wind of it hurts.'], push: ['Back it goes.'],
   down: ['The light in your chest gutters, and shrinks, and doesn’t quite go out.'], holdYes: ['It steadies.', 'It catches again.'], holdNo: ['It dims.', 'It shrinks to a pinprick.'], up: ['You’ve done this before. You get up.'], burn: ['It’s still on fire.'], stunned: ['It sways, and stops.'], skip: ['It loses its turn.'], wake: ['It shakes itself.'], prone: ['Down it goes.'], mercyNo: ['It isn’t listening.'],
+  mirrorHit: ['It hits the other you, who looks terribly surprised, and pops.'],
+  holdLine: ['You plant your feet. *Let* it come.'], riposte: ['It misses. You don’t.'], stealYes: ['It goes to hit you, and finds it’s holding a spoon.', 'You’ve got it. You’re not sure what it is, but you’ve got it.'], stealNo: ['It looks at your hand. It looks at its pocket. You take your hand out of its pocket.'], pinchOut: ['You lick your fingers, and pinch. Just for a moment, there’s nobody there at all.'], preserve: ['You put your hand flat on your own chest, and *insist*.'], smaller: ['You cross out a word, and write in a shorter one.'], smallNo: ['The ink won’t take.'], vial: ['It smells of almonds. Don’t smell it.'], faith: ['You’re sure. That’s all it is, really. You’re quite *sure*.'], mirror: ['There are two of you. You’re the one on the left.'], mirrored: ['It gets you! No, it doesn’t. That one’s made of glass.'],
+  flourish: ['“Now!” says Dorrie.'], voice: ['Dorrie does the Voice.'], potion: ['It tastes of cherries and pennies.'], fade: ['Your color’s going.'], warm: ['You blow on your hands, and stamp, and go pink.'], warmed: ['Your color comes back.'], regen: ['It’s mending.'], noRegen: ['It can’t mend a burn.'], copy: ['It does just what you did.'], copyDuck: ['You knew what it was going to do. It’s what you’d do.'], idle: ['It does exactly what you did, which was nothing much.'], noShadow: ['There’s no shadow for it to use.'],
   saved: ['You’re pulled back up.'], foeIn: ['It comes to you.'], wasted: ['It lands on nobody.'], eat: ['One of your Embers goes out.'], heavy: ['That one hurts.'], duck: ['You’re somewhere else.'], crit: ['There you are. There’s the one from the song.'], one: ['Best not to put that in the ballad.'], windup: ['Something big is coming next.'], trip: ['It trips.'],
 };

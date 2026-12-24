@@ -114,7 +114,7 @@ export const HELP = {
   pockets: { name: 'Pockets', icon: 'swap-bag', line: 'Pockets has brought all eleven of them.' }, marlo: { name: 'Old Marlo', icon: 'musical-notes', line: 'Old Marlo starts to hum.' }, town: { name: 'The people indoors', icon: 'three-friends', line: 'The people you counted in come out again.' }, hill: { name: 'The lights you freed', icon: 'candles', line: 'Hundreds of small lights come down off the hill.' }, vow: { name: 'Your vow', icon: 'round-star', line: 'You kept your word.' }, bell: { name: 'The bell', icon: 'ringing-bell', line: 'The bell’s still ringing.' },
 };
 // How the Big Roll comes out. from: the least it takes.
-export const BIG = { name: 'Light the great lamp', tiers: [
+export const BIG = { name: 'Light the great lamp', intro: 'You put your hand on the lamp. And then, one at a time, other people put their hands on you.', alone: 'You put your hand on the lamp. It’s very quiet down there.', what: 'is a dawn', mid: 'is a lamp', low: 'Whatever you roll, something catches.', tiers: [
   { id: 'day', from: 30, name: 'Daybreak', text: ['It catches. It doesn’t catch like a lamp, it catches like a *morning*. The light goes down the streets, and round the corners, and in at the windows, and every cockerel in Restwell makes a complete fool of itself.', 'It isn’t the sun. But nobody there will ever quite be able to tell you the difference.'] },
   { id: 'lamp', from: 20, name: 'Lamplight', text: ['It catches. It isn’t the sun, and nobody’s fooled. But it’s a lamp and it’s *lit*, and the dark comes down to the edge of Restwell and stops there, like a dog that’s been told.', 'People let go of each other’s hands, a bit embarrassed. One or two of them don’t.'] },
   { id: 'candle', from: -99, name: 'One candle', text: ['It catches, just: one flame the size of your thumb, in a lamp the size of a cart. Nobody cheers.', 'Then a small girl holds up a candle, and says please. You light it. She turns round and lights the next one. It takes nearly an hour, and by the end of it there isn’t a dark face in the square.'] },
@@ -137,3 +137,5 @@ export const VERSES = {
   big: { many: ['And half the town was at {their} back', 'to hold the dark away;'], some: ['And friends enough to fill a cart', 'stood by {them} all the way;'], few: ['And there was hardly anyone', 'to help {them} on {their} way;'],
     day: ['{they} lit the lamp. The roosters crowed', 'and told the town, “It’s day.”'], lamp: ['{they} lit the lamp, and at the wall', 'the dark was made to stay.'], candle: ['{they} lit one wick. They passed it round', 'till half the night was day.'] },
 };
+export const THANKS = { posy: 'Posy won’t forget that.', keep: 'It’s yours again.', bram: 'Bram won’t forget that.', mayor: 'The Mayor won’t forget that.', pockets: 'Pockets is with you now.', marlo: 'Old Marlo believes you.' };
+export const GROW = 'There’s something else, too, right at the back of your mind. A door. Somebody singing on the other side of it.';

@@ -1,6 +1,7 @@
 // Who's on the other side. to beat: ac for weapons, reflex and will for magic. atk: added to 12 for the number you need to defend.
 // turns: what it does, in order, round and round. The first one is also what you get if you turn your back. heavy ones are announced a turn early.
-// each, count: a crowd that attacks as one. It gets weaker as it gets smaller, so its attacks say per (one die for every two of them).
+// each, count: a crowd that attacks as one. It gets weaker as it gets smaller, so its attacks say per (one die for every two of them, or for every one if it says every).
+// fades: takes your color. copy: does whatever you did last, with your dice. regen: Hit Points back at the start of its turn, unless it's burning or fire or light has just hit it.
 // reach 'far': it can do that from across the page. Otherwise it has to come to you, and a heavy one is wasted if you've stepped away.
 export const FOES = {
   goblin: { name: 'Grave Robber', kind: 'Goblin', it: 'it', spr: 'goblin', size: 0.92, color: '#5a3a30', hp: 36, ac: 13, reflex: 16, will: 13, atk: 5, first: 2,
@@ -25,6 +26,24 @@ export const FOES = {
       { name: 'The long hook', dmg: '1d8', plus: 3, icon: 'meat-hook' },
       { name: 'A handful of dark', dmg: '1d8', plus: 2, reach: 'far', icon: 'night-sky' },
       { name: 'The cap', dmg: '2d6', plus: 3, catches: true, heavy: true, icon: 'candle-holder' },
+    ] },
+  troll: { name: 'The Toll-Keeper', kind: 'The Troll', it: 'her', she: true, spr: 'troll', size: 1.75, color: '#4a5a3a', hp: 58, ac: 13, reflex: 12, will: 13, atk: 8, first: 0, regen: 4,
+    turns: [
+      { name: 'The toll pole', dmg: '1d10', plus: 4, icon: 'wood-club' },
+      { name: 'A lantern, thrown', dmg: '1d8', plus: 3, reach: 'far', icon: 'old-lantern' },
+      { name: 'Picks you up by the leg', dmg: '2d8', plus: 4, prone: true, heavy: true, icon: 'grab' },
+    ] },
+  hounds: { name: 'Dusk Hounds', kind: 'The Dusk Hounds', it: 'them', many: true, spr: 'hound', size: 1.05, color: '#1c1a28', each: 20, count: 3, every: true, ac: 13, reflex: 14, will: 12, atk: 9, first: 3,
+    turns: [
+      { name: 'Teeth', per: 'd6', plus: 1, icon: 'wolf-head' },
+      { name: 'Cold teeth', per: 'd6', plus: 1, fades: true, icon: 'ghost' },
+      { name: 'All of them, at once', per: 'd8', plus: 3, fades: true, heavy: true, icon: 'wolf-head' },
+    ] },
+  cutter: { name: 'The Cutter', kind: 'The Cutter', it: 'it', spr: 'cutter', size: 1.7, color: '#15131f', hp: 76, ac: 14, reflex: 14, will: 13, atk: 9, first: 2,
+    turns: [
+      { name: 'Scissors', dmg: '1d10', plus: 3, icon: 'scissors' },
+      { name: 'Your own shadow', copy: true, plus: 0, reach: 'far', icon: 'shadow-follower' },
+      { name: 'Cut along the line', dmg: '3d6', plus: 4, heavy: true, icon: 'scissors' },
     ] },
 };
 // How hard the fights are. It only changes the other side.

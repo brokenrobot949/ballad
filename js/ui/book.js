@@ -9,6 +9,8 @@ import { heroCard } from './card.js';
 import { title, settings } from './title.js';
 import { fight, pull, untag } from './fight.js';
 import { torn, leaving, square, inn, camp, lampside, end, breather } from './tale.js';
+import { door, road, market, cell, ward, wings, bow, end2 } from './tale2.js';
+import { NUMBER } from '../../data/chapters.js';
 
 // The chapter, in order. Each page says where to go when it's done.
 const STOPS = {
@@ -16,9 +18,15 @@ const STOPS = {
   tomb: () => fight('tomb', (b) => { finish(b); breather(rest(data.run)); go('leaving'); }), leaving: () => leaving(() => go('square')),
   square: () => square(() => go('inn')), inn: () => inn(() => go('lamps')),
   lamps: () => { if (!data.run.friends.includes('bram')) data.run.friends.unshift('bram'); return fight('lamps', (b) => { finish(b); rest(data.run, true); go('camp'); }); }, camp: () => camp(() => go('hill')),
-  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => end(),
+  hill: () => fight('hill', (b) => { finish(b); go('lampside'); }), lampside: () => lampside(() => go('end')), end: () => (data.run.chapter === 2 ? end2() : end()),
+  // Chapter Two
+  door: () => door(() => go('road')), road: () => road(() => go('bridge')), bridge: () => fight('bridge', (b) => { finish(b); breather(rest(data.run)); go('market'); }),
+  market: () => market(() => go('cell')), cell: () => cell(() => go('ward')), ward: () => ward(() => go('hounds')), hounds: () => fight('hounds', (b) => { finish(b); rest(data.run, true); go('wings'); }),
+  wings: () => wings(() => go('stage')), stage: () => fight('stage', (b) => { finish(b); go('bow'); }), bow: () => bow(() => go('end')),
 };
-export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp', end: 'at the end of Chapter One' };
+export const PLACES = { mountain: 'on the mountain', torn: 'at the page after', tomb: 'in the tomb', leaving: 'on the way out', square: 'in Restwell', inn: 'at the inn', lamps: 'in the dark', camp: 'halfway up the hill', hill: 'on Bell Hill', lampside: 'at the great lamp',
+  door: 'in front of two doors', road: 'on the South Road', bridge: 'on Highmarch Bridge', market: 'at the night market', cell: 'somewhere quiet', ward: 'at the House of the Dawn', hounds: 'at the far end of the ward', wings: 'backstage', stage: 'in the middle of the play', bow: 'at the end of the play' };
+export const place = (r) => (r.at === 'end' ? `at the end of Chapter ${NUMBER[r.chapter]}` : PLACES[r.at] || PLACES.mountain);
 function finish(b) { absorb(data.run, b); data.battle = null; }
 export async function go(at) { const r = data.run; r.at = at; if (at !== 'lamps' && data.battle && data.battle.id !== at) data.battle = null; now.turn++; now.busy = false; untag(); save(); await STOPS[at](); }
 // Open the book where it was left, or at the beginning for a hero who hasn't been in it yet.

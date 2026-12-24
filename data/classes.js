@@ -1,10 +1,10 @@
 // The four classes in this build. order: abilities from best to worst (they get +3, +2, +1, +1, +0, -1). die: Hit Die.
-// attack: the ability behind weapon or spell. learn: what might come back to you at camp. epic: what you could do at the height of your powers. main: the move that uses the weapon you name. moves: ids from data/moves.js. outfits: what the creator offers to wear.
+// attack: the ability behind weapon or spell. learn: what might come back to you at camp. later: what else might, at the next one. spareMoves: what to leave out first when you know more than you can have ready. epic: what you could do at the height of your powers. main: the move that uses the weapon you name. moves: ids from data/moves.js. outfits: what the creator offers to wear.
 export const CLASSES = {
   fighter: { name: 'Fighter', icon: 'crossed-swords', color: '#4a7ab0', die: 10, order: ['str', 'con', 'dex', 'wis', 'cha', 'int'], attack: 'str', skills: ['athletics', 'survival'], spare: ['intimidation', 'acrobatics', 'insight'],
     armor: { base: 13, dex: 2, shield: 2, name: 'Chain shirt and shield' }, moves: ['longsword', 'sweep', 'secondWind', 'surge'],
     main: 'longsword', weapon: 'sword',
-    learn: ['greatswing', 'bash'], epic: ['cuts20', 'all20', 'surge', 'wind20'],
+    learn: ['greatswing', 'bash'], later: ['throwAxe'], spareMoves: ['sweep', 'bash'], epic: ['cuts20', 'all20', 'surge', 'wind20'],
     pitch: 'Hits hard, stands firm, and can act twice when it matters.',
     bard: '“A fighter. Not a knight. No horse, then? …There goes the horse verse.”',
     hold: ['hand_left/shield_knight_blue', 'hand_right/long_sword'],
@@ -13,7 +13,7 @@ export const CLASSES = {
   rogue: { name: 'Rogue', icon: 'cloak-dagger', color: '#6a6078', die: 8, order: ['dex', 'con', 'cha', 'wis', 'int', 'str'], attack: 'dex', skills: ['stealth', 'acrobatics'], spare: ['deception', 'search', 'persuasion'],
     armor: { base: 11, dex: 9, shield: 0, name: 'Leather' }, moves: ['shortsword', 'offhand', 'hide', 'cheapShot'],
     main: 'shortsword', weapon: 'sword',
-    learn: ['aim', 'uncanny'], epic: ['sneak20', 'luck20', 'hide', 'uncanny'],
+    learn: ['aim', 'uncanny'], later: ['vial'], spareMoves: ['offhand', 'aim'], epic: ['sneak20', 'luck20', 'hide', 'uncanny'],
     pitch: 'Quick and slippery. Hits much harder with the advantage.',
     bard: '“A rogue. That would explain how the gate got opened. I’ve always sung ‘politely’.”',
     hold: ['hand_left/misc/dagger_new', 'hand_right/short_sword'],
@@ -22,7 +22,7 @@ export const CLASSES = {
   cleric: { name: 'Cleric', icon: 'holy-symbol', color: '#d9b65c', die: 8, order: ['wis', 'con', 'str', 'cha', 'dex', 'int'], attack: 'wis', skills: ['insight', 'persuasion'], spare: ['lore', 'survival', 'intimidation'],
     armor: { base: 13, dex: 2, shield: 2, name: 'Chain shirt and shield' }, moves: ['sacredFlame', 'mace', 'healingWord', 'guidingBolt', 'bless'],
     main: 'mace', weapon: 'mace',
-    learn: ['spirit', 'wounds'], epic: ['flame20', 'storm20', 'heal20'],
+    learn: ['spirit', 'wounds'], later: ['faith'], spareMoves: ['mace', 'wounds'], epic: ['flame20', 'storm20', 'heal20'],
     pitch: 'Heals, blesses, and calls down light on things that deserve it.',
     bard: '“A cleric. So it was *praying*. I’ve been singing that part as swearing.”',
     hold: ['hand_left/shield_middle_round', 'hand_right/mace_new'],
@@ -31,7 +31,7 @@ export const CLASSES = {
   wizard: { name: 'Wizard', icon: 'sparkles', color: '#7d5bb0', die: 6, order: ['int', 'con', 'dex', 'wis', 'cha', 'str'], attack: 'int', skills: ['lore', 'search'], spare: ['insight', 'survival', 'deception'],
     armor: { base: 13, dex: 9, shield: 0, name: 'Mage Armor' }, moves: ['fireBolt', 'magicMissile', 'sleep', 'shield'],
     main: 'fireBolt', weapon: 'staff',
-    learn: ['misty', 'thunder'], epic: ['bolt20', 'meteor20', 'stop20', 'shield'],
+    learn: ['misty', 'thunder'], later: ['mirror'], spareMoves: ['sleep', 'thunder'], epic: ['bolt20', 'meteor20', 'stop20', 'shield'],
     pitch: 'Fragile and dangerous. Fire at will, and a shield in the nick of time.',
     bard: '“A wizard. All these years I’ve been miming a *sword*.”',
     hold: ['hand_left/misc/book_blue', 'hand_right/staff_mage'],
